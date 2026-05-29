@@ -1,18 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Smart Sericulture Monitoring System</title>
-  
+
   <!-- Font Styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+
   <!-- Chart.js Library -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -22,20 +25,20 @@
       --bg-dark: #09120a;
       --panel-bg: rgba(18, 30, 20, 0.7);
       --panel-border: rgba(56, 142, 60, 0.2);
-      
+
       --primary: #4caf50;
       --primary-glow: rgba(76, 175, 80, 0.3);
       --secondary: #81c784;
-      
+
       --accent-blue: #00e5ff;
       --accent-blue-glow: rgba(0, 229, 255, 0.3);
-      
+
       --warning: #ffb74d;
       --warning-glow: rgba(255, 183, 77, 0.3);
-      
+
       --critical: #ff5252;
       --critical-glow: rgba(255, 82, 82, 0.3);
-      
+
       --text-main: #f1f8e9;
       --text-muted: #a5d6a7;
     }
@@ -86,7 +89,8 @@
       font-weight: 800;
       font-size: 22px;
       background: linear-gradient(135deg, #ffffff, var(--secondary));
-      -webkit-background-clip: text;
+
+      : text;
       -webkit-text-fill-color: transparent;
       letter-spacing: 0.5px;
     }
@@ -197,9 +201,17 @@
     }
 
     @keyframes pulse {
-      0% { opacity: 0.6; }
-      50% { opacity: 1; }
-      100% { opacity: 0.6; }
+      0% {
+        opacity: 0.6;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0.6;
+      }
     }
 
     /* Layout Grids */
@@ -242,16 +254,43 @@
     }
 
     /* Column Sizing */
-    .col-4 { grid-column: span 4; }
-    .col-6 { grid-column: span 6; }
-    .col-8 { grid-column: span 8; }
-    .col-12 { grid-column: span 12; }
+    .col-4 {
+      grid-column: span 4;
+    }
+
+    .col-6 {
+      grid-column: span 6;
+    }
+
+    .col-8 {
+      grid-column: span 8;
+    }
+
+    .col-12 {
+      grid-column: span 12;
+    }
 
     @media (max-width: 1100px) {
-      .col-4, .col-6, .col-8 { grid-column: span 12; }
-      body { flex-direction: column; }
-      .sidebar { width: 100%; min-height: auto; padding: 20px; }
-      .sidebar-brand { margin-bottom: 20px; }
+
+      .col-4,
+      .col-6,
+      .col-8 {
+        grid-column: span 12;
+      }
+
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 20px;
+      }
+
+      .sidebar-brand {
+        margin-bottom: 20px;
+      }
     }
 
     /* Circular Score Gauges */
@@ -369,15 +408,31 @@
     }
 
     @keyframes risk-pulse {
-      0% { box-shadow: 0 0 0px var(--warning-glow); }
-      50% { box-shadow: 0 0 10px var(--warning); }
-      100% { box-shadow: 0 0 0px var(--warning-glow); }
+      0% {
+        box-shadow: 0 0 0px var(--warning-glow);
+      }
+
+      50% {
+        box-shadow: 0 0 10px var(--warning);
+      }
+
+      100% {
+        box-shadow: 0 0 0px var(--warning-glow);
+      }
     }
 
     @keyframes risk-critical-pulse {
-      0% { box-shadow: 0 0 0px var(--critical-glow); }
-      50% { box-shadow: 0 0 15px var(--critical); }
-      100% { box-shadow: 0 0 0px var(--critical-glow); }
+      0% {
+        box-shadow: 0 0 0px var(--critical-glow);
+      }
+
+      50% {
+        box-shadow: 0 0 15px var(--critical);
+      }
+
+      100% {
+        box-shadow: 0 0 0px var(--critical-glow);
+      }
     }
 
     /* Parameters Grid */
@@ -445,9 +500,20 @@
       letter-spacing: 0.5px;
     }
 
-    .status-ok { background: rgba(76, 175, 80, 0.15); color: var(--primary); }
-    .status-warn { background: rgba(255, 183, 77, 0.15); color: var(--warning); }
-    .status-crit { background: rgba(255, 82, 82, 0.15); color: var(--critical); }
+    .status-ok {
+      background: rgba(76, 175, 80, 0.15);
+      color: var(--primary);
+    }
+
+    .status-warn {
+      background: rgba(255, 183, 77, 0.15);
+      color: var(--warning);
+    }
+
+    .status-crit {
+      background: rgba(255, 82, 82, 0.15);
+      color: var(--critical);
+    }
 
     /* Simulation Control Center */
     .sim-buttons-container {
@@ -531,8 +597,15 @@
     }
 
     @keyframes alert-slide {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .alert-item-crit {
@@ -667,8 +740,13 @@
     }
 
     @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
     }
 
     /* Success toast notifications */
@@ -700,12 +778,14 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- Loading Animation -->
   <div class="loader-overlay" id="loadingOverlay">
     <div class="loader"></div>
-    <p style="font-family: 'Outfit'; font-weight: 600; letter-spacing: 0.5px;">Initializing Sericulture Intelligence...</p>
+    <p style="font-family: 'Outfit'; font-weight: 600; letter-spacing: 0.5px;">Initializing Sericulture Intelligence...
+    </p>
   </div>
 
   <!-- Sidebar -->
@@ -716,16 +796,24 @@
     </div>
     <ul class="sidebar-menu">
       <li><a href="index.html"><i class="fa-solid fa-home"></i> <span data-translate="home">Home</span></a></li>
-      <li><a href="new-batch.html"><i class="fa-solid fa-plus-circle"></i> <span data-translate="newBatch">New Batch</span></a></li>
-      <li><a href="price-board.html"><i class="fa-solid fa-chart-line"></i> <span data-translate="priceBoard">Price Board</span></a></li>
-      <li><a href="monitoring.html" class="active"><i class="fa-solid fa-gauge-high"></i> <span data-translate="smartMonitor">Smart Monitor</span></a></li>
-      <li><a href="dataset.html"><i class="fa-solid fa-database"></i> <span data-translate="datasetManager">Dataset Manager</span></a></li>
+      <li><a href="new-batch.html"><i class="fa-solid fa-plus-circle"></i> <span data-translate="newBatch">New
+            Batch</span></a></li>
+      <li><a href="price-board.html"><i class="fa-solid fa-chart-line"></i> <span data-translate="priceBoard">Price
+            Board</span></a></li>
+      <li><a href="monitoring.html" class="active"><i class="fa-solid fa-gauge-high"></i> <span
+            data-translate="smartMonitor">Smart Monitor</span></a></li>
+      <li><a href="dataset.html"><i class="fa-solid fa-database"></i> <span data-translate="datasetManager">Dataset
+            Manager</span></a></li>
     </ul>
 
     <!-- Language Dropdown -->
-    <div class="language-dropdown-container" style="margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08);">
-      <label for="langSelect" style="display: block; font-size: 11px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; font-weight: 700; letter-spacing: 0.5px;">Language / ಭಾಷೆ</label>
-      <select id="langSelect" onchange="changeLanguage(this.value)" style="width: 100%; padding: 8px 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); color: #fff; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; outline: none;">
+    <div class="language-dropdown-container"
+      style="margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08);">
+      <label for="langSelect"
+        style="display: block; font-size: 11px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; font-weight: 700; letter-spacing: 0.5px;">Language
+        / ಭಾಷೆ</label>
+      <select id="langSelect" onchange="changeLanguage(this.value)"
+        style="width: 100%; padding: 8px 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); color: #fff; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; outline: none;">
         <option value="en">English</option>
         <option value="kn">ಕನ್ನಡ (Kannada)</option>
       </select>
@@ -734,14 +822,14 @@
 
   <!-- Content Container -->
   <main class="content">
-    
+
     <!-- Top Header Bar -->
     <header class="header-bar">
       <div class="header-title">
         <h1 data-translate="mainTitle">Intelligent Sericulture Monitor</h1>
         <p data-translate="mainSubtitle">AI-driven Silkworm Disease Detection & Mulberry Leaf Quality Analytics</p>
       </div>
-      
+
       <div class="system-status-badge">
         <div class="connection-status">
           <span class="status-dot" id="statusDot"></span>
@@ -752,11 +840,12 @@
 
     <!-- Dashboards Grid Layout -->
     <div class="dashboard-grid">
-      
+
       <!-- 1. Real-time Gauges (Health & Quality Scores) -->
       <section class="panel col-4" style="display: flex; flex-direction: column; justify-content: space-between;">
-        <h3 class="panel-title"><i class="fa-solid fa-shield-halved"></i> <span data-translate="scoreRoom">Sericulture Score Room</span></h3>
-        
+        <h3 class="panel-title"><i class="fa-solid fa-shield-halved"></i> <span data-translate="scoreRoom">Sericulture
+            Score Room</span></h3>
+
         <div class="gauges-container">
           <!-- Silkworm Health Score -->
           <div class="gauge-card">
@@ -795,13 +884,15 @@
 
       <!-- 2. Real-time Telemetry parameters -->
       <section class="panel col-8">
-        <h3 class="panel-title"><i class="fa-solid fa-network-wired"></i> <span data-translate="telemetryFeeds">Edge Sensors & Bio-Telemetry Feeds</span></h3>
-        
+        <h3 class="panel-title"><i class="fa-solid fa-network-wired"></i> <span data-translate="telemetryFeeds">Edge
+            Sensors & Bio-Telemetry Feeds</span></h3>
+
         <div class="params-grid">
-          
+
           <div class="param-card">
             <div class="param-header">
-              <span class="param-title"><i class="fa-solid fa-bugs" style="color: var(--primary);"></i> <span data-translate="larvaeActivity">Larvae Activity</span></span>
+              <span class="param-title"><i class="fa-solid fa-bugs" style="color: var(--primary);"></i> <span
+                  data-translate="larvaeActivity">Larvae Activity</span></span>
               <span class="param-status" id="activityStatus">OK</span>
             </div>
             <div class="param-value" id="activityVal">-- %</div>
@@ -811,7 +902,8 @@
           <!-- Leaf Details Telemetry -->
           <div class="param-card">
             <div class="param-header">
-              <span class="param-title"><i class="fa-solid fa-seedling" style="color: #4db6ac;"></i> <span data-translate="leafMoisture">Leaf Moisture</span></span>
+              <span class="param-title"><i class="fa-solid fa-seedling" style="color: #4db6ac;"></i> <span
+                  data-translate="leafMoisture">Leaf Moisture</span></span>
               <span class="param-status" id="leafMoistureStatus">OK</span>
             </div>
             <div class="param-value" id="leafMoistureVal">-- %</div>
@@ -820,7 +912,8 @@
 
           <div class="param-card">
             <div class="param-header">
-              <span class="param-title"><i class="fa-solid fa-leaf" style="color: #81c784;"></i> <span data-translate="feedFreshness">Feed Freshness</span></span>
+              <span class="param-title"><i class="fa-solid fa-leaf" style="color: #81c784;"></i> <span
+                  data-translate="feedFreshness">Feed Freshness</span></span>
               <span class="param-status" id="freshnessStatus">OK</span>
             </div>
             <div class="param-value" id="freshnessVal">-- %</div>
@@ -829,7 +922,8 @@
 
           <div class="param-card">
             <div class="param-header">
-              <span class="param-title"><i class="fa-solid fa-palette" style="color: #4caf50;"></i> <span data-translate="leafGreenness">Leaf Greenness</span></span>
+              <span class="param-title"><i class="fa-solid fa-palette" style="color: #4caf50;"></i> <span
+                  data-translate="leafGreenness">Leaf Greenness</span></span>
               <span class="param-status" id="greennessStatus">OK</span>
             </div>
             <div class="param-value" id="greennessVal">-- %</div>
@@ -838,7 +932,8 @@
 
           <div class="param-card">
             <div class="param-header">
-              <span class="param-title"><i class="fa-solid fa-layer-group" style="color: #ba68c8;"></i> <span data-translate="instarSuitability">Instar Suitability</span></span>
+              <span class="param-title"><i class="fa-solid fa-layer-group" style="color: #ba68c8;"></i> <span
+                  data-translate="instarSuitability">Instar Suitability</span></span>
               <span class="param-status" id="instarStatus">OK</span>
             </div>
             <div class="param-value" id="instarVal">--</div>
@@ -850,16 +945,20 @@
 
       <!-- 3. Simulation Control Room -->
       <section class="panel col-4">
-        <h3 class="panel-title"><i class="fa-solid fa-flask"></i> <span data-translate="simPanelTitle">AI Ingestion Simulation Panel</span></h3>
-        <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 15px; line-height: 1.4;" data-translate="simPanelDesc">
-          Simulate different agricultural environment profiles. Clicking a preset will instruct the AI engine to evaluate indicators in real time.
+        <h3 class="panel-title"><i class="fa-solid fa-flask"></i> <span data-translate="simPanelTitle">AI Ingestion
+            Simulation Panel</span></h3>
+        <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 15px; line-height: 1.4;"
+          data-translate="simPanelDesc">
+          Simulate different agricultural environment profiles. Clicking a preset will instruct the AI engine to
+          evaluate indicators in real time.
         </p>
-        
+
         <div class="sim-buttons-container">
           <button class="sim-btn" id="btn_sim_healthy" onclick="triggerSimulation('healthy')">
             <div class="sim-btn-info">
               <span class="sim-btn-name" data-translate="simHealthyName">Optimal / Healthy Room</span>
-              <span class="sim-btn-desc" data-translate="simHealthyDesc">Ideal environmental and biological factors.</span>
+              <span class="sim-btn-desc" data-translate="simHealthyDesc">Ideal environmental and biological
+                factors.</span>
             </div>
             <i class="fa-solid fa-check-circle sim-icon" style="color: var(--primary);"></i>
           </button>
@@ -875,7 +974,8 @@
           <button class="sim-btn" id="btn_sim_heat_stress" onclick="triggerSimulation('heat_stress')">
             <div class="sim-btn-info">
               <span class="sim-btn-name" data-translate="simHeatName">Ventilation & CO2 Stress</span>
-              <span class="sim-btn-desc" data-translate="simHeatDesc">Chamber ventilation failure, sluggish movement.</span>
+              <span class="sim-btn-desc" data-translate="simHeatDesc">Chamber ventilation failure, sluggish
+                movement.</span>
             </div>
             <i class="fa-solid fa-wind sim-icon" style="color: var(--warning);"></i>
           </button>
@@ -883,7 +983,8 @@
           <button class="sim-btn" id="btn_sim_wilted_leaves" onclick="triggerSimulation('wilted_leaves')">
             <div class="sim-btn-info">
               <span class="sim-btn-name" data-translate="simWiltName">Dehydrated & Wilted Leaves</span>
-              <span class="sim-btn-desc" data-translate="simWiltDesc">Mulberry leaf drying, silkworm feed refusal.</span>
+              <span class="sim-btn-desc" data-translate="simWiltDesc">Mulberry leaf drying, silkworm feed
+                refusal.</span>
             </div>
             <i class="fa-solid fa-wind sim-icon" style="color: var(--warning);"></i>
           </button>
@@ -891,7 +992,8 @@
           <button class="sim-btn" id="btn_sim_nutrient_deficiency" onclick="triggerSimulation('nutrient_deficiency')">
             <div class="sim-btn-info">
               <span class="sim-btn-name" data-translate="simNutrientName">Leaf Nutrient Deficiency</span>
-              <span class="sim-btn-desc" data-translate="simNutrientDesc">Pale yellowing leaf structure, low greenness index.</span>
+              <span class="sim-btn-desc" data-translate="simNutrientDesc">Pale yellowing leaf structure, low greenness
+                index.</span>
             </div>
             <i class="fa-solid fa-vial-virus sim-icon" style="color: var(--accent-blue);"></i>
           </button>
@@ -901,22 +1003,25 @@
       <!-- 4. Active Alerts & Actionable AI Recommendations -->
       <section class="panel col-8" style="display: flex; flex-direction: column; justify-content: space-between;">
         <div>
-          <h3 class="panel-title"><i class="fa-solid fa-bell"></i> <span data-translate="activeAlerts">AI Active Alerts</span></h3>
-          
+          <h3 class="panel-title"><i class="fa-solid fa-bell"></i> <span data-translate="activeAlerts">AI Active
+              Alerts</span></h3>
+
           <div class="alerts-feed" id="alertsFeed">
             <!-- Dynamic alerts -->
             <div class="no-alerts">
               <i class="fa-solid fa-circle-check"></i>
-              <p data-translate="noAlerts">All biological systems optimal. No active infections or anomalies detected.</p>
+              <p data-translate="noAlerts">All biological systems optimal. No active infections or anomalies detected.
+              </p>
             </div>
           </div>
         </div>
 
         <div style="border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 20px;">
           <h3 class="panel-title" style="border:none; margin-bottom:12px; padding:0;">
-            <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-translate="correctiveActions">Automated Corrective Actions</span>
+            <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-translate="correctiveActions">Automated
+              Corrective Actions</span>
           </h3>
-          
+
           <div class="recs-container" id="recsContainer">
             <!-- Dynamic recommendations -->
             <div class="no-recs" data-translate="noRecs">No active recommendations. Rearing bed is stabilized.</div>
@@ -926,7 +1031,8 @@
 
       <!-- 5. Analytics & Outbreak Forecasting (Charts) -->
       <section class="panel col-12">
-        <h3 class="panel-title"><i class="fa-solid fa-chart-area"></i> <span data-translate="trendTitle">Smart Sericulture Trend Analysis (AI Core Logs)</span></h3>
+        <h3 class="panel-title"><i class="fa-solid fa-chart-area"></i> <span data-translate="trendTitle">Smart
+            Sericulture Trend Analysis (AI Core Logs)</span></h3>
         <div class="chart-container">
           <canvas id="trendsChart"></canvas>
         </div>
@@ -936,44 +1042,63 @@
       <section class="panel col-6" style="display: flex; flex-direction: column; justify-content: space-between;">
         <div>
           <h3 class="panel-title">
-            <div><i class="fa-solid fa-camera"></i> <span data-translate="inspectorTitle">On-Device AI Image Inspector</span></div>
-            <select id="inferenceModeSelect" class="form-input" style="width: auto; padding: 4px 8px; font-size: 11px; margin: 0; background: rgba(0,0,0,0.4); border: 1px solid var(--panel-border); color: #fff; border-radius: 4px;">
+            <div><i class="fa-solid fa-camera"></i> <span data-translate="inspectorTitle">On-Device AI Image
+                Inspector</span></div>
+            <select id="inferenceModeSelect" class="form-input"
+              style="width: auto; padding: 4px 8px; font-size: 11px; margin: 0; background: rgba(0,0,0,0.4); border: 1px solid var(--panel-border); color: #fff; border-radius: 4px;">
               <option value="tfjs">TF.js Model (On-Device)</option>
               <option value="mock" selected>Mock Inference (50/50)</option>
             </select>
           </h3>
-          
+
           <div style="display: flex; gap: 20px; margin-bottom: 15px;">
-            <label style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; color: var(--text-main);">
-              <input type="radio" name="imageType" value="silkworm" checked style="accent-color: var(--primary);"> <span data-translate="silkwormInspection">Silkworm Inspection</span>
+            <label
+              style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; color: var(--text-main);">
+              <input type="radio" name="imageType" value="silkworm" checked style="accent-color: var(--primary);"> <span
+                data-translate="silkwormInspection">Silkworm Inspection</span>
             </label>
-            <label style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; color: var(--text-main);">
-              <input type="radio" name="imageType" value="mulberry" style="accent-color: var(--primary);"> <span data-translate="mulberryInspection">Mulberry Leaf Inspection</span>
+            <label
+              style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; color: var(--text-main);">
+              <input type="radio" name="imageType" value="mulberry" style="accent-color: var(--primary);"> <span
+                data-translate="mulberryInspection">Mulberry Leaf Inspection</span>
             </label>
           </div>
 
-          <div id="dropZone" style="border: 2px dashed rgba(76, 175, 80, 0.4); border-radius: 12px; padding: 30px 15px; text-align: center; background: rgba(0,0,0,0.25); cursor: pointer; transition: all 0.2s; margin-bottom: 15px;">
-            <i class="fa-solid fa-cloud-arrow-up" style="font-size: 36px; color: var(--primary); margin-bottom: 12px; text-shadow: 0 0 10px var(--primary-glow);"></i>
-            <p style="font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #fff;" id="dragDropPrompt" data-translate="dragDropText">Drag & drop image here or click to inspect</p>
-            <p style="font-size: 11.5px; color: var(--text-muted);" data-translate="localProcessing">Fully local browser processing. Zero cloud latency.</p>
+          <div id="dropZone"
+            style="border: 2px dashed rgba(76, 175, 80, 0.4); border-radius: 12px; padding: 30px 15px; text-align: center; background: rgba(0,0,0,0.25); cursor: pointer; transition: all 0.2s; margin-bottom: 15px;">
+            <i class="fa-solid fa-cloud-arrow-up"
+              style="font-size: 36px; color: var(--primary); margin-bottom: 12px; text-shadow: 0 0 10px var(--primary-glow);"></i>
+            <p style="font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #fff;" id="dragDropPrompt"
+              data-translate="dragDropText">Drag & drop image here or click to inspect</p>
+            <p style="font-size: 11.5px; color: var(--text-muted);" data-translate="localProcessing">Fully local browser
+              processing. Zero cloud latency.</p>
             <input type="file" id="fileInput" accept="image/*" style="display: none;">
           </div>
 
           <!-- Preprocessing display -->
-          <div id="preprocessingContainer" style="display: none; grid-template-columns: repeat(2, 1fr); gap: 15px; background: rgba(0,0,0,0.2); padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.03);">
+          <div id="preprocessingContainer"
+            style="display: none; grid-template-columns: repeat(2, 1fr); gap: 15px; background: rgba(0,0,0,0.2); padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.03);">
             <div style="text-align: center;">
-              <p style="font-size: 10.5px; color: var(--text-muted); margin-bottom: 6px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;" data-translate="rawInput">Raw Input</p>
-              <img id="rawPreview" style="max-width: 100%; height: 110px; object-fit: contain; border-radius: 6px; border: 1px solid var(--panel-border);" src="" alt="Raw Input">
+              <p style="font-size: 10.5px; color: var(--text-muted); margin-bottom: 6px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;"
+                data-translate="rawInput">Raw Input</p>
+              <img id="rawPreview"
+                style="max-width: 100%; height: 110px; object-fit: contain; border-radius: 6px; border: 1px solid var(--panel-border);"
+                src="" alt="Raw Input">
             </div>
             <div style="text-align: center;">
-              <p style="font-size: 10.5px; color: var(--text-muted); margin-bottom: 6px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;" data-translate="enhancedPreprocessed">Enhanced Preprocessed</p>
-              <canvas id="preprocessedCanvas" width="224" height="224" style="width: 100%; height: 110px; object-fit: contain; border-radius: 6px; border: 1px solid var(--panel-border); background: #020502;"></canvas>
+              <p style="font-size: 10.5px; color: var(--text-muted); margin-bottom: 6px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;"
+                data-translate="enhancedPreprocessed">Enhanced Preprocessed</p>
+              <canvas id="preprocessedCanvas" width="224" height="224"
+                style="width: 100%; height: 110px; object-fit: contain; border-radius: 6px; border: 1px solid var(--panel-border); background: #020502;"></canvas>
             </div>
           </div>
         </div>
 
-        <button id="btnAnalyzeImage" class="action-btn" style="width: 100%; margin-top: 15px; padding: 12px; font-size: 14px; display: none;" onclick="analyzeImageLocally()">
-          <i class="fa-solid fa-brain"></i> <span id="btnAnalyzeText" data-translate="btnAnalyze">Perform On-Device AI Classification</span>
+        <button id="btnAnalyzeImage" class="action-btn"
+          style="width: 100%; margin-top: 15px; padding: 12px; font-size: 14px; display: none;"
+          onclick="analyzeImageLocally()">
+          <i class="fa-solid fa-brain"></i> <span id="btnAnalyzeText" data-translate="btnAnalyze">Perform On-Device AI
+            Classification</span>
         </button>
       </section>
 
@@ -981,11 +1106,17 @@
       <section class="panel col-6" style="display: flex; flex-direction: column; justify-content: space-between;">
         <div style="width: 100%;">
           <h3 class="panel-title">
-            <div><i class="fa-solid fa-list-check"></i> <span data-translate="logsTitle">On-Device Classification Logs</span></div>
-            <button class="action-btn" style="margin: 0; padding: 2px 8px; font-size: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); box-shadow: none;" onclick="clearLocalHistoryLogs()" data-translate="btnClearHistory">Clear History</button>
+            <div><i class="fa-solid fa-list-check"></i> <span data-translate="logsTitle">On-Device Classification
+                Logs</span></div>
+            <button class="action-btn"
+              style="margin: 0; padding: 2px 8px; font-size: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); box-shadow: none;"
+              onclick="clearLocalHistoryLogs()" data-translate="btnClearHistory">Clear History</button>
           </h3>
-          <div id="inspectionHistory" style="display: flex; flex-direction: column; gap: 10px; max-height: 275px; overflow-y: auto; padding-right: 5px;">
-            <div style="text-align: center; color: var(--text-muted); padding: 30px; font-style: italic; font-size: 13px;" data-translate="noLogs">
+          <div id="inspectionHistory"
+            style="display: flex; flex-direction: column; gap: 10px; max-height: 275px; overflow-y: auto; padding-right: 5px;">
+            <div
+              style="text-align: center; color: var(--text-muted); padding: 30px; font-style: italic; font-size: 13px;"
+              data-translate="noLogs">
               No local image inspections recorded yet.
             </div>
           </div>
@@ -1005,7 +1136,7 @@
   <script src="/socket.io/socket.io.js" onerror="handleSocketLoadError()"></script>
   <!-- Local TensorFlow.js Library -->
   <script src="/node_modules/@tensorflow/tfjs/dist/tf.min.js"></script>
-  
+
   <script>
     let socket;
     let chart;
@@ -1207,7 +1338,7 @@
       isSocketLoaded = true;
     }
 
-    window.onload = function() {
+    window.onload = function () {
       // Hide loader with a fade animation
       setTimeout(() => {
         const overlay = document.getElementById("loadingOverlay");
@@ -1240,7 +1371,7 @@
     // Connect to WebSockets
     function initSocket() {
       socket = io();
-      
+
       const statusDot = document.getElementById("statusDot");
       const statusLabel = document.getElementById("statusLabel");
 
@@ -1265,15 +1396,15 @@
     function initFallbackPolling() {
       const statusDot = document.getElementById("statusDot");
       const statusLabel = document.getElementById("statusLabel");
-      
+
       statusDot.className = "status-dot connected";
       statusDot.style.background = "var(--accent-blue)";
       statusDot.style.boxShadow = "0 0 10px var(--accent-blue)";
       statusLabel.textContent = currentLang === 'kn' ? "ಎಐ ಪೋಲಿಂಗ್ ಸಂಪರ್ಕ ಸಕ್ರಿಯವಾಗಿದೆ" : "AI Polling Link Active";
-      
+
       // Initial fetch
       fetchStatus();
-      
+
       // Poll every 2.5 seconds
       fallbackPollTimer = setInterval(fetchStatus, 2500);
     }
@@ -1294,7 +1425,7 @@
     function updateDashboardUI(state) {
       console.log("State updated:", state);
       lastReceivedState = state;
-      
+
       // Update gauges
       updateGaugeCircle("healthProgress", "healthText", state.silkwormHealthScore, 100);
       updateGaugeCircle("leafProgress", "leafText", state.leafQualityScore, 100);
@@ -1303,7 +1434,7 @@
       const riskBadge = document.getElementById("riskBadge");
       const riskDescription = document.getElementById("riskDescription");
       riskBadge.textContent = state.outbreakRisk + "%";
-      
+
       // Risk severity style
       riskBadge.className = "risk-badge";
       if (state.outbreakRisk > 60) {
@@ -1352,9 +1483,9 @@
           const div = document.createElement("div");
           const isCrit = alert.severity === "critical";
           div.className = `alert-item ${isCrit ? 'alert-item-crit' : 'alert-item-warn'}`;
-          
+
           const icon = isCrit ? 'fa-triangle-exclamation' : 'fa-circle-exclamation';
-          
+
           let severityStr = isCrit ? translationDict[currentLang].statusCritical : translationDict[currentLang].statusWarning;
           let msg = alert.message;
           if (currentLang === 'kn') {
@@ -1379,7 +1510,7 @@
       // Update Recommendations List
       const recsContainer = document.getElementById("recsContainer");
       const activeRecs = state.recommendations.filter(r => !r.applied);
-      
+
       if (activeRecs.length === 0) {
         recsContainer.innerHTML = `<div class="no-recs">${translationDict[currentLang].noRecs}</div>`;
       } else {
@@ -1430,9 +1561,9 @@
     function updateGaugeCircle(progressId, textId, score, maxVal) {
       const circle = document.getElementById(progressId);
       const text = document.getElementById(textId);
-      
+
       text.textContent = score;
-      
+
       // Circle radius is 50, circumfrence is 2 * PI * r = ~314.16
       const circ = 314.16;
       const offset = circ - (score / maxVal) * circ;
@@ -1453,13 +1584,13 @@
       const valEl = document.getElementById(valId);
       const statusEl = document.getElementById(statusId);
       if (!valEl || !statusEl) return;
-      
+
       if (valId === "instarVal") {
         valEl.textContent = translationDict[currentLang].instar + " " + value.toFixed(0);
       } else {
         valEl.textContent = value.toFixed(1) + unit;
       }
-      
+
       statusEl.className = "param-status";
       if (value >= min && value <= max) {
         statusEl.textContent = translationDict[currentLang].statusOptimal;
@@ -1468,7 +1599,7 @@
         // Check severity depending on parameter type
         const diff = value < min ? (min - value) : (value - max);
         const percentDeviation = (diff / ((min + max) / 2)) * 100;
-        
+
         if (percentDeviation > 25) {
           statusEl.textContent = translationDict[currentLang].statusCritical;
           statusEl.classList.add("status-crit");
@@ -1489,11 +1620,11 @@
           },
           body: JSON.stringify({ preset: presetName })
         });
-        
+
         if (res.ok) {
           const data = await res.json();
           updateDashboardUI(data.status);
-          
+
           let presetLabels = {
             en: {
               healthy: "Optimal conditions active.",
@@ -1510,7 +1641,7 @@
               nutrient_deficiency: "ಎಲೆಯ ಪೌಷ್ಟಿಕಾಂಶದ ಕೊರತೆಯ ಪ್ರೊಫೈಲ್ ಲೋಡ್ ಆಗಿದೆ."
             }
           };
-          
+
           const label = (presetLabels[currentLang] && presetLabels[currentLang][presetName]) || presetName;
           showToast(translationDict[currentLang].simUpdated + label);
         }
@@ -1529,12 +1660,12 @@
           },
           body: JSON.stringify({ actionId: actionId })
         });
-        
+
         if (res.ok) {
           const data = await res.json();
           updateDashboardUI(data.status);
-          const msg = currentLang === 'kn' 
-            ? "ಎಐ ಸಲಹೆಯನ್ನು ಅನ್ವಯಿಸಲಾಗಿದೆ. ಜೈವಿಕ-ಟೆಲಿಮೆಟ್ರಿ ಆರೋಗ್ಯಕರ ಮಿತಿಗಳಿಗೆ ಮರಳುತ್ತಿದೆ." 
+          const msg = currentLang === 'kn'
+            ? "ಎಐ ಸಲಹೆಯನ್ನು ಅನ್ವಯಿಸಲಾಗಿದೆ. ಜೈವಿಕ-ಟೆಲಿಮೆಟ್ರಿ ಆರೋಗ್ಯಕರ ಮಿತಿಗಳಿಗೆ ಮರಳುತ್ತಿದೆ."
             : "AI suggestion deployed. Bio-telemetry is correcting back to healthy thresholds.";
           showToast(msg);
         }
@@ -1546,7 +1677,7 @@
     // Init trends chart using Chart.js
     function initChart() {
       const ctx = document.getElementById("trendsChart").getContext("2d");
-      
+
       chart = new Chart(ctx, {
         type: 'line',
         data: {
@@ -1638,7 +1769,7 @@
         const date = new Date(h.timestamp);
         return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       });
-      
+
       const healthData = history.map(h => h.silkwormHealthScore);
       const leafData = history.map(h => h.leafQualityScore);
       const riskData = history.map(h => h.outbreakRisk);
@@ -1647,7 +1778,7 @@
       chart.data.datasets[0].data = healthData;
       chart.data.datasets[1].data = leafData;
       chart.data.datasets[2].data = riskData;
-      
+
       chart.update();
     }
 
@@ -1655,10 +1786,10 @@
     function showToast(msg) {
       const toast = document.getElementById("successToast");
       const toastMessage = document.getElementById("toastMessage");
-      
+
       toastMessage.textContent = msg;
       toast.classList.add("show");
-      
+
       setTimeout(() => {
         toast.classList.remove("show");
       }, 4000);
@@ -1746,12 +1877,12 @@
       const btnAnalyzeImage = document.getElementById("btnAnalyzeImage");
 
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = function (e) {
         rawPreview.src = e.target.result;
         preprocessingContainer.style.display = "grid";
         btnAnalyzeImage.style.display = "block";
 
-        rawPreview.onload = function() {
+        rawPreview.onload = function () {
           preprocessImage(rawPreview, preprocessedCanvas);
         };
       };
@@ -1762,10 +1893,10 @@
     function preprocessImage(imgElement, canvasElement) {
       const ctx = canvasElement.getContext("2d");
       ctx.clearRect(0, 0, 224, 224);
-      
+
       // Resize to standard input shape
       ctx.drawImage(imgElement, 0, 0, 224, 224);
-      
+
       const imgData = ctx.getImageData(0, 0, 224, 224);
       const data = imgData.data;
 
@@ -1862,8 +1993,8 @@
             }
 
             confidence = Math.round(scores[maxIdx] * 100);
-            const classes = type === "silkworm" 
-              ? ["healthy", "diseased", "stressed"] 
+            const classes = type === "silkworm"
+              ? ["healthy", "diseased", "stressed"]
               : ["fresh", "medium", "poor"];
             label = classes[maxIdx];
           }
@@ -1891,7 +2022,7 @@
 
         // Post-process the classification output into telemetry updates
         let telemetryUpdate = {};
-        
+
         if (type === "silkworm") {
           if (label === "healthy") {
             status = "OK";
@@ -1968,11 +2099,11 @@
           body: JSON.stringify(record)
         });
 
-        const toastMsg = currentLang === 'kn' 
+        const toastMsg = currentLang === 'kn'
           ? `ಆನ್-ಡಿವೈಸ್ ವಿಶ್ಲೇಷಣೆ ಪೂರ್ಣಗೊಂಡಿದೆ: ${record.label} (${record.confidence})`
           : `On-device analysis complete: ${record.label} (${record.confidence})`;
         showToast(toastMsg);
-        
+
         // Refresh local history list
         loadLocalHistory();
 
@@ -2018,10 +2149,10 @@
           itemDiv.style.padding = "10px 14px";
           itemDiv.style.fontSize = "13px";
           itemDiv.style.lineHeight = "1.4";
-          
+
           let borderStyle = "border-left: 4px solid var(--primary);";
           let badgeColor = "color: var(--primary);";
-          
+
           let statusText = item.status;
           if (item.status === "Critical") {
             borderStyle = "border-left: 4px solid var(--critical);";
@@ -2047,8 +2178,8 @@
             else if (labelText === "Flacherie") labelText = "ಫ್ಲಾಚೆರಿ";
           }
 
-          let typeText = item.type === "silkworm" || item.type === "Silkworm" 
-            ? translationDict[currentLang].silkwormInspection 
+          let typeText = item.type === "silkworm" || item.type === "Silkworm"
+            ? translationDict[currentLang].silkwormInspection
             : translationDict[currentLang].mulberryInspection;
 
           let detailsText = item.details;
@@ -2107,4 +2238,5 @@
     }
   </script>
 </body>
+
 </html>
