@@ -438,7 +438,7 @@
     /* Parameters Grid */
     .params-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 15px;
     }
 
@@ -796,6 +796,7 @@
     </div>
     <ul class="sidebar-menu">
       <li><a href="index.html"><i class="fa-solid fa-home"></i> <span data-translate="home">Home</span></a></li>
+      <li><a href="/feedback"><i class="fa-solid fa-comments"></i> <span data-translate="feedbackSystem">Feedback System</span></a></li>
       <li><a href="new-batch.html"><i class="fa-solid fa-plus-circle"></i> <span data-translate="newBatch">New
             Batch</span></a></li>
       <li><a href="price-board.html"><i class="fa-solid fa-chart-line"></i> <span data-translate="priceBoard">Price
@@ -889,15 +890,7 @@
 
         <div class="params-grid">
 
-          <div class="param-card">
-            <div class="param-header">
-              <span class="param-title"><i class="fa-solid fa-bugs" style="color: var(--primary);"></i> <span
-                  data-translate="larvaeActivity">Larvae Activity</span></span>
-              <span class="param-status" id="activityStatus">OK</span>
-            </div>
-            <div class="param-value" id="activityVal">-- %</div>
-            <div class="param-range"><span data-translate="optimal">Optimal</span>: 75% - 90%</div>
-          </div>
+
 
           <!-- Leaf Details Telemetry -->
           <div class="param-card">
@@ -910,16 +903,7 @@
             <div class="param-range"><span data-translate="optimal">Optimal</span>: 70% - 80%</div>
           </div>
 
-          <div class="param-card">
-            <div class="param-header">
-              <span class="param-title"><i class="fa-solid fa-leaf" style="color: #81c784;"></i> <span
-                  data-translate="feedFreshness">Feed Freshness</span></span>
-              <span class="param-status" id="freshnessStatus">OK</span>
-            </div>
-            <div class="param-value" id="freshnessVal">-- %</div>
-            <div class="param-range"><span data-translate="optimal">Optimal</span>: 80% - 100%</div>
-          </div>
-
+          <!-- Leaf Greenness Telemetry -->
           <div class="param-card">
             <div class="param-header">
               <span class="param-title"><i class="fa-solid fa-palette" style="color: #4caf50;"></i> <span
@@ -928,16 +912,6 @@
             </div>
             <div class="param-value" id="greennessVal">-- %</div>
             <div class="param-range"><span data-translate="optimal">Optimal</span>: 80% - 100%</div>
-          </div>
-
-          <div class="param-card">
-            <div class="param-header">
-              <span class="param-title"><i class="fa-solid fa-layer-group" style="color: #ba68c8;"></i> <span
-                  data-translate="instarSuitability">Instar Suitability</span></span>
-              <span class="param-status" id="instarStatus">OK</span>
-            </div>
-            <div class="param-value" id="instarVal">--</div>
-            <div class="param-range"><span data-translate="optimal">Optimal</span>: 1 - 5</div>
           </div>
 
         </div>
@@ -1153,6 +1127,7 @@
         newBatch: "New Batch",
         priceBoard: "Price Board",
         smartMonitor: "Smart Monitor",
+        feedbackSystem: "Feedback System",
         datasetManager: "AI Dataset",
         mainTitle: "Intelligent Sericulture Monitor",
         mainSubtitle: "AI-driven Silkworm Disease Detection & Mulberry Leaf Quality Analytics",
@@ -1162,11 +1137,8 @@
         outbreakRisk: "Outbreak Incubation Risk",
         evaluatingDynamics: "Evaluating room environment dynamics...",
         telemetryFeeds: "Edge Sensors & Bio-Telemetry Feeds",
-        larvaeActivity: "Larvae Activity",
         leafMoisture: "Leaf Moisture",
-        feedFreshness: "Feed Freshness",
         leafGreenness: "Leaf Greenness",
-        instarSuitability: "Instar Suitability",
         optimal: "Optimal",
         instar: "Instar",
         statusOptimal: "Optimal",
@@ -1180,7 +1152,7 @@
         simHealthyDesc: "Ideal environmental and biological factors.",
         simGrasserieName: "Grasserie Disease Outbreak",
         simGrasserieDesc: "Lethargy, body swelling, skin lesions.",
-        simHeatName: "Ventilation & CO2 Stress",
+        simHeatName: "Ventilation Stress",
         simHeatDesc: "Chamber ventilation failure, sluggish movement.",
         simWiltName: "Dehydrated & Wilted Leaves",
         simWiltDesc: "Mulberry leaf drying, silkworm feed refusal.",
@@ -1228,6 +1200,7 @@
         newBatch: "ಹೊಸ ಬ್ಯಾಚ್",
         priceBoard: "ಬೆಲೆ ಪಟ್ಟಿ",
         smartMonitor: "ಸ್ಮಾರ್ಟ್ ಮಾನಿಟರ್",
+        feedbackSystem: "ಪ್ರತಿಕ್ರಿಯೆ ವ್ಯವಸ್ಥೆ",
         datasetManager: "ಎಐ ಡೇಟಾಸೆಟ್",
         mainTitle: "ಬುದ್ಧಿವಂತ ರೇಷ್ಮೆ ಸಾಕಣೆ ಮಾನಿಟರ್",
         mainSubtitle: "ರೇಷ್ಮೆ ಹುಳುಗಳ ರೋಗ ಪತ್ತೆ ಮತ್ತು ಹಿಪ್ಪುನೇರಳೆ ಎಲೆ ಗುಣಮಟ್ಟದ ಎಐ ವಿಶ್ಲೇಷಣೆ",
@@ -1237,11 +1210,8 @@
         outbreakRisk: "ರೋಗ ಹರಡುವಿಕೆಯ ಅಪಾಯ",
         evaluatingDynamics: "ಕೋಣೆಯ ಪರಿಸರದ ಬದಲಾವಣೆಗಳನ್ನು ಮೌಲ್ಯಮಾಪನ ಮಾಡಲಾಗುತ್ತಿದೆ...",
         telemetryFeeds: "ಎಡ್ಜ್ ಸೆನ್ಸರ್‌ಗಳು ಮತ್ತು ಜೈವಿಕ-ಟೆಲಿಮೆಟ್ರಿ ಫೀಡ್‌ಗಳು",
-        larvaeActivity: "ಲಾರ್ವಾ ಚಟುವಟಿಕೆ",
         leafMoisture: "ಎಲೆಯ ತೇವಾಂಶ",
-        feedFreshness: "ಆಹಾರದ ತಾಜಾತನ",
         leafGreenness: "ಎಲೆಯ ಹಸಿರುತನ",
-        instarSuitability: "ಇನ್‌ಸ್ಟಾರ್ ಸೂಕ್ತತೆ",
         optimal: "ಸೂಕ್ತವಾಗಿದೆ",
         instar: "ಇನ್‌ಸ್ಟಾರ್",
         statusOptimal: "ಸೂಕ್ತ",
@@ -1255,7 +1225,7 @@
         simHealthyDesc: "ಆದರ್ಶ ಪರಿಸರ ಮತ್ತು ಜೈವಿಕ ಅಂಶಗಳು.",
         simGrasserieName: "ಗ್ರಾಸ್ಸೆರಿ ರೋಗದ ಹರಡುವಿಕೆ",
         simGrasserieDesc: "ಆಲಸ್ಯ, ದೇಹದ ಊತ, ಚರ್ಮದ ಗಾಯಗಳು.",
-        simHeatName: "ವೆಂಟಿಲೇಶನ್ ಮತ್ತು CO2 ಒತ್ತಡ",
+        simHeatName: "ವೆಂಟಿಲೇಶನ್ ಒತ್ತಡ",
         simHeatDesc: "ವೆಂಟಿಲೇಶನ್ ವೈಫಲ್ಯ, ನಿಧಾನಗತಿಯ ಚಲನೆ.",
         simWiltName: "ನಿರ್ಜಲೀಕರಣಗೊಂಡ ಮತ್ತು ಒಣಗಿದ ಎಲೆಗಳು",
         simWiltDesc: "ಹಿಪ್ಪುನೇರಳೆ ಎಲೆ ಒಣಗುವುದು, ಆಹಾರ ನಿರಾಕರಣೆ.",
@@ -1448,12 +1418,9 @@
         riskDescription.textContent = translationDict[currentLang].riskLow;
       }
 
-      // Update parameters grid values (excluding CO2 and Chewing Speed)
-      updateParamCard("activityVal", "activityStatus", state.silkwormTelemetry.movementActivity, 75, 90, "%");
+      // Update parameters grid values
       updateParamCard("leafMoistureVal", "leafMoistureStatus", state.leafTelemetry.moisture, 70, 80, "%");
-      updateParamCard("freshnessVal", "freshnessStatus", state.leafTelemetry.freshnessIndex, 80, 100, "%");
       updateParamCard("greennessVal", "greennessStatus", state.leafTelemetry.colorGreenness, 80, 100, "%");
-      updateParamCard("instarVal", "instarStatus", state.leafTelemetry.instarSuitability, 1, 5, "");
 
       // Update simulation preset active button styling
       const presets = ["healthy", "grasserie", "heat_stress", "wilted_leaves", "nutrient_deficiency"];
@@ -1489,8 +1456,7 @@
           let severityStr = isCrit ? translationDict[currentLang].statusCritical : translationDict[currentLang].statusWarning;
           let msg = alert.message;
           if (currentLang === 'kn') {
-            if (msg.includes("CO2")) msg = "ಕೋಣೆಯಲ್ಲಿ ಹೆಚ್ಚಿನ ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್ ಮಟ್ಟ ಪತ್ತೆಯಾಗಿದೆ. ವೆಂಟಿಲೇಶನ್ ಪರಿಶೀಲಿಸಿ.";
-            else if (msg.includes("movement") || msg.includes("Sluggish")) msg = "ನಿಧಾನಗತಿಯ ರೇಷ್ಮೆ ಹುಳುಗಳ ಚಲನೆ ಪತ್ತೆಯಾಗಿದೆ. ಪರಿಸರವನ್ನು ಪರಿಶೀಲಿಸಿ.";
+            if (msg.includes("movement") || msg.includes("Sluggish")) msg = "ನಿಧಾನಗತಿಯ ರೇಷ್ಮೆ ಹುಳುಗಳ ಚಲನೆ ಪತ್ತೆಯಾಗಿದೆ. ಪರಿಸರವನ್ನು ಪರಿಶೀಲಿಸಿ.";
             else if (msg.includes("moisture") || msg.includes("Moisture")) msg = "ಹಿಪ್ಪುನೇರಳೆ ಎಲೆಯ ತೇವಾಂಶವು ತುಂಬಾ ಕಡಿಮೆಯಾಗಿದೆ.";
             else if (msg.includes("freshness") || msg.includes("Freshness")) msg = "ಆಹಾರದ ತಾಜಾತನ ಸೂಚ್ಯಂಕವು ಗಂಭೀರ ಮಟ್ಟದಲ್ಲಿದೆ.";
             else if (msg.includes("greenness") || msg.includes("Greenness")) msg = "ಹಿಪ್ಪುನೇರಳೆ ಎಲೆಯ ಹಸಿರುತನವು ನಿಗದಿತ ಮಿತಿಗಿಂತ ಕಡಿಮೆಯಿದೆ.";
@@ -1585,11 +1551,7 @@
       const statusEl = document.getElementById(statusId);
       if (!valEl || !statusEl) return;
 
-      if (valId === "instarVal") {
-        valEl.textContent = translationDict[currentLang].instar + " " + value.toFixed(0);
-      } else {
-        valEl.textContent = value.toFixed(1) + unit;
-      }
+      valEl.textContent = value.toFixed(1) + unit;
 
       statusEl.className = "param-status";
       if (value >= min && value <= max) {

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { useAntiGravity } from '../context/AntiGravityContext';
-import { Leaf, Droplets, Sparkles, Target } from 'lucide-react';
+import { Leaf, Droplets } from 'lucide-react';
 
 const SmartMonitorPage = () => {
   const { t } = useTranslation();
@@ -11,9 +11,7 @@ const SmartMonitorPage = () => {
   const [status, setStatus] = useState({
     leafTelemetry: {
       colorGreenness: 90.0,
-      moisture: 74.0,
-      freshnessIndex: 92.0,
-      instarSuitability: 4
+      moisture: 74.0
     }
   });
   const [loading, setLoading] = useState(true);
@@ -50,14 +48,11 @@ const SmartMonitorPage = () => {
   const simulateLocalState = () => {
     const offsetGreen = (Math.random() - 0.5) * 1.5;
     const offsetMoisture = (Math.random() - 0.5) * 1.0;
-    const offsetFresh = (Math.random() - 0.5) * 1.2;
 
     setStatus({
       leafTelemetry: {
         colorGreenness: parseFloat((90.0 + offsetGreen).toFixed(1)),
-        moisture: parseFloat((74.0 + offsetMoisture).toFixed(1)),
-        freshnessIndex: parseFloat((92.0 + offsetFresh).toFixed(1)),
-        instarSuitability: 4
+        moisture: parseFloat((74.0 + offsetMoisture).toFixed(1))
       }
     });
   };
@@ -82,26 +77,6 @@ const SmartMonitorPage = () => {
       icon: Droplets,
       iconColor: 'text-teal-400',
       badgeBg: 'bg-teal-500/10 text-teal-400 border-teal-500/20'
-    },
-    {
-      id: 'freshness',
-      title: t('monitor.feedFreshness'),
-      value: `${status.leafTelemetry?.freshnessIndex || 92.0}%`,
-      optimal: '80% - 100%',
-      badge: t('monitor.fresh'),
-      icon: Sparkles,
-      iconColor: 'text-emerald-300',
-      badgeBg: 'bg-emerald-400/10 text-emerald-300 border-emerald-400/20'
-    },
-    {
-      id: 'instar',
-      title: t('monitor.instarSuitability'),
-      value: `Instar ${status.leafTelemetry?.instarSuitability === 4 ? 'IV' : status.leafTelemetry?.instarSuitability || 'IV'}`,
-      optimal: 'Instar III - V',
-      badge: t('monitor.suitable'),
-      icon: Target,
-      iconColor: 'text-emerald-500',
-      badgeBg: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
     }
   ];
 

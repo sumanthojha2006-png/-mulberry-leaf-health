@@ -14,7 +14,8 @@
     "lightMode": "Light Mode",
     "antiGravity": "Anti-Gravity",
     "language": "Language",
-    "back": "Back"
+    "back": "Back",
+    "feedbackSystem": "Feedback System"
   },
   "landing": {
     "welcome": "Welcome to SilkTrace",
@@ -106,11 +107,10 @@
     "subtitle": "Real-time AI analytics for mulberry leaf health and silkworm feed quality.",
     "leafGreenness": "Leaf Greenness",
     "leafMoisture": "Leaf Moisture",
-    "feedFreshness": "Feed Freshness",
-    "instarSuitability": "Instar Suitability",
     "optimalRange": "Optimal Range",
     "status": "Status",
     "optimal": "Optimal",
+    "warning": "Warning",
     "fresh": "Fresh",
     "suitable": "Suitable",
     "controls": "Environmental Controls",
@@ -178,5 +178,34 @@
     "None": "None",
     "Yellow Leaf Sickness": "Yellow Leaf Sickness",
     "Leaf Rust": "Leaf Rust"
+  },
+  "feedback": {
+    "title": "Feedback System",
+    "subtitle": "Help us improve the platform with your suggestions and experience.",
+    "formCardTitle": "Submit Your Feedback",
+    "name": "Full Name",
+    "phName": "Enter your full name",
+    "email": "Email Address",
+    "phEmail": "Enter your email address",
+    "type": "Feedback Type",
+    "rating": "Rating (1-5 Stars)",
+    "detailed": "Detailed Feedback",
+    "phDetailed": "Please describe your suggestions, experience, or issues in detail...",
+    "imageUpload": "Upload Screenshot (Optional)",
+    "submit": "Submit Feedback",
+    "typeBug": "Bug Report",
+    "typeFeature": "Feature Request",
+    "typeGeneral": "General Feedback",
+    "typeData": "Data Issue",
+    "statusSectionTitle": "Feedback History & Status",
+    "statusPending": "Pending",
+    "statusReview": "In Review",
+    "statusResolved": "Resolved",
+    "successToast": "Feedback submitted successfully!",
+    "adminNotes": "Admin Action & Notes",
+    "statsTitle": "Feedback Overview",
+    "statsTotal": "Total Received",
+    "statsPendingCount": "Pending Review",
+    "statsResolvedCount": "Resolved"
   }
 }

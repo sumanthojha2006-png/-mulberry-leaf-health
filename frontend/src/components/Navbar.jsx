@@ -4,7 +4,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useAntiGravity } from '../context/AntiGravityContext';
 import {
   Sun, Moon, Globe, Orbit, LogOut, Menu, X, Leaf,
-  LayoutDashboard, PlusCircle, LineChart, Database, ShoppingCart, Home, TrendingUp
+  LayoutDashboard, PlusCircle, LineChart, Database, ShoppingCart, Home, TrendingUp, MessageSquare
 } from 'lucide-react';
 
 const Navbar = ({ currentView, setCurrentView }) => {
@@ -13,7 +13,7 @@ const Navbar = ({ currentView, setCurrentView }) => {
   const { isAntiGravityActive, toggleAntiGravity } = useAntiGravity();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+  const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true' || (currentView !== 'landing' && currentView !== 'login');
   const role = localStorage.getItem('userRole') || 'farmer';
 
   const changeLanguage = (e) => {
@@ -34,13 +34,21 @@ const Navbar = ({ currentView, setCurrentView }) => {
     if (role === 'farmer') {
       navLinks.push(
         { id: 'farmer-dashboard', label: t('global.home'), icon: Home },
+        { id: 'feedback', label: t('global.feedbackSystem'), icon: MessageSquare },
         { id: 'new-batch', label: t('global.newBatch'), icon: PlusCircle },
         { id: 'price-board', label: t('global.priceBoard'), icon: TrendingUp },
         { id: 'smart-monitor', label: t('global.smartMonitor'), icon: LineChart }
       );
     } else if (role === 'buyer') {
       navLinks.push(
-        { id: 'buyer-dashboard', label: t('global.buyerMarket'), icon: ShoppingCart }
+        { id: 'buyer-dashboard', label: t('global.buyerMarket'), icon: ShoppingCart },
+        { id: 'feedback', label: t('global.feedbackSystem'), icon: MessageSquare }
+      );
+    } else {
+      // General standard / admin role fallback
+      navLinks.push(
+        { id: 'farmer-dashboard', label: t('global.home'), icon: Home },
+        { id: 'feedback', label: t('global.feedbackSystem'), icon: MessageSquare }
       );
     }
   }

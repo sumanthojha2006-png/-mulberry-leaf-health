@@ -10,7 +10,6 @@ class MonitoringEngine {
       
       // Silkworm Chamber Telemetry
       silkwormTelemetry: {
-        co2: 650,                 // ppm (Optimal: < 1000 ppm)
         movementActivity: 85.0,   // % (Optimal: 75 - 90%)
         chewingSpeed: 80.0,       // % (Optimal: 70 - 90%)
         larvaeAnomaliesCount: 0,  // Counts of black spots, white larvae, etc.
@@ -34,7 +33,6 @@ class MonitoringEngine {
         grasserie: 0,             // % probability
         flacherie: 0,             // % probability
         pebrine: 0,               // % probability
-        heatCO2Stress: 0,         // % probability
       },
 
       alerts: [],
@@ -82,7 +80,6 @@ class MonitoringEngine {
     switch (presetName) {
       case "healthy":
         this.state.silkwormTelemetry = {
-          co2: 680,
           movementActivity: 86.0,
           chewingSpeed: 85.0,
           larvaeAnomaliesCount: 0
@@ -99,7 +96,6 @@ class MonitoringEngine {
         // Grasserie thrives in hot, humid conditions.
         // Symptoms: milky skin, hyper-active crawl then lethargic, high anomaly count.
         this.state.silkwormTelemetry = {
-          co2: 1200,
           movementActivity: 40.0, // Lethargic
           chewingSpeed: 15.0,     // Stopped feeding
           larvaeAnomaliesCount: 8  // Swollen, white larvae observed
@@ -115,7 +111,6 @@ class MonitoringEngine {
       case "heat_stress":
         // Rearing room is poorly ventilated
         this.state.silkwormTelemetry = {
-          co2: 2450,         // Dangerous (>2000 ppm)
           movementActivity: 20.0, // Sluggish/Inactive
           chewingSpeed: 35.0,
           larvaeAnomaliesCount: 2
@@ -131,7 +126,6 @@ class MonitoringEngine {
       case "wilted_leaves":
         // Feed is dried, stale, or moldy. Leads to Flacherie.
         this.state.silkwormTelemetry = {
-          co2: 850,
           movementActivity: 60.0,
           chewingSpeed: 25.0, // Rejecting feed
           larvaeAnomaliesCount: 3
@@ -147,7 +141,6 @@ class MonitoringEngine {
       case "nutrient_deficiency":
         // Leaf lacks protein/nitrogen. Silkworms feed but grow poorly.
         this.state.silkwormTelemetry = {
-          co2: 700,
           movementActivity: 75.0,
           chewingSpeed: 60.0,
           larvaeAnomaliesCount: 0
@@ -208,8 +201,7 @@ class MonitoringEngine {
         break;
 
       case "HEAT_STRESS_DETECTED":
-        // Fans and ventilation clean CO2
-        this.state.silkwormTelemetry.co2 = 600;
+        // Fans and ventilation stabilize rearing bed activity
         this.state.silkwormTelemetry.movementActivity = 82.0;
         break;
 
@@ -244,7 +236,6 @@ class MonitoringEngine {
     let grasserieProb = 0;
     let flacherieProb = 0;
     let pebrineProb = 0;
-    let heatCO2Stress = 0;
 
     // Grasserie logic: Swollen segments/milky larvae anomalies.
     if (sTel.larvaeAnomaliesCount > 0) {
@@ -270,22 +261,15 @@ class MonitoringEngine {
     }
     pebrineProb = Math.min(100, Math.round(pebrineProb));
 
-    // CO2 Environmental Stress logic
-    if (sTel.co2 > 1000) {
-      heatCO2Stress += (sTel.co2 - 1000) * 0.05;
-    }
-    heatCO2Stress = Math.min(100, Math.round(heatCO2Stress));
-
     this.state.diseases = {
       grasserie: grasserieProb,
       flacherie: flacherieProb,
-      pebrine: pebrineProb,
-      heatCO2Stress: heatCO2Stress
+      pebrine: pebrineProb
     };
 
     // Calculate Silkworm Health Score
     // Health score drops based on diseases and extreme conditions
-    let healthPenalty = (grasserieProb * 0.6) + (flacherieProb * 0.5) + (pebrineProb * 0.7) + (heatCO2Stress * 0.4);
+    let healthPenalty = (grasserieProb * 0.6) + (flacherieProb * 0.5) + (pebrineProb * 0.7);
     if (sTel.movementActivity < 60) {
       healthPenalty += (60 - sTel.movementActivity) * 0.5;
     }
@@ -320,7 +304,7 @@ class MonitoringEngine {
 
 
     // 4. ALERTS AND AUTOMATED RECOMMENDATIONS GENERATOR
-    this.generateAlertsAndRecommendations(grasserieProb, flacherieProb, pebrineProb, heatCO2Stress);
+    this.generateAlertsAndRecommendations(grasserieProb, flacherieProb, pebrineProb);
 
     // 5. UPDATE HISTORICAL STREAM
     // Save current values in local memory log (limited to last 20 points)
@@ -336,7 +320,7 @@ class MonitoringEngine {
     }
   }
 
-  generateAlertsAndRecommendations(grasserie, flacherie, pebrine, heatCO2) {
+  generateAlertsAndRecommendations(grasserie, flacherie, pebrine) {
     const sTel = this.state.silkwormTelemetry;
     const lTel = this.state.leafTelemetry;
     
@@ -403,24 +387,7 @@ class MonitoringEngine {
       });
     }
 
-    // ENVIRONMENTAL STRESS ALERTS
-    if (heatCO2 > 30) {
-      const severity = heatCO2 > 65 ? "critical" : "warning";
-      this.state.alerts.push({
-        id: "alert_heat_co2",
-        severity,
-        type: "env",
-        message: `Environmental Stress: CO2 is ${sTel.co2} ppm (Optimal: <1000 ppm).`,
-        timestamp: new Date().toISOString()
-      });
 
-      this.addRecommendation({
-        id: "rec_environment",
-        action: "Adjust Ventilation Settings",
-        description: "Turn on rearing room exhaust fans to flush out CO2.",
-        trigger: "HEAT_STRESS_DETECTED"
-      });
-    }
 
     // LEAF QUALITY ALERTS
     if (this.state.leafQualityScore < 75) {

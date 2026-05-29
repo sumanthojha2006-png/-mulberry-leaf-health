@@ -15,24 +15,74 @@ import SmartMonitorPage from './pages/SmartMonitorPage';
 import PriceBoardPage from './pages/PriceBoardPage';
 import DatasetManagerPage from './pages/DatasetManagerPage';
 import BuyerDashboard from './pages/BuyerDashboard';
+import FeedbackSystemPage from './pages/FeedbackSystemPage';
 
 const AppContent = () => {
   const { isAntiGravityActive } = useAntiGravity();
-  const [currentView, setCurrentView] = useState('landing');
-  const [selectedBatchId, setSelectedBatchId] = useState(null);
-  const [loginRole, setLoginRole] = useState('farmer');
-
-  useEffect(() => {
-    // Check if user is already logged in
+  // Synchronously analyze initial URL & login state to prevent render flashes/redirect issues
+  const getInitialView = () => {
+    const path = window.location.pathname;
+    const hash = window.location.hash;
+    if (path === '/feedback' || path === '/feedback/' || hash === '#/feedback' || hash === '#feedback' || hash.includes('feedback')) {
+      return 'feedback';
+    }
     const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
     const role = localStorage.getItem('userRole');
     if (isLoggedIn && role) {
-      if (role === 'buyer') {
-        setCurrentView('buyer-dashboard');
+      return role === 'buyer' ? 'buyer-dashboard' : 'farmer-dashboard';
+    }
+    return 'landing';
+  };
+
+  const [currentView, setCurrentViewState] = useState(getInitialView);
+  const [selectedBatchId, setSelectedBatchId] = useState(null);
+  const [loginRole, setLoginRole] = useState('farmer');
+
+  // Custom routing helper to sync State and URL
+  const setCurrentView = (view) => {
+    const isStaticServer = window.location.protocol === 'file:' || 
+      (window.location.port && window.location.port !== '5173' && window.location.port !== '5000');
+
+    if (view === 'feedback') {
+      if (isStaticServer) {
+        window.location.hash = '/feedback';
       } else {
-        setCurrentView('farmer-dashboard');
+        if (window.location.pathname !== '/feedback') {
+          window.history.pushState({}, '', '/feedback');
+        }
+      }
+    } else {
+      if (isStaticServer) {
+        if (window.location.hash.includes('feedback')) {
+          window.location.hash = '';
+        }
+      } else {
+        if (window.location.pathname !== '/') {
+          window.history.pushState({}, '', '/');
+        }
       }
     }
+    setCurrentViewState(view);
+  };
+
+  useEffect(() => {
+    const handleUrlRouting = () => {
+      const path = window.location.pathname;
+      const hash = window.location.hash;
+      if (path === '/feedback' || path === '/feedback/' || hash === '#/feedback' || hash === '#feedback' || hash.includes('feedback')) {
+        setCurrentViewState('feedback');
+        return true;
+      }
+      return false;
+    };
+
+    // Listen for back/forward navigation and hash changes
+    window.addEventListener('popstate', handleUrlRouting);
+    window.addEventListener('hashchange', handleUrlRouting);
+    return () => {
+      window.removeEventListener('popstate', handleUrlRouting);
+      window.removeEventListener('hashchange', handleUrlRouting);
+    };
   }, []);
 
   const handleSelectRole = (role) => {
@@ -82,6 +132,8 @@ const AppContent = () => {
         return <PriceBoardPage />;
       case 'dataset-manager':
         return <DatasetManagerPage />;
+      case 'feedback':
+        return <FeedbackSystemPage />;
       case 'buyer-dashboard':
         return (
           <BuyerDashboard 

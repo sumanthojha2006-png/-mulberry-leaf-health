@@ -27,6 +27,17 @@ app.use(cors());
 
 // Serve static HTML and JS files from the project root directory
 app.use(express.static(__dirname));
+app.use("/assets", express.static(path.join(__dirname, "frontend", "dist", "assets")));
+
+app.get("/feedback", (req, res) => {
+  const reactIndexPath = path.join(__dirname, "frontend", "dist", "index.html");
+  if (fs.existsSync(reactIndexPath)) {
+    res.sendFile(reactIndexPath);
+  } else {
+    // Fallback: if React build is not present, serve monitoring.html
+    res.sendFile(path.join(__dirname, "monitoring.html"));
+  }
+});
 
 // MongoDB connection with local JSON fallback
 let isMongoConnected = false;
