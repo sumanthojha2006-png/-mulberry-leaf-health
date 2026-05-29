@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8">
+  <title id="pageTitle">ಹೊಸ ಕೋಕೂನ್ ಬ್ಯಾಚ್ ನೋಂದಣಿ | Register New Cocoon Batch</title>
+  <!-- Google Fonts Outfit & Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- QRCode.js library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --primary-color: #2f5d3a;
+      --primary-light: #e8f5e9;
+      --accent-color: #b45309;
+      --bg-gradient: linear-gradient(135deg, #e8f5e9, #a5d6a7, #81c784);
+      --font-title: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      margin: 0;
+      display: flex;
+      background: var(--bg-gradient);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      min-height: 100vh;
+    }
+
+    @keyframes gradientShift {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .sidebar {
+      width: 240px;
+      background: var(--primary-color);
+      color: white;
+      padding: 30px 20px;
+      box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .sidebar h2 {
+      margin: 0;
+      font-family: var(--font-title);
+      font-size: 24px;
+      font-weight: 800;
+      text-align: center;
+      border-bottom: 2px solid rgba(255,255,255,0.1);
+      padding-bottom: 15px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sidebar li a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-weight: 600;
+      display: block;
+      padding: 12px 16px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar li a:hover, .sidebar li a.active {
+      background: rgba(255,255,255,0.15);
+      color: white;
+      transform: translateX(5px);
+    }
+
+    .container {
+      flex: 1;
+      padding: 40px;
+      max-width: 800px;
+      box-sizing: border-box;
+    }
+
+    h2.form-title {
+      font-family: var(--font-title);
+      color: var(--primary-color);
+      font-size: 32px;
+      font-weight: 800;
+      margin-top: 0;
+      margin-bottom: 25px;
+    }
+
+    form {
+      background: rgba(255,255,255,0.95);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    label {
+      font-weight: 700;
+      color: #275331;
+      display: block;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+      font-family: var(--font-body);
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 6px rgba(47,143,70,0.3);
+      outline: none;
+    }
+
+    /* Scan info block */
+    .scan-info-block {
+      background: #e8f5e9;
+      border: 1px solid #c8e6c9;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scan-info-block.warning {
+      background: #fff3e0;
+      border-color: #ffe0b2;
+      color: #e65100;
+    }
+
+    button {
+      margin-top: 25px;
+      background: linear-gradient(90deg, #2f8f46, #43a047);
+      color: white;
+      border: none;
+      padding: 16px;
+      width: 100%;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(47,143,70,0.25);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+
+    #qrcodeContainer {
+      display: none;
+      margin-top: 30px;
+      text-align: center;
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      border: 1px solid #eee;
+    }
+
+    #qrcode {
+      display: inline-block;
+      margin-top: 15px;
+    }
+
+    a.back-link {
+      display: inline-block;
+      margin-top: 25px;
+      color: var(--primary-color);
+      font-weight: bold;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    a.back-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Language select */
+    .lang-container {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 15px;
+    }
+
+    #langSelect {
+      width: auto;
+      font-size: 14px;
+      padding: 6px 12px;
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+      background: white;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 6px;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2 id="sbTitle">ರೈತರ ಡೆಸ್ಕ್</h2>
+    <ul>
+      <li><a href="index.html" id="sbHome">ಮುಖಪುಟ (Home)</a></li>
+      <li><a href="new-batch.html" class="active" id="sbNewBatch">ಹೊಸ ಬ್ಯಾಚ್ ನೋಂದಣಿ</a></li>
+      <li><a href="price-board.html" id="sbPrices">ಮಾರುಕಟ್ಟೆ ಧಾರಣೆ (Prices)</a></li>
+      <li><a href="monitoring.html" id="sbMonitor">ಸ್ಮಾರ್ಟ್ ಮಾನಿಟರಿಂಗ್</a></li>
+      <li><a href="dataset.html" id="sbDataset">ಡೇಟಾಸೆಟ್ ಮ್ಯಾನೇಜರ್</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main content -->
+  <div class="container">
+    <div class="lang-container">
+      <select id="langSelect">
+        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <h2 class="form-title" id="formTitle">ಹೊಸ ಕೋಕೂನ್ ಬ್ಯಾಚ್ ನೋಂದಣಿ</h2>
+
+    <form id="batchForm">
+      <label id="lblFarmer">ರೈತನ ಹೆಸರು (Farmer Name) *</label>
+      <input type="text" id="farmerName" required>
+
+      <label id="lblDate">ಕೊಯ್ಲು ದಿನಾಂಕ (Harvest Date) *</label>
+      <input type="date" id="harvestDate" required>
+
+      <label id="lblLocation">ಸ್ಥಳ (Location) *</label>
+      <select id="location" required style="margin-top: 6px;">
+        <option value="Ramanagara">Ramanagara / ರಾಮನಗರ</option>
+        <option value="Sidlaghatta">Sidlaghatta / ಶಿಡ್ಲಘಟ್ಟ</option>
+        <option value="Kanakapura">Kanakapura / ಕನಕಪುರ</option>
+        <option value="Channapatna">Channapatna / ಚನ್ನಪಟ್ಟಣ</option>
+        <option value="Kolar">Kolar / ಕೋಲಾರ</option>
+      </select>
+
+      <label id="lblQuantity">ಪ್ರಮಾಣ (Quantity in kg) *</label>
+      <input type="number" id="quantity" step="0.1" required min="0.1">
+
+      <label id="lblUPI">ಪಾವತಿಗಾಗಿ UPI ಐಡಿ (UPI ID for Payments) *</label>
+      <input type="text" id="farmerUPI" placeholder="e.g. farmer1@upi" required>
+
+      <label id="lblNotes">ಗುಣಮಟ್ಟದ ಟಿಪ್ಪಣಿಗಳು (Quality Notes)</label>
+      <textarea id="qualityNotes" rows="3"></textarea>
+
+      <!-- Leaf Scan Attachment Details -->
+      <label id="lblLeafScan">ಹಿಪ್ಪುನೇರಳೆ ಎಲೆ ಗುಣಮಟ್ಟ ಪರಿಶೀಲನೆ (Leaf Quality Verification)</label>
+      <div id="leafScanInfo" class="scan-info-block">
+        <!-- Will be filled by js -->
+      </div>
+
+      <button type="submit" id="btnSubmit">ಬ್ಯಾಚ್ ನೋಂದಾಯಿಸಿ & ಕ್ಯೂಆರ್ ಕೋಡ್ ರಚಿಸಿ</button>
+    </form>
+
+    <!-- QR code preview -->
+    <div id="qrcodeContainer">
+      <h3 id="qrTitle" style="color: var(--primary-color); margin: 0 0 10px 0;">ಬ್ಯಾಚ್ ಟ್ರೇಸಿಬಿಲಿಟಿ ಕ್ಯೂಆರ್ ಕೋಡ್</h3>
+      <p id="qrDesc" style="color: #666; font-size: 14px; margin: 0 0 15px 0;">ಖರೀದಿದಾರರು ಈ ಕೋಡ್ ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡುವ ಮೂಲಕ ಪಾರದರ್ಶಕತೆ ವರದಿ ಹಾಗೂ ಗುಣಮಟ್ಟವನ್ನು ಪರಿಶೀಲಿಸಬಹುದು.</p>
+      <div id="qrcode"></div>
+    </div>
+
+    <a href="index.html" class="back-link" id="backLink">← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ</a>
+  </div>
+
+  <script>
+    // Security check
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+
+    const localTranslation = {
+      "Home": "ಮುಖಪುಟ",
+      "New Batch": "ಹೊಸ ಬ್ಯಾಚ್",
+      "Price Board": "ಮಾರುಕಟ್ಟೆ ಧಾರಣೆ",
+      "Smart Monitoring": "ಸ್ಮಾರ್ಟ್ ಮಾನಿಟರಿಂಗ್",
+      "Dataset Manager": "ಡೇಟಾಸೆಟ್ ಮ್ಯಾನೇಜರ್",
+      "Register New Cocoon Batch": "ಹೊಸ ಕೋಕೂನ್ ಬ್ಯಾಚ್ ನೋಂದಣಿ",
+      "Farmer Name *": "ರೈತನ ಹೆಸರು (Farmer Name) *",
+      "Harvest Date *": "ಕೊಯ್ಲು ದಿನಾಂಕ (Harvest Date) *",
+      "Location *": "ಸ್ಥಳ (Location) *",
+      "Quantity (kg) *": "ಪ್ರಮಾಣ (Quantity in kg) *",
+      "UPI ID for Payments *": "ಪಾವತಿಗಾಗಿ UPI ಐಡಿ (UPI ID for Payments) *",
+      "Quality Notes": "ಗುಣಮಟ್ಟದ ಟಿಪ್ಪಣಿಗಳು (Quality Notes)",
+      "Leaf Quality Verification": "ಹಿಪ್ಪುನೇರಳೆ ಎಲೆ ಗುಣಮಟ್ಟ ಪರಿಶೀಲನೆ (Leaf Quality Verification)",
+      "Register Batch & Generate QR Code": "ಬ್ಯಾಚ್ ನೋಂದಾಯಿಸಿ & ಕ್ಯೂಆರ್ ಕೋಡ್ ರಚಿಸಿ",
+      "Back to Dashboard": "← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ",
+      "Verified Leaf quality: ": "ಪರಿಶೀಲಿಸಿದ ಎಲೆಯ ಗುಣಮಟ್ಟ: ",
+      "Disease: ": "ರೋಗ: ",
+      "Confidence: ": "ವಿಶ್ವಾಸಾರ್ಹತೆ: ",
+      "Healthy": "ಆರೋಗ್ಯಕರ",
+      "Medium": "ಮಧ್ಯಮ",
+      "Poor": "ಕಳಪೆ",
+      "None": "ಯಾವುದೂ ಇಲ್ಲ",
+      "Yellow Leaf Sickness": "ಹಳದಿ ಎಲೆ ರೋಗ",
+      "Leaf Rust": "ಎಲೆ ತುಕ್ಕು ರೋಗ",
+      "No recent leaf scan detected. Go back to home to scan a leaf for higher verification status.": "ಯಾವುದೇ ಇತ್ತೀಚಿನ ಎಲೆ ಸ್ಕ್ಯಾನ್ ಕಂಡುಬಂದಿಲ್ಲ. ಹೆಚ್ಚಿನ ಪರಿಶೀಲನೆಗಾಗಿ ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ ಎಲೆಯನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.",
+      "Batch Traceability QR Code": "ಬ್ಯಾಚ್ ಟ್ರೇಸಿಬಿಲಿಟಿ ಕ್ಯೂಆರ್ ಕೋಡ್",
+      "Buyers can scan this code to view the verified leaf quality, rearing environment conditions, and leave feedback.": "ಖರೀದಿದಾರರು ಈ ಕೋಡ್ ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡುವ ಮೂಲಕ ಪಾರದರ್ಶಕತೆ ವರದಿ ಹಾಗೂ ಗುಣಮಟ್ಟವನ್ನು ಪರಿಶೀಲಿಸಬಹುದು ಮತ್ತು ವಿಮರ್ಶೆಯನ್ನು ಬರೆಯಬಹುದು.",
+      "Batch registered successfully!": "ಬ್ಯಾಚ್ ಯಶಸ್ವಿಯಾಗಿ ನೋಂದಾಯಿಸಲ್ಪಟ್ಟಿದೆ!",
+      "Saved offline! We will sync this batch once you connect to the internet.": "ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ! ನೀವು ಇಂಟರ್ನೆಟ್‌ಗೆ ಸಂಪರ್ಕ ಹೊಂದಿದ ತಕ್ಷಣ ನಾವು ಈ ಬ್ಯಾಚ್ ಅನ್ನು ಸಿಂಕ್ ಮಾಡುತ್ತೇವೆ.",
+      "UPI payment link active for ": "UPI ಪಾವತಿ ಲಿಂಕ್ ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ: "
+    };
+
+    const langSelect = document.getElementById("langSelect");
+    let currentLang = localStorage.getItem("selectedLanguage") || "kn";
+    
+    // Autofill logged-in farmer's name
+    const username = localStorage.getItem("username") || "";
+    if (username.startsWith("farmer")) {
+      document.getElementById("farmerName").value = username === "farmer1" ? "Ramesh Gowda" : "Siddappa K";
+      document.getElementById("farmerUPI").value = username === "farmer1" ? "rameshgowda@ybl" : "siddappak@oksbi";
+    }
+
+    // Set Harvest Date default to today
+    document.getElementById("harvestDate").valueAsDate = new Date();
+
+    let leafResult = null;
+    try {
+      leafResult = JSON.parse(localStorage.getItem("lastLeafScan"));
+    } catch(e) {}
+
+    let weatherResult = null;
+    try {
+      weatherResult = JSON.parse(localStorage.getItem("lastWeather"));
+    } catch(e) {}
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("selectedLanguage", lang);
+
+      if (lang === "kn") {
+        document.getElementById("formTitle").textContent = localTranslation["Register New Cocoon Batch"];
+        document.getElementById("sbTitle").textContent = "ರೈತರ ಡೆಸ್ಕ್";
+        document.getElementById("sbHome").textContent = "ಮುಖಪುಟ";
+        document.getElementById("sbNewBatch").textContent = "ಹೊಸ ಬ್ಯಾಚ್ ನೋಂದಣಿ";
+        document.getElementById("sbPrices").textContent = "ಮಾರುಕಟ್ಟೆ ಧಾರಣೆ";
+        document.getElementById("sbMonitor").textContent = "ಸ್ಮಾರ್ಟ್ ಮಾನಿಟರಿಂಗ್";
+        document.getElementById("sbDataset").textContent = "ಡೇಟಾಸೆಟ್ ಮ್ಯಾನೇಜರ್";
+
+        document.getElementById("lblFarmer").textContent = localTranslation["Farmer Name *"];
+        document.getElementById("lblDate").textContent = localTranslation["Harvest Date *"];
+        document.getElementById("lblLocation").textContent = localTranslation["Location *"];
+        document.getElementById("lblQuantity").textContent = localTranslation["Quantity (kg) *"];
+        document.getElementById("lblUPI").textContent = localTranslation["UPI ID for Payments *"];
+        document.getElementById("lblNotes").textContent = localTranslation["Quality Notes"];
+        document.getElementById("lblLeafScan").textContent = localTranslation["Leaf Quality Verification"];
+        document.getElementById("btnSubmit").textContent = localTranslation["Register Batch & Generate QR Code"];
+        document.getElementById("backLink").textContent = localTranslation["Back to Dashboard"];
+        document.getElementById("qrTitle").textContent = localTranslation["Batch Traceability QR Code"];
+        document.getElementById("qrDesc").textContent = localTranslation["Buyers can scan this code to view the verified leaf quality, rearing environment conditions, and leave feedback."];
+      } else {
+        document.getElementById("formTitle").textContent = "Register New Cocoon Batch";
+        document.getElementById("sbTitle").textContent = "Farmer's Desk";
+        document.getElementById("sbHome").textContent = "Home";
+        document.getElementById("sbNewBatch").textContent = "New Batch";
+        document.getElementById("sbPrices").textContent = "Price Board";
+        document.getElementById("sbMonitor").textContent = "Smart Monitoring";
+        document.getElementById("sbDataset").textContent = "Dataset Manager";
+
+        document.getElementById("lblFarmer").textContent = "Farmer Name *";
+        document.getElementById("lblDate").textContent = "Harvest Date *";
+        document.getElementById("lblLocation").textContent = "Location *";
+        document.getElementById("lblQuantity").textContent = "Quantity (kg) *";
+        document.getElementById("lblUPI").textContent = "UPI ID for Payments *";
+        document.getElementById("lblNotes").textContent = "Quality Notes";
+        document.getElementById("lblLeafScan").textContent = "Leaf Quality Verification";
+        document.getElementById("btnSubmit").textContent = "Register Batch & Generate QR Code";
+        document.getElementById("backLink").textContent = "← Back to Dashboard";
+        document.getElementById("qrTitle").textContent = "Batch Traceability QR Code";
+        document.getElementById("qrDesc").textContent = "Buyers can scan this code to view the verified leaf quality, rearing environment conditions, and leave feedback.";
+      }
+
+      renderLeafScanStatus();
+    }
+
+    function renderLeafScanStatus() {
+      const infoDiv = document.getElementById("leafScanInfo");
+      if (leafResult) {
+        infoDiv.className = "scan-info-block";
+        const qVal = currentLang === "kn" ? (localTranslation[leafResult.quality] || leafResult.quality) : leafResult.quality;
+        const dVal = currentLang === "kn" ? (localTranslation[leafResult.disease] || leafResult.disease) : leafResult.disease;
+        
+        infoDiv.innerHTML = `
+          <div style="font-weight: bold; color: #2e7d32; display: flex; align-items: center; gap: 8px;">
+            <span>✅</span> <span id="vLeafText">${currentLang === "kn" ? localTranslation["Verified Leaf quality: "] : "Verified Leaf quality: "} ${qVal}</span>
+          </div>
+          <div><strong>${currentLang === "kn" ? localTranslation["Disease: "] : "Disease: "}</strong> ${dVal}</div>
+          <div><strong>${currentLang === "kn" ? localTranslation["Confidence: "] : "Confidence: "}</strong> ${(leafResult.confidence * 100).toFixed(0)}%</div>
+        `;
+      } else {
+        infoDiv.className = "scan-info-block warning";
+        infoDiv.innerHTML = `
+          <div style="font-weight: bold; display: flex; align-items: center; gap: 8px;">
+            <span>⚠️</span> <span>${currentLang === "kn" ? "ಸ್ಕ್ಯಾನ್ ಮಾಹಿತಿ ಇಲ್ಲ" : "No Scan Data"}</span>
+          </div>
+          <div style="font-size: 13px; margin-top: 4px;">
+            ${currentLang === "kn" 
+              ? localTranslation["No recent leaf scan detected. Go back to home to scan a leaf for higher verification status."]
+              : "No recent leaf scan detected. Go back to home to scan a leaf for higher verification status."}
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById("batchForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const batch = {
+        farmerName: document.getElementById("farmerName").value,
+        harvestDate: document.getElementById("harvestDate").value,
+        location: document.getElementById("location").value,
+        quantity: parseFloat(document.getElementById("quantity").value),
+        qualityNotes: document.getElementById("qualityNotes").value,
+        farmerUPI: document.getElementById("farmerUPI").value,
+        // Attach verified leaf qualities
+        leafQuality: leafResult ? leafResult.quality : "Healthy",
+        leafDisease: leafResult ? leafResult.disease : "None",
+        leafConfidence: leafResult ? leafResult.confidence : 1.0,
+        // Attach current rearing weather conditions
+        temperature: weatherResult ? weatherResult.temperature : "29°C",
+        humidity: weatherResult ? weatherResult.humidity : "68%",
+        condition: weatherResult ? weatherResult.condition : "Sunny"
+      };
+
+      if (navigator.onLine) {
+        // Send to backend
+        fetch("/api/batch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(batch)
+        })
+        .then(res => res.json())
+        .then(data => {
+          alert(currentLang === "kn" ? localTranslation["Batch registered successfully!"] : "Batch registered successfully!");
+          generateTraceabilityQR(data._id);
+          // Clear scan result from cache after submission
+          localStorage.removeItem("lastLeafScan");
+        })
+        .catch(err => {
+          console.error("Failed to register batch via server. Saving offline...", err);
+          saveBatchOffline(batch);
+        });
+      } else {
+        saveBatchOffline(batch);
+      }
+    });
+
+    function saveBatchOffline(batch) {
+      const tempId = "off_" + Date.now().toString(36) + Math.random().toString(36).substr(2, 4);
+      const offlineBatch = {
+        _id: tempId,
+        ...batch,
+        timestamp: new Date().toISOString()
+      };
+
+      const pending = JSON.parse(localStorage.getItem("pendingBatches")) || [];
+      pending.push(offlineBatch);
+      localStorage.setItem("pendingBatches", JSON.stringify(pending));
+
+      alert(currentLang === "kn" 
+        ? localTranslation["Saved offline! We will sync this batch once you connect to the internet."] 
+        : "Saved offline! We will sync this batch once you connect to the internet.");
+
+      generateTraceabilityQR(tempId);
+      // Clear scan cache
+      localStorage.removeItem("lastLeafScan");
+    }
+
+    function generateTraceabilityQR(batchId) {
+      document.getElementById("qrcode").innerHTML = "";
+      const container = document.getElementById("qrcodeContainer");
+      container.style.display = "block";
+      
+      const batchUrl = window.location.origin + "/batch-details.html?id=" + batchId;
+      
+      new QRCode(document.getElementById("qrcode"), {
+        text: batchUrl,
+        width: 180,
+        height: 180,
+        colorDark : "#2f5d3a",
+        colorLight : "#ffffff"
+      });
+
+      // Scroll to QR Code
+      container.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    langSelect.addEventListener("change", (e) => {
+      applyLanguage(e.target.value);
+    });
+
+    // Run initialization
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>

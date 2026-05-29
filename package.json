@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.22.0",
+    "adm-zip": "^0.5.17",
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "jimp": "^1.6.1",
+    "mongoose": "^9.6.3",
+    "puppeteer": "^24.34.0",
+    "socket.io": "^4.8.3",
+    "xlsx": "^0.18.5"
+  }
+}

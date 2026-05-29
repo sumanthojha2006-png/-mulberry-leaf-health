@@ -1,0 +1,13 @@
+[
+  {
+    "imageName": "leaf_test.png",
+    "type": "Mulberry Leaf",
+    "label": "Fresh",
+    "confidence": "95%",
+    "status": "OK",
+    "details": "Vibrant green shoots. Leaf moisture and greenness optimal.",
+    "method": "Mock Model (50/50)",
+    "id": "mppm75dhc593q",
+    "timestamp": "2026-05-28T14:55:08.021Z"
+  }
+]

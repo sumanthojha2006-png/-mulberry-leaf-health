@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Transport Request Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #a5d6a7, #e8f5e9);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #2e7d32;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+    }
+    header p {
+      margin: 5px 0 0;
+      font-size: 14px;
+    }
+    table {
+      width: 90%;
+      margin: 30px auto;
+      border-collapse: collapse;
+      background-color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    th {
+      background-color: #1b5e20;
+      color: white;
+      padding: 12px;
+      text-align: left;
+    }
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+    td button {
+      background-color: #43a047;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    td button:hover {
+      background-color: #2e7d32;
+    }
+    #tracking {
+      width: 90%;
+      margin: 20px auto;
+      padding: 15px;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Driver Dashboard</h1>
+    <p>Manage pickup requests and track location</p>
+  </header>
+
+  <table id="requestsTable">
+    <thead>
+      <tr>
+        <th>Origin</th>
+        <th>Destination</th>
+        <th>Quantity</th>
+        <th>Date/Time</th>
+        <th>Cost</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="requestsBody"></tbody>
+  </table>
+
+  <div id="tracking">
+    <h3>Live Tracking</h3>
+    <p id="location">Waiting for updates...</p>
+  </div>
+
+  <script>
+    function loadRequests() {
+      let requests = JSON.parse(localStorage.getItem("pickupRequests")) || [];
+      let tbody = document.getElementById("requestsBody");
+      tbody.innerHTML = "";
+
+      requests.forEach((req, index) => {
+        let row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${req.origin}</td>
+          <td>${req.destination}</td>
+          <td>${req.quantity} kg</td>
+          <td>${req.pickupTime}</td>
+          <td>₹${req.cost}</td>
+          <td>${req.status}</td>
+          <td>
+            <button onclick="acceptRequest(${index})">Accept</button>
+            <button onclick="declineRequest(${index})">Decline</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function acceptRequest(index) {
+      let requests = JSON.parse(localStorage.getItem("pickupRequests")) || [];
+      requests[index].status = "Accepted";
+      localStorage.setItem("pickupRequests", JSON.stringify(requests));
+      loadRequests();
+    }
+
+    function declineRequest(index) {
+      let requests = JSON.parse(localStorage.getItem("pickupRequests")) || [];
+      requests[index].status = "Declined";
+      localStorage.setItem("pickupRequests", JSON.stringify(requests));
+      loadRequests();
+    }
+
+    // Mock live tracking
+    function randomCoordinate() {
+      let lat = (Math.random() * (15 - 12) + 12).toFixed(4);
+      let lon = (Math.random() * (78 - 74) + 74).toFixed(4);
+      return { lat, lon };
+    }
+
+    function updateLocation() {
+      let coord = randomCoordinate();
+      document.getElementById("location").innerText =
+        `Driver Location: Lat ${coord.lat}, Lon ${coord.lon}`;
+    }
+
+    setInterval(updateLocation, 5000); // update every 5 seconds
+
+    loadRequests();
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prototype Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h2 { color: #2e7d32; }
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    th, td { border: 1px solid #ddd; padding: 8px; }
+    th { background: #2e7d32; color: white; }
+    button { margin: 2px; padding: 5px 10px; }
+    #tracking { margin-top: 20px; padding: 10px; background: #f1f8e9; }
+  </style>
+</head>
+<body>
+  <h2>Transport Request (Farmer/Buyer)</h2>
+  <form id="pickupForm">
+    Origin: <input type="text" id="origin" required>
+    Destination: <input type="text" id="destination" required>
+    Quantity (kg): <input type="number" id="quantity" required>
+    Date/Time: <input type="datetime-local" id="pickupTime" required>
+    <button type="submit">Submit Request</button>
+  </form>
+  <p id="estimate"></p>
+
+  <h2>Driver View</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Origin</th><th>Destination</th><th>Quantity</th>
+        <th>Date/Time</th><th>Cost</th><th>Status</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="requestsBody"></tbody>
+  </table>
+
+  <div id="tracking">
+    <h3>Live Tracking (Mock)</h3>
+    <p id="location">Waiting for updates...</p>
+  </div>
+
+<script>
+  // --- Transport Request Form ---
+  document.getElementById("pickupForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    let origin = document.getElementById("origin").value;
+    let destination = document.getElementById("destination").value;
+    let quantity = parseFloat(document.getElementById("quantity").value);
+    let pickupTime = document.getElementById("pickupTime").value;
+
+    // Dummy cost calculation
+    let distanceKm = Math.floor(Math.random() * 50) + 10;
+    let cost = (distanceKm * 10) + (quantity * 2);
+
+    document.getElementById("estimate").innerText =
+      `Estimated cost: ₹${cost} (Distance: ${distanceKm} km)`;
+
+    let requests = JSON.parse(localStorage.getItem("pickupRequests")) || [];
+    requests.push({ origin, destination, quantity, pickupTime, cost, status: "Pending" });
+    localStorage.setItem("pickupRequests", JSON.stringify(requests));
+    loadRequests();
+  });
+
+  // --- Driver View ---
+  function loadRequests() {
+    let requests = JSON.parse(localStorage.getItem("pickupRequests")) || [];
+    let tbody = document.getElementById("requestsBody");
+    tbody.innerHTML = "";
+    requests.forEach((req, index) => {
+      let row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${req.origin}</td>
+        <td>${req.destination}</td>
+        <td>${req.quantity} kg</td>
+        <td>${req.pickupTime}</td>
+        <td>₹${req.cost}</td>
+        <td>${req.status}</td>
+        <td>
+          <button onclick="acceptRequest(${index})">Accept</button>
+          <button onclick="declineRequest(${index})">Decline</button>
+        </td>
+      `;
+      tbody.appendChild(row);
+    });
+  }
+
+  function acceptRequest(index) {
+    let requests = JSON.parse(localStorage.getItem("pickupRequests")) || [];
+    requests[index].status = "Accepted";
+    localStorage.setItem("pickupRequests", JSON.stringify(requests));
+    loadRequests();
+  }
+
+  function declineRequest(index) {
+    let requests = JSON.parse(localStorage.getItem("pickupRequests")) || [];
+    requests[index].status = "Declined";
+    localStorage.setItem("pickupRequests", JSON.stringify(requests));
+    loadRequests();
+  }
+
+  // --- Live Tracking (Mock) ---
+  function randomCoordinate() {
+    let lat = (Math.random() * (15 - 12) + 12).toFixed(4);
+    let lon = (Math.random() * (78 - 74) + 74).toFixed(4);
+    return { lat, lon };
+  }
+
+  function updateLocation() {
+    let coord = randomCoordinate();
+    document.getElementById("location").innerText =
+      `Driver Location: Lat ${coord.lat}, Lon ${coord.lon}`;
+  }
+
+  setInterval(updateLocation, 5000); // update every 5 seconds
+  loadRequests();
+</script>
+</body>
+</html>

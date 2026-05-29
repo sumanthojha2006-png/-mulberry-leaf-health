@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Transparency App</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* 🌱 Animated gradient background */
+      background: linear-gradient(135deg, #dcedc8, #2d602e, #81c784);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative circles for depth */
+    body::before {
+      content: "";
+      position: absolute;
+      top: -100px;
+      left: -100px;
+      width: 300px;
+      height: 300px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: absolute;
+      bottom: -120px;
+      right: -120px;
+      width: 350px;
+      height: 350px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    @keyframes gradientShift {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+      max-width: 450px;
+      width: 90%;
+      animation: bounceIn 1s ease;
+      z-index: 1;
+    }
+
+    h1 {
+      color: #2f5d3a;
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 35px;
+    }
+
+    .btn {
+      padding: 16px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 12px 0;
+      width: 100%;
+      transition: all 0.3s ease;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .farmer {
+      background: linear-gradient(90deg, #2f8f46, #43a047);
+      color: white;
+    }
+
+    .buyer {
+      background: linear-gradient(90deg, #b45309, #ef6c00);
+      color: white;
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 14px;
+      color: #666;
+      font-style: italic;
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      60% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div style="position: absolute; top: 20px; right: 20px; z-index: 10;">
+    <select id="langSelect" style="font-size: 16px; padding: 6px 12px; border: 2px solid #2f5d3a; border-radius: 6px; background: white; cursor: pointer; font-weight: bold; color: #2f5d3a;">
+      <option value="kn">ಕನ್ನಡ (Kannada)</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
+  <div class="container">
+    <h1 style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+      <span>🌱</span>
+      <span id="title">ಸಿಲ್ಕ್‌ಟ್ರೇಸ್ (SilkTrace)</span>
+    </h1>
+    <p id="tagline" style="font-weight: 500; color: #3e704a;">ರೈತರ ಸಬಲೀಕರಣ • ಖರೀದಿದಾರರ ಸಂಪರ್ಕ • ಪಾರದರ್ಶಕತೆಯ ಖಾತರಿ</p>
+
+    <button class="btn farmer" onclick="window.location.href='login.html?role=farmer'" id="btnFarmer" style="display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 10px rgba(47,143,70,0.3);">
+      <span>🌾</span> <span id="farmerText">ನಾನು ಒಬ್ಬ ರೈತ (Farmer)</span>
+    </button>
+    <button class="btn buyer" onclick="window.location.href='login.html?role=buyer'" id="btnBuyer" style="display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 10px rgba(180,83,9,0.3);">
+      <span>🛒</span> <span id="buyerText">ನಾನು ಒಬ್ಬ ಖರೀದಿದಾರ (Buyer)</span>
+    </button>
+
+    <div class="footer" id="footerText">ಕ್ಯೂಆರ್ ಪತ್ತೆಹಚ್ಚುವಿಕೆ, ಫೋಟೋಗಳು ಮತ್ತು ನೈಜ-ಸಮಯದ ಕೋಕೂನ್ ಬೆಲೆ ನವೀಕರಣಗಳ ಮೂಲಕ ನಂಬಿಕೆಯನ್ನು ಬೆಳೆಸುವುದು.</div>
+  </div>
+
+  <script>
+    const langData = {
+      en: {
+        title: "SilkTrace",
+        tagline: "Empowering Farmers • Connecting Buyers • Ensuring Transparency",
+        farmer: "I am a Farmer",
+        buyer: "I am a Buyer",
+        footer: "Building trust through QR traceability, photos, and real-time cocoon price updates."
+      },
+      kn: {
+        title: "ಸಿಲ್ಕ್‌ಟ್ರೇಸ್",
+        tagline: "ರೈತರ ಸಬಲೀಕರಣ • ಖರೀದಿದಾರರ ಸಂಪರ್ಕ • ಪಾರದರ್ಶಕತೆಯ ಖಾತರಿ",
+        farmer: "ನಾನು ಒಬ್ಬ ರೈತ",
+        buyer: "ನಾನು ಒಬ್ಬ ಖರೀದಿದಾರ",
+        footer: "ಕ್ಯೂಆರ್ ಪತ್ತೆಹಚ್ಚುವಿಕೆ, ಫೋಟೋಗಳು ಮತ್ತು ನೈಜ-ಸಮಯದ ಕೋಕೂನ್ ಬೆಲೆ ನವೀಕರಣಗಳ ಮೂಲಕ ನಂಬಿಕೆಯನ್ನು ಬೆಳೆಸುವುದು."
+      }
+    };
+
+    const langSelect = document.getElementById("langSelect");
+    function applyLanguage(lang) {
+      document.getElementById("title").textContent = langData[lang].title;
+      document.getElementById("tagline").textContent = langData[lang].tagline;
+      document.getElementById("farmerText").textContent = langData[lang].farmer;
+      document.getElementById("buyerText").textContent = langData[lang].buyer;
+      document.getElementById("footerText").textContent = langData[lang].footer;
+      localStorage.setItem("selectedLanguage", lang);
+    }
+
+    langSelect.addEventListener("change", (e) => {
+      applyLanguage(e.target.value);
+    });
+
+    // Default to Kannada, fallback to English or stored language
+    const defaultLang = localStorage.getItem("selectedLanguage") || "kn";
+    langSelect.value = defaultLang;
+    applyLanguage(defaultLang);
+  </script>
+</body>
+</html>
+
+
+
+

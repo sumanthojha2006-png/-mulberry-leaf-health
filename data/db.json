@@ -1,0 +1,51 @@
+{
+  "users": [
+    {
+      "username": "farmer1",
+      "password": "pass123",
+      "role": "farmer"
+    },
+    {
+      "username": "farmer2",
+      "password": "secret456",
+      "role": "farmer"
+    },
+    {
+      "username": "buyer1",
+      "password": "buyer123",
+      "role": "buyer"
+    },
+    {
+      "username": "buyer2",
+      "password": "deal456",
+      "role": "buyer"
+    }
+  ],
+  "batches": [
+    {
+      "_id": "mppov9kcfb5wb",
+      "farmerName": "Ramesh Gowda",
+      "harvestDate": "2026-05-28",
+      "location": "Ramanagara",
+      "quantity": 120.5,
+      "qualityNotes": "Excellent quality hybrid cocoons.",
+      "farmerUPI": "rameshgowda@ybl",
+      "leafQuality": "Healthy",
+      "leafDisease": "None",
+      "leafConfidence": 0.95,
+      "temperature": "31°C",
+      "humidity": "65%",
+      "condition": "Sunny",
+      "timestamp": "2026-05-28T16:09:52.428Z"
+    }
+  ],
+  "feedback": [
+    {
+      "_id": "mppovu5pbayls",
+      "batchId": "mppov9kcfb5wb",
+      "rating": 5,
+      "comment": "Superb quality, very transparent report!",
+      "timestamp": "2026-05-28T16:10:19.117Z"
+    }
+  ]
+}

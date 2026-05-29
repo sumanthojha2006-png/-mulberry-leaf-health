@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Dataset & Pipeline Manager - SilkTrace AI</title>
+
+  <!-- Font Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Premium Stylesheets -->
+  <style>
+    :root {
+      --bg-dark: #09120a;
+      --panel-bg: rgba(18, 30, 20, 0.7);
+      --panel-border: rgba(56, 142, 60, 0.2);
+
+      --primary: #4caf50;
+      --primary-glow: rgba(76, 175, 80, 0.3);
+      --secondary: #81c784;
+
+      --accent-blue: #00e5ff;
+      --accent-blue-glow: rgba(0, 229, 255, 0.3);
+
+      --warning: #ffb74d;
+      --warning-glow: rgba(255, 183, 77, 0.3);
+
+      --critical: #ff5252;
+      --critical-glow: rgba(255, 82, 82, 0.3);
+
+      --text-main: #f1f8e9;
+      --text-muted: #a5d6a7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+      background: radial-gradient(circle at 50% 50%, #112513, var(--bg-dark));
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: 250px;
+      background: rgba(8, 20, 10, 0.95);
+      border-right: 1px solid var(--panel-border);
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      padding-left: 10px;
+    }
+
+    .sidebar-brand i {
+      font-size: 28px;
+      color: var(--primary);
+      text-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .sidebar-brand h2 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      background: linear-gradient(135deg, #ffffff, var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar-menu li a {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid transparent;
+    }
+
+    .sidebar-menu li a:hover {
+      color: var(--text-main);
+      background: rgba(76, 175, 80, 0.1);
+      border-color: rgba(76, 175, 80, 0.15);
+      transform: translateX(4px);
+    }
+
+    .sidebar-menu li a.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary), #2e7d32);
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 15px var(--primary-glow);
+    }
+
+    /* Main Content Area */
+    .content {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Header Bar */
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 35px;
+      border-bottom: 1px solid var(--panel-border);
+      padding-bottom: 20px;
+    }
+
+    .header-title h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .header-title p {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    /* Layout Grids */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 25px;
+    }
+
+    /* Card Panels */
+    .panel {
+      background: var(--panel-bg);
+      backdrop-filter: blur(15px);
+      border: 1px solid var(--panel-border);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .panel-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 10px;
+    }
+
+    .panel-title div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel-title i {
+      color: var(--primary);
+    }
+
+    .col-4 {
+      grid-column: span 4;
+    }
+
+    .col-5 {
+      grid-column: span 5;
+    }
+
+    .col-6 {
+      grid-column: span 6;
+    }
+
+    .col-7 {
+      grid-column: span 7;
+    }
+
+    .col-8 {
+      grid-column: span 8;
+    }
+
+    .col-12 {
+      grid-column: span 12;
+    }
+
+    @media (max-width: 1100px) {
+
+      .col-4,
+      .col-5,
+      .col-6,
+      .col-7,
+      .col-8,
+      .col-12 {
+        grid-column: span 12;
+      }
+
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 20px;
+      }
+
+      .sidebar-brand {
+        margin-bottom: 20px;
+      }
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--primary), #2e7d32);
+      border: none;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+      box-shadow: 0 4px 10px var(--primary-glow);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 15px rgba(76, 175, 80, 0.4);
+    }
+
+    .btn:disabled {
+      background: #333 !important;
+      color: #666;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: none;
+    }
+
+    /* Live Terminal Console */
+    .terminal-console {
+      background: #040804;
+      border: 1px solid rgba(76, 175, 80, 0.2);
+      border-radius: 12px;
+      padding: 15px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12.5px;
+      color: #a5d6a7;
+      height: 250px;
+      overflow-y: auto;
+      margin-bottom: 20px;
+      white-space: pre-wrap;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Progress Indicators */
+    .progress-wrapper {
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-bg {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent-blue));
+      border-radius: 4px;
+      transition: width 0.4s ease;
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .progress-details {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    /* Statistics Table */
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .stats-table th,
+    .stats-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 13.5px;
+    }
+
+    .stats-table th {
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+
+    .stats-table tr:hover {
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    /* Model Cards */
+    .model-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .model-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s;
+    }
+
+    .model-card:hover {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--panel-border);
+    }
+
+    .model-info h4 {
+      font-size: 15px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .model-info p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .model-status-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-active {
+      background: rgba(76, 175, 80, 0.15);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .badge-inactive {
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .badge-not-trained {
+      background: rgba(255, 82, 82, 0.1);
+      color: var(--critical);
+      border: 1px solid var(--critical);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: rgba(76, 175, 80, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 10000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast.error {
+      background: rgba(255, 82, 82, 0.95);
+    }
+
+    .credentials-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-check {
+      color: var(--primary);
+    }
+
+    .status-x {
+      color: var(--critical);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <i class="fa-solid fa-microchip-leaf"></i>
+      <h2>SilkTrace AI</h2>
+    </div>
+    <ul class="sidebar-menu">
+      <li><a href="index.html"><i class="fa-solid fa-home"></i> Home</a></li>
+      <li><a href="new-batch.html"><i class="fa-solid fa-plus-circle"></i> New Batch</a></li>
+      <li><a href="price-board.html"><i class="fa-solid fa-chart-line"></i> Price Board</a></li>
+      <li><a href="monitoring.html"><i class="fa-solid fa-gauge-high"></i> Smart Monitor</a></li>
+      <li><a href="dataset.html" class="active"><i class="fa-solid fa-database"></i> Dataset Manager</a></li>
+    </ul>
+  </aside>
+
+  <!-- Content Container -->
+  <main class="content">
+
+    <!-- Top Header Bar -->
+    <header class="header-bar">
+      <div class="header-title">
+        <h1>AI Dataset & Pipeline Manager</h1>
+        <p>Offline Ingestion, Auto-Cleaning, Augmentation & TensorFlow.js Training</p>
+      </div>
+    </header>
+
+    <!-- Dashboard Grid Layout -->
+    <div class="dashboard-grid">
+
+      <!-- Left: Configuration & Control -->
+      <div class="panel col-5" style="display: flex; flex-direction: column; gap: 25px;">
+
+        <!-- Kaggle API Setup -->
+        <div>
+          <h3 class="panel-title">
+            <div><i class="fa-brands fa-kaggle"></i> Kaggle API Credentials</div>
+          </h3>
+          <form id="configForm">
+            <div class="form-group">
+              <label for="kaggleUsername">Kaggle Username</label>
+              <input type="text" id="kaggleUsername" class="form-input" placeholder="e.g. sumojones" required>
+            </div>
+            <div class="form-group">
+              <label for="kaggleKey">Kaggle API Token (Key)</label>
+              <input type="password" id="kaggleKey" class="form-input" placeholder="••••••••••••••••••••••••••••••••"
+                required>
+            </div>
+            <button type="submit" class="btn"><i class="fa-solid fa-save"></i> Save Credentials</button>
+          </form>
+          <div id="credentialsStatus" class="credentials-status">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Pipeline Execution Control -->
+        <div>
+          <h3 class="panel-title">
+            <div><i class="fa-solid fa-play"></i> Trigger Local Pipeline</div>
+          </h3>
+          <div class="form-group">
+            <label for="datasetId">Kaggle Dataset ID or URL</label>
+            <input type="text" id="datasetId" class="form-input" placeholder="e.g. username/silkworm-dataset"
+              value="username/silkworm-disease-dataset">
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button id="btnRunPipeline" class="btn"><i class="fa-solid fa-cloud-arrow-down"></i> Run Ingestion &
+              Train</button>
+            <button id="btnRunDemo" class="btn btn-secondary"><i class="fa-solid fa-laptop-code"></i> Run Demo
+              Mode</button>
+          </div>
+          <p style="font-size: 11px; color: var(--text-muted); margin-top: 10px; line-height: 1.4;">
+            * <b>Demo Mode</b> automatically synthesizes custom imagery, cleans, splits, trains, and exports models
+            locally without needing Kaggle credentials. Perfect for immediate offline testing!
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Live Progress & Terminal -->
+      <div class="panel col-7">
+        <h3 class="panel-title">
+          <div><i class="fa-solid fa-terminal"></i> Live Ingestion & Training Logs</div>
+        </h3>
+
+        <div class="progress-wrapper">
+          <div class="progress-details">
+            <span id="currentStep">Idle</span>
+            <span id="currentPercentage">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="progressBarFill" class="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <div id="terminal" class="terminal-console">
+          [System Ready] Select an execution mode to begin processing.
+        </div>
+
+        <button id="btnClearLogs" class="btn btn-secondary"><i class="fa-solid fa-trash-can"></i> Clear
+          Terminal</button>
+      </div>
+
+      <!-- Bottom Left: Dataset Stats -->
+      <div class="panel col-6">
+        <h3 class="panel-title">
+          <div><i class="fa-solid fa-chart-pie"></i> Local Dataset Structure Counts</div>
+          <button id="btnRefreshStats" class="btn btn-secondary" style="padding: 4px 10px; font-size: 11px;"><i
+              class="fa-solid fa-arrows-rotate"></i> Refresh</button>
+        </h3>
+
+        <table class="stats-table">
+          <thead>
+            <tr>
+              <th>Class Label</th>
+              <th>Training (70%)</th>
+              <th>Validation (15%)</th>
+              <th>Testing (15%)</th>
+            </tr>
+          </thead>
+          <tbody id="statsTableBody">
+            <!-- Populated via API -->
+            <tr>
+              <td colspan="4" style="text-align: center; color: var(--text-muted);">Loading dataset metrics...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Bottom Right: Local Inference Model Center -->
+      <div class="panel col-6">
+        <h3 class="panel-title">
+          <div><i class="fa-solid fa-microchip"></i> Deployed AI/ML Models</div>
+        </h3>
+
+        <div class="model-list">
+          <!-- Silkworm model -->
+          <div class="model-card">
+            <div class="model-info">
+              <h4>Silkworm Disease Detector</h4>
+              <p>CNN classifier resolving labels: <i>healthy, diseased, stressed</i></p>
+              <div id="silkwormBadge" class="model-status-badge badge-not-trained">Not Trained</div>
+            </div>
+            <button class="btn btn-secondary" onclick="deployModel('silkworm')" id="btnDeploySilkworm" disabled>Deploy
+              Model</button>
+          </div>
+
+          <!-- Mulberry model -->
+          <div class="model-card">
+            <div class="model-info">
+              <h4>Mulberry Leaf Quality Assessment</h4>
+              <p>CNN classifier resolving labels: <i>fresh, medium, poor</i></p>
+              <div id="mulberryBadge" class="model-status-badge badge-not-trained">Not Trained</div>
+            </div>
+            <button class="btn btn-secondary" onclick="deployModel('mulberry')" id="btnDeployMulberry" disabled>Deploy
+              Model</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Success Toast -->
+  <div id="toast" class="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg">Action completed successfully!</span>
+  </div>
+
+  <!-- JavaScript Code -->
+  <script>
+    // Toast Helper
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById("toast");
+      const msgSpan = document.getElementById("toastMsg");
+
+      toast.className = "toast show" + (isError ? " error" : "");
+      msgSpan.innerText = msg;
+
+      // Update icon
+      const icon = toast.querySelector("i");
+      if (isError) {
+        icon.className = "fa-solid fa-circle-xmark";
+      } else {
+        icon.className = "fa-solid fa-circle-check";
+      }
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 4000);
+    }
+
+    // Load credentials config
+    async function loadConfig() {
+      try {
+        const response = await fetch("/api/pipeline/config");
+        const data = await response.json();
+
+        if (data.username) {
+          document.getElementById("kaggleUsername").value = data.username;
+        }
+
+        const credStatus = document.getElementById("credentialsStatus");
+        if (data.hasKey) {
+          credStatus.innerHTML = `<span class="status-check"><i class="fa-solid fa-check-double"></i> Kaggle API Key active</span>`;
+        } else {
+          credStatus.innerHTML = `<span class="status-x"><i class="fa-solid fa-triangle-exclamation"></i> Key missing - Upload required</span>`;
+        }
+      } catch (err) {
+        console.error("Failed to load Kaggle config:", err);
+      }
+    }
+
+    // Save Kaggle Config Form
+    document.getElementById("configForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("kaggleUsername").value.trim();
+      const key = document.getElementById("kaggleKey").value.trim();
+
+      try {
+        const res = await fetch("/api/pipeline/config", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, key })
+        });
+        const result = await res.json();
+
+        if (result.success) {
+          showToast("Kaggle API Credentials saved successfully!");
+          document.getElementById("kaggleKey").value = "";
+          loadConfig();
+        } else {
+          showToast("Failed to save credentials: " + result.error, true);
+        }
+      } catch (err) {
+        showToast("Error connecting to server", true);
+      }
+    });
+
+    // Refresh Dataset Stats & Model Status
+    async function refreshStats() {
+      try {
+        const response = await fetch("/api/pipeline/stats");
+        const data = await response.json();
+
+        // 1. Populate stats table
+        const tbody = document.getElementById("statsTableBody");
+        tbody.innerHTML = "";
+
+        const types = [
+          { name: "Silkworm (Healthy)", key: "silkworm", sub: "healthy" },
+          { name: "Silkworm (Diseased)", key: "silkworm", sub: "diseased" },
+          { name: "Silkworm (Stressed)", key: "silkworm", sub: "stressed" },
+          { name: "Mulberry Leaf (Fresh)", key: "mulberry", sub: "fresh" },
+          { name: "Mulberry Leaf (Medium)", key: "mulberry", sub: "medium" },
+          { name: "Mulberry Leaf (Poor)", key: "mulberry", sub: "poor" }
+        ];
+
+        let hasData = false;
+
+        types.forEach(type => {
+          const train = data.stats.train[type.key]?.[type.sub] || 0;
+          const val = data.stats.validation[type.key]?.[type.sub] || 0;
+          const test = data.stats.test[type.key]?.[type.sub] || 0;
+
+          if (train > 0 || val > 0 || test > 0) hasData = true;
+
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td><b>${type.name}</b></td>
+            <td>${train} files</td>
+            <td>${val} files</td>
+            <td>${test} files</td>
+          `;
+          tbody.appendChild(row);
+        });
+
+        if (!hasData) {
+          tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-muted); font-style: italic;">No dataset files processed. Trigger the pipeline to populate.</td></tr>`;
+        }
+
+        // 2. Populate Model statuses
+        updateModelStatusCard("silkworm", data.stats.train.silkworm.healthy > 0, data.deployed.silkworm);
+        updateModelStatusCard("mulberry", data.stats.train.mulberry.fresh > 0, data.deployed.mulberry);
+
+        // 3. If pipeline is running, lock buttons and reconnect stream
+        if (data.activeStatus && data.activeStatus.status === "running") {
+          lockUI(true);
+          reconnectSSE();
+        }
+      } catch (err) {
+        console.error("Error loading stats:", err);
+      }
+    }
+
+    function updateModelStatusCard(type, isTrained, isDeployed) {
+      const badge = document.getElementById(`${type}Badge`);
+      const btn = document.getElementById(`btnDeploy${type.charAt(0).toUpperCase() + type.slice(1)}`);
+
+      if (isDeployed) {
+        badge.className = "model-status-badge badge-active";
+        badge.innerText = "Deployed Active";
+        btn.disabled = false;
+        btn.innerText = "Re-Deploy";
+      } else if (isTrained) {
+        badge.className = "model-status-badge badge-inactive";
+        badge.innerText = "Trained / Ready";
+        btn.disabled = false;
+        btn.innerText = "Deploy Model";
+      } else {
+        badge.className = "model-status-badge badge-not-trained";
+        badge.innerText = "Not Trained";
+        btn.disabled = true;
+        btn.innerText = "Deploy Model";
+      }
+    }
+
+    // Deploy model call
+    async function deployModel(categoryType) {
+      try {
+        const response = await fetch("/api/pipeline/deploy", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ categoryType })
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          showToast(`${categoryType.charAt(0).toUpperCase() + categoryType.slice(1)} detector deployed locally!`);
+          refreshStats();
+        } else {
+          showToast("Failed to deploy model: " + result.error, true);
+        }
+      } catch (err) {
+        showToast("Error deploying model", true);
+      }
+    }
+
+    // SSE EventSource Stream Logger
+    let eventSource = null;
+
+    function runPipeline(isDemo = false) {
+      const datasetId = document.getElementById("datasetId").value.trim();
+
+      if (!isDemo && !datasetId) {
+        showToast("Please enter a valid Kaggle Dataset username/name", true);
+        return;
+      }
+
+      lockUI(true);
+      const terminal = document.getElementById("terminal");
+      terminal.innerHTML = "";
+
+      const queryParams = `datasetId=${encodeURIComponent(datasetId)}&isDemo=${isDemo}`;
+      eventSource = new EventSource(`/api/pipeline/run?${queryParams}`);
+
+      eventSource.onmessage = function (event) {
+        try {
+          const data = JSON.parse(event.data);
+
+          if (data.log) {
+            terminal.innerHTML += data.log + "\n";
+            terminal.scrollTop = terminal.scrollHeight;
+          }
+
+          if (data.step) {
+            document.getElementById("currentStep").innerText = data.step;
+          }
+
+          if (data.percent !== undefined) {
+            document.getElementById("currentPercentage").innerText = data.percent + "%";
+            document.getElementById("progressBarFill").style.width = data.percent + "%";
+          }
+
+          // Automatically detect finish/fail
+          if (data.step === "Complete" || data.step === "Failed") {
+            closeSSE();
+            refreshStats();
+            lockUI(false);
+            if (data.step === "Complete") {
+              showToast("Pipeline executed and trained successfully!");
+            } else {
+              showToast("Pipeline failed. Check log for details.", true);
+            }
+          }
+        } catch (e) {
+          console.error("Error parsing SSE log:", e);
+        }
+      };
+
+      eventSource.onerror = function (err) {
+        console.error("SSE stream error", err);
+        terminal.innerHTML += "[Error] Pipeline connection lost. Refresh status.\n";
+        closeSSE();
+        lockUI(false);
+        refreshStats();
+      };
+    }
+
+    // Reconnect SSE if already running on load
+    function reconnectSSE() {
+      const terminal = document.getElementById("terminal");
+      terminal.innerHTML = "[Reconnecting] Pipeline execution is in progress. Subscribing to logs...\n";
+
+      eventSource = new EventSource("/api/pipeline/run"); // reconnect
+      eventSource.onmessage = function (event) {
+        try {
+          const data = JSON.parse(event.data);
+          if (data.log) {
+            terminal.innerHTML += data.log + "\n";
+            terminal.scrollTop = terminal.scrollHeight;
+          }
+          if (data.step) document.getElementById("currentStep").innerText = data.step;
+          if (data.percent !== undefined) {
+            document.getElementById("currentPercentage").innerText = data.percent + "%";
+            document.getElementById("progressBarFill").style.width = data.percent + "%";
+          }
+          if (data.step === "Complete" || data.step === "Failed") {
+            closeSSE();
+            refreshStats();
+            lockUI(false);
+          }
+        } catch (e) { }
+      };
+    }
+
+    function closeSSE() {
+      if (eventSource) {
+        eventSource.close();
+        eventSource = null;
+      }
+    }
+
+    function lockUI(locked) {
+      document.getElementById("btnRunPipeline").disabled = locked;
+      document.getElementById("btnRunDemo").disabled = locked;
+      document.getElementById("kaggleUsername").disabled = locked;
+      document.getElementById("kaggleKey").disabled = locked;
+      document.getElementById("datasetId").disabled = locked;
+    }
+
+    // Buttons
+    document.getElementById("btnRunPipeline").addEventListener("click", () => runPipeline(false));
+    document.getElementById("btnRunDemo").addEventListener("click", () => runPipeline(true));
+    document.getElementById("btnClearLogs").addEventListener("click", () => {
+      document.getElementById("terminal").innerHTML = "";
+    });
+    document.getElementById("btnRefreshStats").addEventListener("click", refreshStats);
+
+    // Initial Load
+    window.addEventListener("DOMContentLoaded", () => {
+      loadConfig();
+      refreshStats();
+    });
+  </script>
+</body>
+
+</html>

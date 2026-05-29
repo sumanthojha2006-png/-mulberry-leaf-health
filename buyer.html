@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8">
+  <title id="pageTitle">ಖರೀದಿದಾರರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ | Buyer Dashboard</title>
+  <!-- Google Fonts Outfit & Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #2f5d3a;
+      --primary-light: #e8f5e9;
+      --accent-color: #b45309;
+      --bg-gradient: linear-gradient(135deg, #e8f5e9, #a5d6a7, #81c784);
+      --font-title: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      margin: 0;
+      padding: 0;
+      background: var(--bg-gradient);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      color: #333;
+      min-height: 100vh;
+      box-sizing: border-box;
+      padding-bottom: 40px;
+    }
+
+    @keyframes gradientShift {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand-section h1 {
+      font-family: var(--font-title);
+      color: var(--primary-color);
+      font-size: 38px;
+      margin: 0;
+      font-weight: 800;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .brand-section p {
+      margin: 5px 0 0 0;
+      color: #4e7354;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    #langSelect {
+      font-size: 16px;
+      padding: 8px 16px;
+      border: 2px solid var(--primary-color);
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      color: var(--primary-color);
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      transition: all 0.2s ease;
+    }
+
+    #langSelect:hover {
+      background: var(--primary-light);
+    }
+
+    .table-container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      margin-top: 20px;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 16px;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    thead {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    thead th {
+      font-family: var(--font-title);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #eee;
+      transition: background 0.2s ease;
+    }
+
+    tbody tr:hover {
+      background: #f1f8e9;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, #2f8f46, #43a047);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(47,143,70,0.2);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .pay-btn {
+      background: linear-gradient(90deg, #b45309, #ef6c00);
+      box-shadow: 0 4px 10px rgba(180,83,9,0.2);
+    }
+
+    .pay-btn:hover {
+      background: #8a3d07;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .badge-healthy { background-color: #2e7d32; }
+    .badge-medium { background-color: #ef6c00; }
+    .badge-poor { background-color: #d84315; }
+
+    /* Logout btn */
+    .logout-btn {
+      background: transparent;
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s ease;
+    }
+
+    .logout-btn:hover {
+      background: var(--primary-color);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-section">
+        <h1 id="title">ಖರೀದಿದಾರರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</h1>
+        <p id="subtitle">ನೋಂದಾಯಿತ ಕೋಕೂನ್ ಬ್ಯಾಚ್‌ಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ, ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ರೈತರಿಗೆ ನೇರವಾಗಿ ಪಾವತಿಸಿ</p>
+      </div>
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <select id="langSelect">
+          <option value="kn">ಕನ್ನಡ (Kannada)</option>
+          <option value="en">English</option>
+        </select>
+        <button class="logout-btn" onclick="logout()" id="btnLogout">ಲಾಗ್ ಔಟ್</button>
+      </div>
+    </header>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th id="thFarmer">ರೈತ (Farmer)</th>
+            <th id="thLocation">ಸ್ಥಳ (Location)</th>
+            <th id="thDate">ಕೊಯ್ಲು ದಿನಾಂಕ (Harvest Date)</th>
+            <th id="thQuantity">ಪ್ರಮಾಣ (Quantity)</th>
+            <th id="thNotes">ಟಿಪ್ಪಣಿಗಳು (Notes)</th>
+            <th id="thLeafQual">ಹಿಪ್ಪುನೇರಳೆ ಗುಣಮಟ್ಟ</th>
+            <th id="thDetails">ಪಾರದರ್ಶಕತೆ ವರದಿ (Report)</th>
+            <th id="thPay">ನೇರ ಪಾವತಿ (Direct UPI)</th>
+          </tr>
+        </thead>
+        <tbody id="buyerTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Security check: Check login state and role
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+
+    const localTranslation = {
+      "Buyer Dashboard": "ಖರೀದಿದಾರರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+      "Browse registered cocoon batches, verify details, and pay farmers directly": "ನೋಂದಾಯಿತ ಕೋಕೂನ್ ಬ್ಯಾಚ್‌ಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ, ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ರೈತರಿಗೆ ನೇರವಾಗಿ ಪಾವತಿಸಿ",
+      "Farmer": "ರೈತ",
+      "Location": "ಸ್ಥಳ",
+      "Harvest Date": "ಕೊಯ್ಲು ದಿನಾಂಕ",
+      "Quantity": "ಪ್ರಮಾಣ (Quantity)",
+      "Notes": "ಟಿಪ್ಪಣಿಗಳು (Notes)",
+      "Leaf Quality": "ಎಲೆಯ ಗುಣಮಟ್ಟ",
+      "Report": "ವರದಿ (Report)",
+      "Direct UPI": "ನೇರ ಪಾವತಿ (Direct UPI)",
+      "Healthy": "ಆರೋಗ್ಯಕರ",
+      "Medium": "ಮಧ್ಯಮ",
+      "Poor": "ಕಳಪೆ",
+      "None": "ಯಾವುದೂ ಇಲ್ಲ",
+      "Yellow Leaf Sickness": "ಹಳದಿ ಎಲೆ ರೋಗ",
+      "Leaf Rust": "ಎಲೆ ತುಕ್ಕು ರೋಗ",
+      "LOGOUT": "ಲಾಗ್ ಔಟ್",
+      "View Report 📄": "ವರದಿ ನೋಡಿ 📄",
+      "Pay ₹": "ಪಾವತಿಸಿ ₹"
+    };
+
+    const langSelect = document.getElementById("langSelect");
+    let currentLang = localStorage.getItem("selectedLanguage") || "kn";
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("selectedLanguage", lang);
+
+      if (lang === "kn") {
+        document.getElementById("title").textContent = localTranslation["Buyer Dashboard"];
+        document.getElementById("subtitle").textContent = localTranslation["Browse registered cocoon batches, verify details, and pay farmers directly"];
+        document.getElementById("btnLogout").textContent = localTranslation["LOGOUT"];
+
+        document.getElementById("thFarmer").textContent = "ರೈತ (Farmer)";
+        document.getElementById("thLocation").textContent = "ಸ್ಥಳ (Location)";
+        document.getElementById("thDate").textContent = "ಕೊಯ್ಲು ದಿನಾಂಕ (Harvest Date)";
+        document.getElementById("thQuantity").textContent = "ಪ್ರಮಾಣ (Quantity)";
+        document.getElementById("thNotes").textContent = "ಟಿಪ್ಪಣಿಗಳು (Notes)";
+        document.getElementById("thLeafQual").textContent = "ಎಲೆಯ ಗುಣಮಟ್ಟ (Leaf Quality)";
+        document.getElementById("thDetails").textContent = "ಪಾರದರ್ಶಕತೆ ವರದಿ (Report)";
+        document.getElementById("thPay").textContent = "ನೇರ ಪಾವತಿ (Direct UPI)";
+      } else {
+        document.getElementById("title").textContent = "Buyer Dashboard";
+        document.getElementById("subtitle").textContent = "Browse registered cocoon batches, verify details, and pay farmers directly.";
+        document.getElementById("btnLogout").textContent = "Logout";
+
+        document.getElementById("thFarmer").textContent = "Farmer";
+        document.getElementById("thLocation").textContent = "Location";
+        document.getElementById("thDate").textContent = "Harvest Date";
+        document.getElementById("thQuantity").textContent = "Quantity";
+        document.getElementById("thNotes").textContent = "Notes";
+        document.getElementById("thLeafQual").textContent = "Leaf Quality";
+        document.getElementById("thDetails").textContent = "Transparency Report";
+        document.getElementById("thPay").textContent = "Direct UPI";
+      }
+
+      loadBuyerView();
+    }
+
+    function loadBuyerView() {
+      fetch("/api/batches")
+        .then(res => res.json())
+        .then(batches => {
+          localStorage.setItem("cocoonBatchesCached", JSON.stringify(batches));
+          renderBatches(batches);
+        })
+        .catch(err => {
+          console.warn("Failed to retrieve live batches, reading from cache:", err);
+          const cached = JSON.parse(localStorage.getItem("cocoonBatchesCached")) || [];
+          renderBatches(cached);
+        });
+    }
+
+    function renderBatches(batches) {
+      const tableBody = document.getElementById("buyerTableBody");
+      tableBody.innerHTML = "";
+
+      batches.forEach((batch, index) => {
+        const tr = document.createElement("tr");
+
+        // Info
+        const cols = [
+          batch.farmerName,
+          batch.location,
+          batch.harvestDate,
+          batch.quantity + " kg",
+          batch.qualityNotes || "—"
+        ];
+
+        cols.forEach(text => {
+          const td = document.createElement("td");
+          td.textContent = text;
+          tr.appendChild(td);
+        });
+
+        // Leaf quality badge
+        const leafTd = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        const qualityVal = batch.leafQuality || "Healthy";
+        badge.textContent = currentLang === "kn" ? (localTranslation[qualityVal] || qualityVal) : qualityVal;
+        
+        if (qualityVal === "Healthy") {
+          badge.classList.add("badge-healthy");
+        } else if (qualityVal === "Medium") {
+          badge.classList.add("badge-medium");
+        } else {
+          badge.classList.add("badge-poor");
+        }
+        leafTd.appendChild(badge);
+        tr.appendChild(leafTd);
+
+        // View details report button
+        const detailsTd = document.createElement("td");
+        const detailsLink = document.createElement("a");
+        const batchId = batch._id || index;
+        detailsLink.href = `batch-details.html?id=${batchId}`;
+        detailsLink.className = "btn";
+        detailsLink.textContent = currentLang === "kn" ? localTranslation["View Report 📄"] : "View Report 📄";
+        detailsTd.appendChild(detailsLink);
+        tr.appendChild(detailsTd);
+
+        // UPI Pay button
+        const payTd = document.createElement("td");
+        const payBtn = document.createElement("button");
+        payBtn.className = "btn pay-btn";
+        
+        // Approximate calculation: cocoon rate estimated at ₹520 per kg
+        const pricePerKg = 520;
+        const totalAmount = (batch.quantity * pricePerKg).toFixed(0);
+        
+        payBtn.textContent = (currentLang === "kn" ? localTranslation["Pay ₹"] : "Pay ₹") + totalAmount;
+        payBtn.onclick = () => {
+          const farmerUPI = batch.farmerUPI || "farmer@upi";
+          const upiLink = `upi://pay?pa=${farmerUPI}&pn=${encodeURIComponent(batch.farmerName)}&am=${totalAmount}&cu=INR&tn=SilkTrace_Batch_${batchId}`;
+          console.log("UPI Intent Triggered:", upiLink);
+          window.location.href = upiLink;
+        };
+        payTd.appendChild(payBtn);
+        tr.appendChild(payTd);
+
+        tableBody.appendChild(tr);
+      });
+    }
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = "login.html";
+    }
+
+    langSelect.addEventListener("change", (e) => {
+      applyLanguage(e.target.value);
+    });
+
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>

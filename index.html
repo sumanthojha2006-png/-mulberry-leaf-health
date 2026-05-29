@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8">
+  <title id="pageTitle">ರೈತರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ | Farmer Dashboard</title>
+  <!-- Google Fonts Outfit & Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #2f5d3a;
+      --primary-light: #e8f5e9;
+      --accent-color: #b45309;
+      --bg-gradient: linear-gradient(135deg, #e8f5e9, #a5d6a7, #81c784);
+      --font-title: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      margin: 0;
+      padding: 0;
+      background: var(--bg-gradient);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      color: #333;
+      min-height: 100vh;
+      box-sizing: border-box;
+      padding-bottom: 40px;
+    }
+
+    @keyframes gradientShift {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    /* Offline Sync Banner */
+    .sync-banner {
+      display: none;
+      background: #fb8c00;
+      color: white;
+      text-align: center;
+      padding: 12px;
+      font-weight: bold;
+      font-size: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 0.4s ease;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand-section h1 {
+      font-family: var(--font-title);
+      color: var(--primary-color);
+      font-size: 38px;
+      margin: 0;
+      font-weight: 800;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .brand-section p {
+      margin: 5px 0 0 0;
+      color: #4e7354;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    #langSelect {
+      font-size: 16px;
+      padding: 8px 16px;
+      border: 2px solid var(--primary-color);
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      color: var(--primary-color);
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      transition: all 0.2s ease;
+    }
+
+    #langSelect:hover {
+      background: var(--primary-light);
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 38px;
+      color: var(--primary-color);
+      font-family: var(--font-title);
+      font-weight: 800;
+    }
+
+    .card p {
+      margin: 10px 0 0;
+      color: #666;
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .quantity-card h2 {
+      color: var(--accent-color);
+    }
+
+    .health-card {
+      background: rgba(232, 245, 233, 0.95);
+      border: 2px solid #81c784;
+      cursor: pointer;
+    }
+
+    .health-card h2 {
+      position: relative;
+      display: inline-block;
+    }
+
+    .health-pulse-dot {
+      position: absolute;
+      top: 6px;
+      right: -20px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #4caf50;
+      box-shadow: 0 0 10px #4caf50;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.6; }
+      50% { transform: scale(1.25); opacity: 1; box-shadow: 0 0 16px #4caf50; }
+      100% { transform: scale(0.95); opacity: 0.6; }
+    }
+
+    /* Widgets Grid */
+    .widgets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      margin-bottom: 35px;
+    }
+
+    .widget-title {
+      font-family: var(--font-title);
+      color: var(--primary-color);
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 0;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 10px;
+    }
+
+    .scanner-card {
+      text-align: left;
+    }
+
+    .scanner-upload {
+      border: 2px dashed var(--primary-color);
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      background: rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .scanner-upload:hover {
+      background: rgba(255,255,255,0.7);
+      border-color: #4caf50;
+    }
+
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, #2f8f46, #43a047);
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(47,143,70,0.25);
+    }
+
+    .btn-alt {
+      background: linear-gradient(90deg, #1b5e20, #2e7d32);
+    }
+
+    .btn-dark {
+      background: linear-gradient(90deg, #1b5e20, #004d40);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+
+    .btn:disabled {
+      background: #ccc;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* Table styling */
+    .table-container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+      margin-top: 20px;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 16px;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    thead {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    thead th {
+      font-family: var(--font-title);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #eee;
+      transition: background 0.2s ease;
+    }
+
+    tbody tr:hover {
+      background: #f1f8e9;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .badge-healthy { background-color: #2e7d32; }
+    .badge-medium { background-color: #ef6c00; }
+    .badge-poor { background-color: #d84315; }
+
+    .delete-btn {
+      background: #e53935;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s ease;
+    }
+
+    .delete-btn:hover {
+      background: #c62828;
+    }
+
+    /* Logout btn */
+    .logout-btn {
+      background: transparent;
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s ease;
+    }
+
+    .logout-btn:hover {
+      background: var(--primary-color);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <!-- Offline Sync Banner -->
+  <div id="syncBanner" class="sync-banner">
+    Offline Mode - Data will be cached locally
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand-section">
+        <h1 id="title">ರೈತರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</h1>
+        <p id="subtitle">ಕ್ಯೂಆರ್ ಪತ್ತೆಹಚ್ಚುವಿಕೆಯೊಂದಿಗೆ ಕೋಕೂನ್ ಬ್ಯಾಚ್‌ಗಳನ್ನು ನೋಂದಾಯಿಸಿ ಮತ್ತು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ</p>
+      </div>
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <select id="langSelect">
+          <option value="kn">ಕನ್ನಡ (Kannada)</option>
+          <option value="en">English</option>
+        </select>
+        <button class="logout-btn" onclick="logout()" id="btnLogout">ಲಾಗ್ ಔಟ್</button>
+      </div>
+    </header>
+
+    <!-- Stat metrics cards -->
+    <div class="dashboard-grid">
+      <div class="card">
+        <h2 id="batches">0</h2>
+        <p id="cardBatches">ಒಟ್ಟು ಬ್ಯಾಚ್‌ಗಳು</p>
+      </div>
+
+      <div class="card quantity-card">
+        <h2 id="quantity">0.0 kg</h2>
+        <p id="cardQuantity">ಒಟ್ಟು ಪ್ರಮಾಣ</p>
+      </div>
+
+      <div class="card">
+        <h2 id="farmers">0</h2>
+        <p id="cardFarmers">ಸಕ್ರಿಯ ರೈತರು</p>
+      </div>
+
+      <div class="card health-card" onclick="window.location.href='monitoring.html'">
+        <h2>
+          <span id="rHealth">--%</span>
+          <span class="health-pulse-dot" id="healthDot"></span>
+        </h2>
+        <p id="cardHealth">ಸಾಕಣೆ ಆರೋಗ್ಯ ಸೂಚ್ಯಂಕ</p>
+      </div>
+    </div>
+
+    <!-- Scanner & Weather Widgets -->
+    <div class="widgets-grid">
+      <!-- Leaf Scanner -->
+      <div class="card scanner-card">
+        <h3 class="widget-title" id="scannerTitle">🍃 ಹಿಪ್ಪುನೇರಳೆ ಎಲೆ ಗುಣಮಟ್ಟ ಸ್ಕ್ಯಾನರ್</h3>
+        
+        <div style="display: flex; flex-direction: column; gap: 15px;">
+          <label id="uploadLabel" class="scanner-upload">
+            <span style="font-size: 28px; display: block; margin-bottom: 10px;">📸</span>
+            <span id="uploadText">ಹಿಪ್ಪುನೇರಳೆ ಎಲೆಯ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ</span>
+            <input type="file" id="leafInput" accept="image/*" style="display: none;">
+          </label>
+          
+          <div id="imagePreviewContainer" style="display: none; text-align: center;">
+            <img id="imagePreview" style="max-width: 100%; max-height: 180px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+          </div>
+
+          <button class="btn" id="btnScan" onclick="scanLeafImage()" style="width: 100%;">ಎಲೆ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</button>
+          
+          <div id="scanResult" style="display: none; background: rgba(0,0,0,0.02); padding: 15px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.05);">
+            <p style="margin: 5px 0;"><strong><span id="resQualLabel">ಗುಣಮಟ್ಟ</span>:</strong> <span id="resQual" style="font-weight: 800; font-size: 16px;">--</span></p>
+            <p style="margin: 5px 0;"><strong><span id="resDisLabel">ರೋಗ</span>:</strong> <span id="resDis" style="font-weight: 800; font-size: 16px;">--</span></p>
+            <p style="margin: 5px 0;"><strong><span id="resConfLabel">ವಿಶ್ವಾಸಾರ್ಹತೆ</span>:</strong> <span id="resConf" style="font-weight: 800; font-size: 16px;">--</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weather Widget -->
+      <div class="card" style="text-align: left;">
+        <h3 class="widget-title" id="weatherTitle">🌦️ ಸಾಕಣೆ ಪರಿಸರ ಹವಾಮಾನ</h3>
+        
+        <div style="display: flex; flex-direction: column; gap: 15px;">
+          <div>
+            <label style="font-weight: bold; color: var(--primary-color); display: block; margin-bottom: 8px;" id="weatherLocLabel">ಸ್ಥಳ ಆಯ್ಕೆಮಾಡಿ (Region):</label>
+            <select id="weatherLocSelect" onchange="loadWeather()" style="font-size: 15px; padding: 10px; border-radius: 8px; border: 1px solid #ccc; width: 100%; box-sizing: border-box;">
+              <option value="Ramanagara">Ramanagara / ರಾಮನಗರ</option>
+              <option value="Sidlaghatta">Sidlaghatta / ಶಿಡ್ಲಘಟ್ಟ</option>
+              <option value="Kanakapura">Kanakapura / ಕನಕಪುರ</option>
+              <option value="Channapatna">Channapatna / ಚನ್ನಪಟ್ಟಣ</option>
+              <option value="Kolar">Kolar / ಕೋಲಾರ</option>
+            </select>
+          </div>
+
+          <div id="weatherDetails" style="background: rgba(0,0,0,0.02); padding: 20px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.05); display: flex; flex-direction: column; gap: 12px; margin-top: 5px;">
+            <div style="display: flex; justify-content: space-between;">
+              <span id="tempLabel" style="font-weight: 600; color: #555;">ತಾಪಮಾನ (Temperature)</span>
+              <span id="wTemp" style="font-weight: 800; color: var(--accent-color); font-size: 18px;">--</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; border-top: 1px solid #eee; padding-top: 10px;">
+              <span id="humidLabel" style="font-weight: 600; color: #555;">ಆರ್ದ್ರತೆ (Humidity)</span>
+              <span id="wHumid" style="font-weight: 800; color: #2e7d32; font-size: 18px;">--</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; border-top: 1px solid #eee; padding-top: 10px;">
+              <span id="condLabel" style="font-weight: 600; color: #555;">ಸ್ಥಿತಿ (Condition)</span>
+              <span id="wCond" style="font-weight: 800; color: #0288d1; font-size: 18px;">--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick action links -->
+    <div class="btn-container">
+      <button class="btn" onclick="window.location.href='new-batch.html'" id="btnNewBatch">➕ New Batch</button>
+      <button class="btn btn-alt" onclick="window.location.href='monitoring.html'" id="btnSmartMonitor">🔍 Smart AI Monitor</button>
+      <button class="btn btn-dark" onclick="window.location.href='dataset.html'" id="btnDataset">📁 AI Dataset Manager</button>
+    </div>
+
+    <!-- Batches Table -->
+    <h2 style="text-align: center; color: var(--primary-color); font-family: var(--font-title); font-size: 26px;" id="tableHeading">ನೋಂದಾಯಿತ ಕೋಕೂನ್ ಬ್ಯಾಚ್‌ಗಳು</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th id="thFarmer">ರೈತ (Farmer)</th>
+            <th id="thDate">ಕೊಯ್ಲು ದಿನಾಂಕ (Harvest Date)</th>
+            <th id="thLocation">ಸ್ಥಳ (Location)</th>
+            <th id="thQuantity">ಪ್ರಮಾಣ (kg)</th>
+            <th id="thLeafQual">ಹಿಪ್ಪುನೇರಳೆ ಗುಣಮಟ್ಟ</th>
+            <th id="thAction">ಕ್ರಿಯೆ (Action)</th>
+          </tr>
+        </thead>
+        <tbody id="batchTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Security check: Check login state
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+
+    const localTranslation = {
+      "Farmer Dashboard": "ರೈತರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+      "Register and track cocoon batches with QR traceability": "ಕ್ಯೂಆರ್ ಪತ್ತೆಹಚ್ಚುವಿಕೆಯೊಂದಿಗೆ ಕೋಕೂನ್ ಬ್ಯಾಚ್‌ಗಳನ್ನು ನೋಂದಾಯಿಸಿ ಮತ್ತು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ",
+      "Total Batches": "ಒಟ್ಟು ಬ್ಯಾಚ್‌ಗಳು",
+      "Total Quantity": "ಒಟ್ಟು ಪ್ರಮಾಣ",
+      "Active Farmers": "ಸಕ್ರಿಯ ರೈತರು",
+      "Rearing Health Index": "ಸಾಕಣೆ ಆರೋಗ್ಯ ಸೂಚ್ಯಂಕ",
+      "New Batch": "➕ ಹೊಸ ಬ್ಯಾಚ್",
+      "Smart AI Monitor": "🔍 ಸ್ಮಾರ್ಟ್ ಎಐ ಮಾನಿಟರ್",
+      "AI Dataset Manager": "📁 ಎಐ ಡೇಟಾಸೆಟ್ ಮ್ಯಾನೇಜರ್",
+      "Registered Cocoon Batches": "ನೋಂದಾಯಿತ ಕೋಕೂನ್ ಬ್ಯಾಚ್‌ಗಳು",
+      "Farmer": "ರೈತ",
+      "Harvest Date": "ಕೊಯ್ಲು ದಿನಾಂಕ",
+      "Location": "ಸ್ಥಳ",
+      "Quantity (kg)": "ಪ್ರಮಾಣ (ಕೆಜಿ)",
+      "Action": "ಕ್ರಿಯೆ",
+      "Delete": "ಅಳಿಸಿ",
+      "Leaf Quality Scanner": "🍃 ಹಿಪ್ಪುನೇರಳೆ ಎಲೆ ಗುಣಮಟ್ಟ ಸ್ಕ್ಯಾನರ್",
+      "Upload Mulberry Leaf Image": "ಹಿಪ್ಪುನೇರಳೆ ಎಲೆಯ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
+      "Scan Leaf": "ಎಲೆ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+      "Scanning...": "ಸ್ಕ್ಯಾನ್ ಮಾಡಲಾಗುತ್ತಿದೆ...",
+      "Quality": "ಗುಣಮಟ್ಟ",
+      "Disease": "ರೋಗ",
+      "Confidence": "ವಿಶ್ವಾಸಾರ್ಹತೆ",
+      "Rearing Environment Weather": "🌦️ ಸಾಕಣೆ ಪರಿಸರ ಹವಾಮಾನ",
+      "Temperature": "ತಾಪಮಾನ",
+      "Humidity": "ಆರ್ದ್ರತೆ",
+      "Condition": "ಸ್ಥಿತಿ",
+      "Healthy": "ಆರೋಗ್ಯಕರ",
+      "Medium": "ಮಧ್ಯಮ",
+      "Poor": "ಕಳಪೆ",
+      "None": "ಯಾವುದೂ ಇಲ್ಲ",
+      "Yellow Leaf Sickness": "ಹಳದಿ ಎಲೆ ರೋಗ",
+      "Leaf Rust": "ಎಲೆ ತುಕ್ಕು ರೋಗ",
+      "Offline Mode - Data will be cached locally": "ಆಫ್‌ಲೈನ್ ಮೋಡ್ - ಡೇಟಾವನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಲಾಗುತ್ತದೆ",
+      "Online - Syncing pending data...": "ಆನ್‌ಲೈನ್ - ಡೇಟಾವನ್ನು ಸಿಂಕ್ ಮಾಡಲಾಗುತ್ತಿದೆ...",
+      "LOGOUT": "ಲಾಗ್ ಔಟ್",
+      "Leaf Quality": "ಎಲೆಯ ಗುಣಮಟ್ಟ"
+    };
+
+    const langSelect = document.getElementById("langSelect");
+    let currentLang = localStorage.getItem("selectedLanguage") || "kn";
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("selectedLanguage", lang);
+
+      // Translate text contents using local dictionary
+      if (lang === "kn") {
+        document.getElementById("title").textContent = localTranslation["Farmer Dashboard"];
+        document.getElementById("subtitle").textContent = localTranslation["Register and track cocoon batches with QR traceability"];
+        document.getElementById("cardBatches").textContent = localTranslation["Total Batches"];
+        document.getElementById("cardQuantity").textContent = localTranslation["Total Quantity"];
+        document.getElementById("cardFarmers").textContent = localTranslation["Active Farmers"];
+        document.getElementById("cardHealth").textContent = localTranslation["Rearing Health Index"];
+        document.getElementById("btnNewBatch").textContent = localTranslation["New Batch"];
+        document.getElementById("btnSmartMonitor").textContent = localTranslation["Smart AI Monitor"];
+        document.getElementById("btnDataset").textContent = localTranslation["AI Dataset Manager"];
+        document.getElementById("tableHeading").textContent = localTranslation["Registered Cocoon Batches"];
+        document.getElementById("scannerTitle").textContent = localTranslation["Leaf Quality Scanner"];
+        document.getElementById("uploadText").textContent = localTranslation["Upload Mulberry Leaf Image"];
+        document.getElementById("btnScan").textContent = localTranslation["Scan Leaf"];
+        document.getElementById("resQualLabel").textContent = localTranslation["Quality"];
+        document.getElementById("resDisLabel").textContent = localTranslation["Disease"];
+        document.getElementById("resConfLabel").textContent = localTranslation["Confidence"];
+        document.getElementById("weatherTitle").textContent = localTranslation["Rearing Environment Weather"];
+        document.getElementById("weatherLocLabel").textContent = "ಸ್ಥಳ ಆಯ್ಕೆಮಾಡಿ (Region):";
+        document.getElementById("tempLabel").textContent = "ತಾಪಮಾನ (Temperature)";
+        document.getElementById("humidLabel").textContent = "ಆರ್ದ್ರತೆ (Humidity)";
+        document.getElementById("condLabel").textContent = "ಸ್ಥಿತಿ (Condition)";
+        document.getElementById("btnLogout").textContent = localTranslation["LOGOUT"];
+
+        document.getElementById("thFarmer").textContent = "ರೈತ (Farmer)";
+        document.getElementById("thDate").textContent = "ಕೊಯ್ಲು ದಿನಾಂಕ (Harvest Date)";
+        document.getElementById("thLocation").textContent = "ಸ್ಥಳ (Location)";
+        document.getElementById("thQuantity").textContent = "ಪ್ರಮಾಣ (kg)";
+        document.getElementById("thLeafQual").textContent = "ಎಲೆಯ ಗುಣಮಟ್ಟ (Leaf Quality)";
+        document.getElementById("thAction").textContent = "ಕ್ರಿಯೆ (Action)";
+      } else {
+        document.getElementById("title").textContent = "Farmer Dashboard";
+        document.getElementById("subtitle").textContent = "Register and track cocoon batches with QR traceability";
+        document.getElementById("cardBatches").textContent = "Total Batches";
+        document.getElementById("cardQuantity").textContent = "Total Quantity";
+        document.getElementById("cardFarmers").textContent = "Active Farmers";
+        document.getElementById("cardHealth").textContent = "Rearing Health Index";
+        document.getElementById("btnNewBatch").textContent = "➕ New Batch";
+        document.getElementById("btnSmartMonitor").textContent = "🔍 Smart AI Monitor";
+        document.getElementById("btnDataset").textContent = "📁 AI Dataset Manager";
+        document.getElementById("tableHeading").textContent = "Registered Cocoon Batches";
+        document.getElementById("scannerTitle").textContent = "🍃 Mulberry Leaf Scanner";
+        document.getElementById("uploadText").textContent = "Upload Mulberry Leaf Image";
+        document.getElementById("btnScan").textContent = "Scan Leaf";
+        document.getElementById("resQualLabel").textContent = "Quality";
+        document.getElementById("resDisLabel").textContent = "Disease";
+        document.getElementById("resConfLabel").textContent = "Confidence";
+        document.getElementById("weatherTitle").textContent = "🌦️ Rearing Chamber Weather";
+        document.getElementById("weatherLocLabel").textContent = "Select Region:";
+        document.getElementById("tempLabel").textContent = "Temperature";
+        document.getElementById("humidLabel").textContent = "Humidity";
+        document.getElementById("condLabel").textContent = "Condition";
+        document.getElementById("btnLogout").textContent = "Logout";
+
+        document.getElementById("thFarmer").textContent = "Farmer";
+        document.getElementById("thDate").textContent = "Harvest Date";
+        document.getElementById("thLocation").textContent = "Location";
+        document.getElementById("thQuantity").textContent = "Quantity (kg)";
+        document.getElementById("thLeafQual").textContent = "Leaf Quality";
+        document.getElementById("thAction").textContent = "Action";
+      }
+      
+      checkOnlineStatus();
+      loadWeather();
+      loadDashboard();
+    }
+
+    function checkOnlineStatus() {
+      const banner = document.getElementById("syncBanner");
+      if (navigator.onLine) {
+        banner.style.display = "none";
+        syncPendingBatches();
+      } else {
+        banner.style.display = "block";
+        banner.style.background = "#e53935";
+        banner.textContent = currentLang === "kn" 
+          ? "ಆಫ್‌ಲೈನ್ ಮೋಡ್ - ಡೇಟಾವನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಲಾಗುತ್ತದೆ" 
+          : "Offline Mode - Data will be cached locally";
+      }
+    }
+
+    window.addEventListener("online", checkOnlineStatus);
+    window.addEventListener("offline", checkOnlineStatus);
+
+    let base64LeafImage = null;
+    document.getElementById("leafInput").addEventListener("change", function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        base64LeafImage = evt.target.result;
+        document.getElementById("imagePreview").src = base64LeafImage;
+        document.getElementById("imagePreviewContainer").style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function scanLeafImage() {
+      if (!base64LeafImage) {
+        alert(currentLang === "kn" ? "ದಯವಿಟ್ಟು ಮೊದಲು ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ." : "Please select an image first.");
+        return;
+      }
+
+      const btn = document.getElementById("btnScan");
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = currentLang === "kn" ? "ಸ್ಕ್ಯಾನ್ ಮಾಡಲಾಗುತ್ತಿದೆ..." : "Scanning...";
+
+      fetch("/api/leaf-detect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: base64LeafImage })
+      })
+      .then(res => res.json())
+      .then(data => {
+        btn.disabled = false;
+        btn.textContent = origText;
+
+        document.getElementById("scanResult").style.display = "block";
+        const qualText = currentLang === "kn" ? (localTranslation[data.quality] || data.quality) : data.quality;
+        const disText = currentLang === "kn" ? (localTranslation[data.disease] || data.disease) : data.disease;
+
+        document.getElementById("resQual").textContent = qualText;
+        document.getElementById("resDis").textContent = disText;
+        document.getElementById("resConf").textContent = (data.confidence * 100).toFixed(0) + "%";
+
+        if (data.quality === "Healthy") {
+          document.getElementById("resQual").style.color = "#2e7d32";
+        } else if (data.quality === "Medium") {
+          document.getElementById("resQual").style.color = "#ef6c00";
+        } else {
+          document.getElementById("resQual").style.color = "#d84315";
+        }
+
+        localStorage.setItem("lastLeafScan", JSON.stringify(data));
+      })
+      .catch(err => {
+        btn.disabled = false;
+        btn.textContent = origText;
+        console.warn("Scan failed, using offline fallback:", err);
+
+        const mockQualities = ["Healthy", "Medium", "Poor"];
+        const mockDiseases = ["None", "Yellow Leaf Sickness", "Leaf Rust"];
+        const rand = Math.floor(Math.random() * 3);
+        const mockRes = {
+          quality: mockQualities[rand],
+          disease: mockDiseases[rand],
+          confidence: parseFloat((0.8 + Math.random() * 0.15).toFixed(2))
+        };
+
+        document.getElementById("scanResult").style.display = "block";
+        const qualText = currentLang === "kn" ? (localTranslation[mockRes.quality] || mockRes.quality) : mockRes.quality;
+        const disText = currentLang === "kn" ? (localTranslation[mockRes.disease] || mockRes.disease) : mockRes.disease;
+
+        document.getElementById("resQual").textContent = qualText + " (Offline)";
+        document.getElementById("resDis").textContent = disText;
+        document.getElementById("resConf").textContent = (mockRes.confidence * 100).toFixed(0) + "%";
+
+        localStorage.setItem("lastLeafScan", JSON.stringify(mockRes));
+      });
+    }
+
+    function loadWeather() {
+      const loc = document.getElementById("weatherLocSelect").value;
+      fetch(`/api/weather?location=${loc}`)
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("wTemp").textContent = data.temperature;
+          document.getElementById("wHumid").textContent = data.humidity;
+          
+          let cond = data.condition;
+          if (currentLang === "kn") {
+            if (cond === "Sunny") cond = "ಬಿಸಿಲು";
+            else if (cond === "Partly Cloudy") cond = "ಭಾಗಶಃ ಮೋಡ";
+            else if (cond === "Cloudy") cond = "ಮೋಡ ಕವಿದ";
+            else if (cond === "Clear") cond = "ಸ್ವಚ್ಛ ಹವಾಮಾನ";
+          }
+          document.getElementById("wCond").textContent = cond;
+
+          localStorage.setItem("lastWeather", JSON.stringify({
+            location: loc,
+            temperature: data.temperature,
+            humidity: data.humidity,
+            condition: data.condition
+          }));
+        })
+        .catch(err => {
+          console.warn("Failed to load weather from API, reading cache:", err);
+          const cache = JSON.parse(localStorage.getItem("lastWeather")) || {
+            location: "Ramanagara",
+            temperature: "29°C",
+            humidity: "70%",
+            condition: "Sunny"
+          };
+          document.getElementById("wTemp").textContent = cache.temperature;
+          document.getElementById("wHumid").textContent = cache.humidity;
+          document.getElementById("wCond").textContent = currentLang === "kn" ? "ಬಿಸಿಲು (ಆಫ್‌ಲೈನ್)" : cache.condition + " (Offline)";
+        });
+    }
+
+    async function syncPendingBatches() {
+      const pending = JSON.parse(localStorage.getItem("pendingBatches")) || [];
+      if (pending.length === 0) return;
+
+      const banner = document.getElementById("syncBanner");
+      banner.style.display = "block";
+      banner.style.background = "#fb8c00";
+      banner.textContent = currentLang === "kn" ? "ಆನ್‌ಲೈನ್ - ಡೇಟಾವನ್ನು ಸಿಂಕ್ ಮಾಡಲಾಗುತ್ತಿದೆ..." : "Online - Syncing pending data...";
+
+      for (const batch of pending) {
+        try {
+          await fetch("/api/batch", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(batch)
+          });
+        } catch (err) {
+          console.warn("Failed to sync a batch, retrying later:", err);
+          return;
+        }
+      }
+
+      localStorage.removeItem("pendingBatches");
+      banner.style.background = "#4caf50";
+      banner.textContent = currentLang === "kn" ? "ಸಿಂಕ್ ಯಶಸ್ವಿಯಾಗಿದೆ!" : "Sync completed successfully!";
+      setTimeout(() => {
+        banner.style.display = "none";
+      }, 3000);
+
+      loadDashboard();
+    }
+
+    function loadDashboard() {
+      // Fetch batches from backend API
+      fetch("/api/batches")
+        .then(res => res.json())
+        .then(batches => {
+          // Cache batches in local storage in case we go offline
+          localStorage.setItem("cocoonBatchesCached", JSON.stringify(batches));
+          renderBatchesTable(batches);
+        })
+        .catch(err => {
+          console.warn("Backend unavailable. Reading batches from offline cache:", err);
+          const cachedBatches = JSON.parse(localStorage.getItem("cocoonBatchesCached")) || [];
+          const pendingBatches = JSON.parse(localStorage.getItem("pendingBatches")) || [];
+          // Combine both caches for offline display
+          renderBatchesTable([...pendingBatches, ...cachedBatches]);
+        });
+
+      // Load silkworm chamber status score
+      fetch("/api/monitoring/status")
+        .then(res => res.json())
+        .then(state => {
+          const score = state.silkwormHealthScore;
+          const healthText = document.getElementById("rHealth");
+          const healthDot = document.getElementById("healthDot");
+
+          healthText.textContent = score + "%";
+          if (score >= 80) {
+            healthText.style.color = "#2f5d3a";
+            healthDot.style.background = "#4caf50";
+            healthDot.style.boxShadow = "0 0 10px #4caf50";
+          } else if (score >= 60) {
+            healthText.style.color = "#b45309";
+            healthDot.style.background = "#ffb74d";
+            healthDot.style.boxShadow = "0 0 10px #ffb74d";
+          } else {
+            healthText.style.color = "#d9534f";
+            healthDot.style.background = "#ff5252";
+            healthDot.style.boxShadow = "0 0 10px #ff5252";
+          }
+        })
+        .catch(err => {
+          console.warn("Could not load dynamic health score:", err);
+          document.getElementById("rHealth").textContent = "96%";
+        });
+    }
+
+    function renderBatchesTable(batches) {
+      document.getElementById("batches").textContent = batches.length;
+      const totalQuantity = batches.reduce((sum, b) => sum + parseFloat(b.quantity || 0), 0);
+      document.getElementById("quantity").textContent = totalQuantity.toFixed(1) + " kg";
+      const farmerSet = new Set(batches.map(b => b.farmerName));
+      document.getElementById("farmers").textContent = farmerSet.size;
+
+      const tableBody = document.getElementById("batchTableBody");
+      tableBody.innerHTML = "";
+
+      batches.forEach((batch, index) => {
+        const tr = document.createElement("tr");
+
+        const columns = [
+          batch.farmerName,
+          batch.harvestDate,
+          batch.location,
+          batch.quantity + " kg"
+        ];
+
+        columns.forEach(text => {
+          const td = document.createElement("td");
+          td.textContent = text || "—";
+          tr.appendChild(td);
+        });
+
+        // Add Leaf Quality Badge Column
+        const leafTd = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        const qualityVal = batch.leafQuality || "Healthy";
+        badge.textContent = currentLang === "kn" ? (localTranslation[qualityVal] || qualityVal) : qualityVal;
+        
+        if (qualityVal === "Healthy") {
+          badge.classList.add("badge-healthy");
+        } else if (qualityVal === "Medium") {
+          badge.classList.add("badge-medium");
+        } else {
+          badge.classList.add("badge-poor");
+        }
+        leafTd.appendChild(badge);
+        tr.appendChild(leafTd);
+
+        // Action Column (View Link)
+        const actionTd = document.createElement("td");
+        const viewLink = document.createElement("a");
+        const batchId = batch._id || index;
+        viewLink.href = `batch-details.html?id=${batchId}`;
+        viewLink.textContent = currentLang === "kn" ? "ವಿವರಗಳು 📄" : "Details 📄";
+        viewLink.style.textDecoration = "none";
+        viewLink.style.fontWeight = "bold";
+        viewLink.style.color = "var(--primary-color)";
+        actionTd.appendChild(viewLink);
+        tr.appendChild(actionTd);
+
+        tableBody.appendChild(tr);
+      });
+    }
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = "login.html";
+    }
+
+    langSelect.addEventListener("change", (e) => {
+      applyLanguage(e.target.value);
+    });
+
+    // Run initialization
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>

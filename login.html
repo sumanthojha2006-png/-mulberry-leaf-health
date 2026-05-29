@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Farmer Login</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #dcedc8, #709071, #81c784);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+    }
+    @keyframes gradientShift {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    .container {
+      background: rgba(255,255,255,0.95);
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+      max-width: 400px;
+      width: 90%;
+    }
+    h2 {
+      color: #2f5d3a;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: bold;
+      color: #275331;
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 20px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      background: linear-gradient(90deg, #2f8f46, #43a047);
+      color: white;
+      border: none;
+      padding: 14px;
+      width: 100%;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+    #message {
+      text-align: center;
+      margin-top: 15px;
+      color: #b45309;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div style="position: absolute; top: 20px; right: 20px;">
+    <select id="langSelect" style="font-size: 14px; padding: 6px 10px; border: 2px solid #2f5d3a; border-radius: 6px; background: white; cursor: pointer; font-weight: bold; color: #2f5d3a;">
+      <option value="kn">ಕನ್ನಡ</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
+  <div class="container">
+    <h2 id="loginTitle">🔐 Farmer Login</h2>
+    <form id="loginForm">
+      <label id="labelUser">Username</label>
+      <input type="text" id="username" placeholder="Enter username" required>
+      <label id="labelPass">Password</label>
+      <input type="password" id="password" placeholder="Enter password" required>
+      <button type="submit" id="btnSubmit">Login</button>
+    </form>
+    <p id="message"></p>
+    <div style="text-align: center; margin-top: 15px;">
+      <a href="landing.html" id="backLink" style="color: #2f5d3a; font-weight: bold; text-decoration: none;">← Back / ಹಿಂದೆ</a>
+    </div>
+  </div>
+
+  <script>
+    const langData = {
+      en: {
+        titleFarmer: "🔐 Farmer Login",
+        titleBuyer: "🔐 Buyer Login",
+        labelUser: "Username",
+        labelPass: "Password",
+        btnSubmit: "Login",
+        phUser: "Enter username",
+        phPass: "Enter password",
+        back: "← Back"
+      },
+      kn: {
+        titleFarmer: "🔐 ರೈತರ ಲಾಗಿನ್",
+        titleBuyer: "🔐 ಖರೀದಿದಾರರ ಲಾಗಿನ್",
+        labelUser: "ಬಳಕೆದಾರ ಹೆಸರು",
+        labelPass: "ಪಾಸ್‌ವರ್ಡ್",
+        btnSubmit: "ಲಾಗಿನ್",
+        phUser: "ಬಳಕೆದಾರ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+        phPass: "ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ನಮೂದಿಸಿ",
+        back: "← ಹಿಂದೆ"
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const role = params.get("role") || "farmer";
+
+    // Set page theme based on role
+    if (role === "buyer") {
+      document.body.style.background = "linear-gradient(135deg, #dcedc8, #ef8c47, #ffb74d)";
+      document.getElementById("username").style.borderColor = "#ef6c00";
+      document.getElementById("password").style.borderColor = "#ef6c00";
+      const buttons = document.getElementsByTagName("button");
+      if (buttons.length > 0) {
+        buttons[0].style.background = "linear-gradient(90deg, #b45309, #ef6c00)";
+      }
+    }
+
+    const langSelect = document.getElementById("langSelect");
+    let currentLang = localStorage.getItem("selectedLanguage") || "kn";
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("selectedLanguage", lang);
+      
+      if (role === "buyer") {
+        document.getElementById("loginTitle").textContent = langData[lang].titleBuyer;
+      } else {
+        document.getElementById("loginTitle").textContent = langData[lang].titleFarmer;
+      }
+
+      document.getElementById("labelUser").textContent = langData[lang].labelUser;
+      document.getElementById("labelPass").textContent = langData[lang].labelPass;
+      document.getElementById("username").placeholder = langData[lang].phUser;
+      document.getElementById("password").placeholder = langData[lang].phPass;
+      document.getElementById("btnSubmit").textContent = langData[lang].btnSubmit;
+      document.getElementById("backLink").textContent = langData[lang].back;
+    }
+
+    langSelect.value = currentLang;
+    applyLanguage(currentLang);
+
+    langSelect.addEventListener("change", (e) => {
+      applyLanguage(e.target.value);
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      document.getElementById("message").style.color = "#b45309";
+      document.getElementById("message").textContent = currentLang === "kn" ? "ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ..." : "Verifying...";
+
+      fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          localStorage.setItem("userRole", data.role);
+          localStorage.setItem("username", data.username);
+          localStorage.setItem("isLoggedIn", "true");
+          
+          document.getElementById("message").style.color = "green";
+          document.getElementById("message").textContent = currentLang === "kn" ? "ಲಾಗಿನ್ ಯಶಸ್ವಿಯಾಗಿದೆ! ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಕರೆದೊಯ್ಯಲಾಗುತ್ತಿದೆ..." : "Login successful! Redirecting...";
+          
+          setTimeout(() => {
+            if (data.role === "buyer") {
+              window.location.href = "buyer.html";
+            } else {
+              window.location.href = "index.html";
+            }
+          }, 1000);
+        } else {
+          document.getElementById("message").style.color = "red";
+          document.getElementById("message").textContent = currentLang === "kn" ? "ಅಮಾನ್ಯ ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್." : "Invalid username or password.";
+        }
+      })
+      .catch(err => {
+        console.warn("Server offline, using offline auth fallback:", err);
+        // Offline check against hardcoded accounts
+        const isFarmerMatch = role === "farmer" && (
+          (username === "farmer1" && password === "pass123") || 
+          (username === "farmer2" && password === "secret456")
+        );
+        const isBuyerMatch = role === "buyer" && (
+          (username === "buyer1" && password === "buyer123") || 
+          (username === "buyer2" && password === "deal456")
+        );
+
+        if (isFarmerMatch || isBuyerMatch) {
+          const userRole = isFarmerMatch ? "farmer" : "buyer";
+          localStorage.setItem("userRole", userRole);
+          localStorage.setItem("username", username);
+          localStorage.setItem("isLoggedIn", "true");
+
+          document.getElementById("message").style.color = "green";
+          document.getElementById("message").textContent = currentLang === "kn" ? "ಲಾಗಿನ್ ಯಶಸ್ವಿಯಾಗಿದೆ! (ಆಫ್‌ಲೈನ್)" : "Login successful! (Offline)";
+          
+          setTimeout(() => {
+            window.location.href = userRole === "buyer" ? "buyer.html" : "index.html";
+          }, 1000);
+        } else {
+          document.getElementById("message").style.color = "red";
+          document.getElementById("message").textContent = currentLang === "kn" ? "ಅಮಾನ್ಯ ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್." : "Invalid username or password.";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

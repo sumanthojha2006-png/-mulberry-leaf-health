@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Transport Request Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #a5d6a7, #e8f5e9);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #2e7d32;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+    }
+    header p {
+      margin: 5px 0 0;
+      font-size: 14px;
+    }
+    table {
+      width: 90%;
+      margin: 30px auto;
+      border-collapse: collapse;
+      background-color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    th {
+      background-color: #1b5e20;
+      color: white;
+      padding: 12px;
+      text-align: left;
+    }
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+    td button {
+      background-color: #43a047;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    td button:hover {
+      background-color: #2e7d32;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚚 Transport Request Dashboard</h1>
+    <p>Farmers and buyers can initiate pickups, view details, and confirm costs.</p>
+  </header>
+
+  <table>
+    <tr>
+      <th>Requester</th>
+      <th>Origin</th>
+      <th>Destination</th>
+      <th>Quantity (kg)</th>
+      <th>Pickup Time</th>
+      <th>Estimated Cost</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+    <!-- Example row -->
+    <tr>
+      <td>Farmer Ravi</td>
+      <td>Mangaluru</td>
+      <td>Bengaluru</td>
+      <td>100</td>
+      <td>2026-05-15 10:00</td>
+      <td>₹1000</td>
+      <td>Pending</td>
+      <td>
+        <button>Confirm</button>
+        <button>Cancel</button>
+      </td>
+    </tr>
+    <!-- More rows can be added dynamically -->
+  </table>
+
+  <!-- Link your JS file for dynamic logic -->
+  <script src="transport.js"></script>
+</body>
+</html>
