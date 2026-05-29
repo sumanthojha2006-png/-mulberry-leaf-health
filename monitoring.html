@@ -712,15 +712,24 @@
   <aside class="sidebar">
     <div class="sidebar-brand">
       <i class="fa-solid fa-microchip-leaf"></i>
-      <h2>SilkTrace AI</h2>
+      <h2 data-translate="brand">SilkTrace AI</h2>
     </div>
     <ul class="sidebar-menu">
-      <li><a href="index.html"><i class="fa-solid fa-home"></i> Home</a></li>
-      <li><a href="new-batch.html"><i class="fa-solid fa-plus-circle"></i> New Batch</a></li>
-      <li><a href="price-board.html"><i class="fa-solid fa-chart-line"></i> Price Board</a></li>
-      <li><a href="monitoring.html" class="active"><i class="fa-solid fa-gauge-high"></i> Smart Monitor</a></li>
-      <li><a href="dataset.html"><i class="fa-solid fa-database"></i> Dataset Manager</a></li>
+      <li><a href="index.html"><i class="fa-solid fa-home"></i> <span data-translate="home">Home</span></a></li>
+      <li><a href="new-batch.html"><i class="fa-solid fa-plus-circle"></i> <span data-translate="newBatch">New Batch</span></a></li>
+      <li><a href="price-board.html"><i class="fa-solid fa-chart-line"></i> <span data-translate="priceBoard">Price Board</span></a></li>
+      <li><a href="monitoring.html" class="active"><i class="fa-solid fa-gauge-high"></i> <span data-translate="smartMonitor">Smart Monitor</span></a></li>
+      <li><a href="dataset.html"><i class="fa-solid fa-database"></i> <span data-translate="datasetManager">Dataset Manager</span></a></li>
     </ul>
+
+    <!-- Language Dropdown -->
+    <div class="language-dropdown-container" style="margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08);">
+      <label for="langSelect" style="display: block; font-size: 11px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; font-weight: 700; letter-spacing: 0.5px;">Language / ಭಾಷೆ</label>
+      <select id="langSelect" onchange="changeLanguage(this.value)" style="width: 100%; padding: 8px 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); color: #fff; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; outline: none;">
+        <option value="en">English</option>
+        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+      </select>
+    </div>
   </aside>
 
   <!-- Content Container -->
@@ -729,8 +738,8 @@
     <!-- Top Header Bar -->
     <header class="header-bar">
       <div class="header-title">
-        <h1>Intelligent Sericulture Monitor</h1>
-        <p>AI-driven Silkworm Disease Detection & Mulberry Leaf Quality Analytics</p>
+        <h1 data-translate="mainTitle">Intelligent Sericulture Monitor</h1>
+        <p data-translate="mainSubtitle">AI-driven Silkworm Disease Detection & Mulberry Leaf Quality Analytics</p>
       </div>
       
       <div class="system-status-badge">
@@ -746,7 +755,7 @@
       
       <!-- 1. Real-time Gauges (Health & Quality Scores) -->
       <section class="panel col-4" style="display: flex; flex-direction: column; justify-content: space-between;">
-        <h3 class="panel-title"><i class="fa-solid fa-shield-halved"></i> Sericulture Score Room</h3>
+        <h3 class="panel-title"><i class="fa-solid fa-shield-halved"></i> <span data-translate="scoreRoom">Sericulture Score Room</span></h3>
         
         <div class="gauges-container">
           <!-- Silkworm Health Score -->
@@ -758,7 +767,7 @@
               </svg>
               <div class="gauge-value-text" id="healthText">0</div>
             </div>
-            <div class="gauge-label">Silkworm Health</div>
+            <div class="gauge-label" data-translate="silkwormHealth">Silkworm Health</div>
           </div>
 
           <!-- Mulberry Leaf Quality Score -->
@@ -770,15 +779,15 @@
               </svg>
               <div class="gauge-value-text" id="leafText">0</div>
             </div>
-            <div class="gauge-label">Leaf Quality Index</div>
+            <div class="gauge-label" data-translate="leafQualityIndex">Leaf Quality Index</div>
           </div>
         </div>
 
         <!-- AI Outbreak Forecasting -->
         <div class="risk-banner">
           <div class="risk-info">
-            <h4>Outbreak Incubation Risk</h4>
-            <p id="riskDescription">Evaluating room environment dynamics...</p>
+            <h4 data-translate="outbreakRisk">Outbreak Incubation Risk</h4>
+            <p id="riskDescription" data-translate="evaluatingDynamics">Evaluating room environment dynamics...</p>
           </div>
           <div class="risk-badge risk-low" id="riskBadge">3%</div>
         </div>
@@ -786,73 +795,54 @@
 
       <!-- 2. Real-time Telemetry parameters -->
       <section class="panel col-8">
-        <h3 class="panel-title"><i class="fa-solid fa-network-wired"></i> Edge Sensors & Bio-Telemetry Feeds</h3>
+        <h3 class="panel-title"><i class="fa-solid fa-network-wired"></i> <span data-translate="telemetryFeeds">Edge Sensors & Bio-Telemetry Feeds</span></h3>
         
         <div class="params-grid">
           
-          <!-- Environmental & Biological Telemetry -->
           <div class="param-card">
             <div class="param-header">
-              <span class="param-title"><i class="fa-solid fa-wind" style="color: #90a4ae;"></i> Carbon Dioxide</span>
-              <span class="param-status" id="co2Status">OK</span>
-            </div>
-            <div class="param-value" id="co2Val">-- ppm</div>
-            <div class="param-range">Optimal: < 1000 ppm</div>
-          </div>
-
-          <div class="param-card">
-            <div class="param-header">
-              <span class="param-title"><i class="fa-solid fa-bugs" style="color: var(--primary);"></i> Larvae Activity</span>
+              <span class="param-title"><i class="fa-solid fa-bugs" style="color: var(--primary);"></i> <span data-translate="larvaeActivity">Larvae Activity</span></span>
               <span class="param-status" id="activityStatus">OK</span>
             </div>
             <div class="param-value" id="activityVal">-- %</div>
-            <div class="param-range">Optimal: 75% - 90%</div>
-          </div>
-
-          <div class="param-card">
-            <div class="param-header">
-              <span class="param-title"><i class="fa-solid fa-utensils" style="color: #ffd54f;"></i> Feed Chewing Speed</span>
-              <span class="param-status" id="chewingStatus">OK</span>
-            </div>
-            <div class="param-value" id="chewingVal">-- %</div>
-            <div class="param-range">Optimal: 70% - 90%</div>
+            <div class="param-range"><span data-translate="optimal">Optimal</span>: 75% - 90%</div>
           </div>
 
           <!-- Leaf Details Telemetry -->
           <div class="param-card">
             <div class="param-header">
-              <span class="param-title"><i class="fa-solid fa-seedling" style="color: #4db6ac;"></i> Leaf Moisture</span>
+              <span class="param-title"><i class="fa-solid fa-seedling" style="color: #4db6ac;"></i> <span data-translate="leafMoisture">Leaf Moisture</span></span>
               <span class="param-status" id="leafMoistureStatus">OK</span>
             </div>
             <div class="param-value" id="leafMoistureVal">-- %</div>
-            <div class="param-range">Optimal: 70% - 80%</div>
+            <div class="param-range"><span data-translate="optimal">Optimal</span>: 70% - 80%</div>
           </div>
 
           <div class="param-card">
             <div class="param-header">
-              <span class="param-title"><i class="fa-solid fa-leaf" style="color: #81c784;"></i> Feed Freshness</span>
+              <span class="param-title"><i class="fa-solid fa-leaf" style="color: #81c784;"></i> <span data-translate="feedFreshness">Feed Freshness</span></span>
               <span class="param-status" id="freshnessStatus">OK</span>
             </div>
             <div class="param-value" id="freshnessVal">-- %</div>
-            <div class="param-range">Optimal: 80% - 100%</div>
+            <div class="param-range"><span data-translate="optimal">Optimal</span>: 80% - 100%</div>
           </div>
 
           <div class="param-card">
             <div class="param-header">
-              <span class="param-title"><i class="fa-solid fa-palette" style="color: #4caf50;"></i> Leaf Greenness</span>
+              <span class="param-title"><i class="fa-solid fa-palette" style="color: #4caf50;"></i> <span data-translate="leafGreenness">Leaf Greenness</span></span>
               <span class="param-status" id="greennessStatus">OK</span>
             </div>
             <div class="param-value" id="greennessVal">-- %</div>
-            <div class="param-range">Optimal: 80% - 100%</div>
+            <div class="param-range"><span data-translate="optimal">Optimal</span>: 80% - 100%</div>
           </div>
 
           <div class="param-card">
             <div class="param-header">
-              <span class="param-title"><i class="fa-solid fa-layer-group" style="color: #ba68c8;"></i> Instar Suitability</span>
+              <span class="param-title"><i class="fa-solid fa-layer-group" style="color: #ba68c8;"></i> <span data-translate="instarSuitability">Instar Suitability</span></span>
               <span class="param-status" id="instarStatus">OK</span>
             </div>
             <div class="param-value" id="instarVal">--</div>
-            <div class="param-range">Optimal: 1 - 5</div>
+            <div class="param-range"><span data-translate="optimal">Optimal</span>: 1 - 5</div>
           </div>
 
         </div>
