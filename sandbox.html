@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigravity Research Hub - SilkTrace Physics Sandbox</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --bg-dark: #070714;
+      --bg-space: radial-gradient(ellipse at bottom, #110e2e 0%, #060511 100%);
+      --panel-bg: rgba(13, 13, 33, 0.6);
+      --panel-border: rgba(139, 92, 246, 0.25);
+      
+      --primary: #8b5cf6;
+      --primary-glow: rgba(139, 92, 246, 0.4);
+      --accent-cyan: #06b6d4;
+      --accent-cyan-glow: rgba(6, 182, 212, 0.4);
+      --accent-gold: #fbbf24;
+      
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg-dark);
+      background-image: var(--bg-space);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.3);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 92, 246, 0.6);
+    }
+
+    /* Header styling */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: rgba(10, 10, 22, 0.5);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-logo i {
+      font-size: 28px;
+      color: var(--accent-cyan);
+      text-shadow: 0 0 10px var(--accent-cyan-glow);
+      animation: float-icon 4s ease-in-out infinite;
+    }
+
+    @keyframes float-icon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .header-title h1 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #ffffff, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-title p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Language Switcher Pill */
+    .lang-switcher {
+      display: flex;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+      padding: 4px;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      width: 140px;
+      height: 38px;
+    }
+
+    .lang-toggle-bg {
+      position: absolute;
+      width: 64px;
+      height: 28px;
+      background: var(--primary);
+      border-radius: 20px;
+      top: 4px;
+      left: 4px;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .lang-switcher.kn-active .lang-toggle-bg {
+      left: 70px;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan-glow);
+    }
+
+    .lang-option {
+      flex: 1;
+      text-align: center;
+      line-height: 28px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 2;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+
+    .lang-option.active {
+      color: #fff;
+    }
+
+    /* Dashboard Layout */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 320px 1fr 340px;
+      gap: 20px;
+      padding: 20px 40px;
+      flex: 1;
+      max-width: 1800px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 1280px) {
+      .dashboard {
+        grid-template-columns: 300px 1fr;
+      }
+      .chat-panel {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+      .sidebar-panel, .canvas-panel, .chat-panel {
+        grid-column: span 1;
+      }
+    }
+
+    /* Panels Base */
+    .panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--glass-shadow);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .panel:hover {
+      border-color: rgba(139, 92, 246, 0.4);
+      box-shadow: 0 8px 32px 0 rgba(139, 92, 246, 0.05);
+    }
+
+    .panel-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 12px;
+      color: #fff;
+    }
+
+    .panel-title i {
+      color: var(--primary);
+    }
+
+    /* Controls Panel */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .control-value {
+      font-family: 'Outfit', sans-serif;
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    .control-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+      transition: background 0.3s;
+    }
+
+    .control-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--primary);
+      cursor: pointer;
+      box-shadow: 0 0 8px var(--primary-glow);
+      transition: transform 0.1s, background 0.3s;
+    }
+
+    .control-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    .control-slider.cyan-thumb::-webkit-slider-thumb {
+      background: var(--accent-cyan);
+      box-shadow: 0 0 8px var(--accent-cyan-glow);
+    }
+
+    .control-help {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .btn-action {
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.25);
+    }
+
+    .btn-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.4);
+      filter: brightness(1.1);
+    }
+
+    .btn-action:active {
+      transform: translateY(0);
+    }
+
+    /* Canvas Panel Container */
+    .canvas-container {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 480px;
+      background: rgba(5, 5, 15, 0.5);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+    }
+
+    #physicsCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    /* Canvas Overlay Indicators */
+    .canvas-hud {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .canvas-hud-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 6px var(--accent-cyan-glow);
+    }
+
+    .hud-dot.pulse {
+      animation: hud-pulse 1.5s infinite;
+    }
+
+    @keyframes hud-pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* Chat Helpdesk */
+    .chat-panel {
+      display: flex;
+      flex-direction: column;
+      height: 600px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 4px;
+      margin-bottom: 12px;
+    }
+
+    .message {
+      max-width: 85%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      animation: msg-slide 0.3s ease-out;
+    }
+
+    @keyframes msg-slide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.bot {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      align-self: flex-start;
+      border-top-left-radius: 2px;
+    }
+
+    .message.user {
+      background: var(--primary);
+      color: #fff;
+      align-self: flex-end;
+      border-top-right-radius: 2px;
+      box-shadow: 0 4px 10px rgba(139, 92, 246, 0.2);
+    }
+
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      padding: 8px 12px;
+      align-self: flex-start;
+    }
+
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--text-muted);
+      border-radius: 50%;
+      animation: typing 1.2s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typing {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .quick-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quick-link-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .quick-links-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quick-btn:hover {
+      background: rgba(139, 92, 246, 0.1);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .chat-input-area {
+      display: flex;
+      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 12px;
+    }
+
+    .chat-input {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .chat-input:focus {
+      border-color: var(--primary);
+    }
+
+    .chat-submit {
+      background: var(--primary);
+      border: none;
+      color: white;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .chat-submit:hover {
+      background: #7c3aed;
+      transform: scale(1.05);
+    }
+
+    /* Feedback Form Panel */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* 5-Star Rating Component */
+    .star-rating {
+      display: flex;
+      gap: 8px;
+      padding: 4px 0;
+    }
+
+    .star-icon {
+      font-size: 24px;
+      color: rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      transition: transform 0.15s, color 0.2s, text-shadow 0.2s;
+    }
+
+    .star-icon:hover {
+      transform: scale(1.25);
+    }
+
+    .star-icon.active {
+      color: var(--accent-gold);
+      text-shadow: 0 0 10px rgba(251, 191, 36, 0.4);
+    }
+
+    .form-select {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 10px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .form-select option {
+      background: var(--bg-dark);
+      color: #fff;
+    }
+
+    .form-textarea {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 10px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+      resize: none;
+      height: 90px;
+      width: 100%;
+    }
+
+    .form-textarea:focus, .form-select:focus {
+      border-color: var(--primary);
+    }
+
+    /* Success Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-card {
+      background: rgba(20, 20, 45, 0.85);
+      border: 1px solid var(--panel-border);
+      box-shadow: 0 10px 40px rgba(139, 92, 246, 0.2);
+      border-radius: 16px;
+      width: 400px;
+      padding: 30px;
+      text-align: center;
+      transform: scale(0.9);
+      transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-icon {
+      width: 60px;
+      height: 60px;
+      background: rgba(6, 182, 212, 0.1);
+      border: 2px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 20px;
+      box-shadow: 0 0 15px var(--accent-cyan-glow);
+    }
+
+    .modal-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .modal-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 24px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 11px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header class="header">
+    <div class="header-logo">
+      <i class="fa-solid fa-atom"></i>
+      <div class="header-title">
+        <h1 data-translate="title">Antigravity Research Hub</h1>
+        <p data-translate="tagline">2D Physics Simulator & Local Support Desk</p>
+      </div>
+    </div>
+    
+    <!-- Permanent Language Toggle Pill -->
+    <div class="lang-switcher" id="langSwitcher" onclick="toggleLanguage()">
+      <div class="lang-toggle-bg"></div>
+      <div class="lang-option active" id="langOptEn">EN</div>
+      <div class="lang-option" id="langOptKn">ಕನ್ನಡ</div>
+    </div>
+  </header>
+
+  <!-- Dashboard Container -->
+  <main class="dashboard">
+    
+    <!-- Sidebar Panel (Physics Controls & User Feedback) -->
+    <div class="sidebar-panel" style="display: flex; flex-direction: column; gap: 20px;">
+      
+      <!-- Physics Variables Module -->
+      <section class="panel">
+        <h3 class="panel-title">
+          <i class="fa-solid fa-sliders"></i>
+          <span data-translate="gravityLabel">Gravity Vector</span>
+        </h3>
+        
+        <!-- Gravity Slider -->
+        <div class="control-group">
+          <div class="control-header">
+            <span data-translate="gravityLabel">Gravity Level</span>
+            <span class="control-value" id="gravityValDisplay">0.10G</span>
+          </div>
+          <input type="range" class="control-slider" id="gravitySlider" min="-0.5" max="0.5" step="0.05" value="0.10" oninput="updatePhysicsParams()">
+          <span class="control-help" data-translate="gravityHelp">Positive pulls down; negative pushes up (Antigravity)</span>
+        </div>
+        
+        <!-- Repulsion Intensity Slider -->
+        <div class="control-group">
+          <div class="control-header">
+            <span data-translate="repulsionLabel">Repulsion Intensity</span>
+            <span class="control-value" id="repulsionValDisplay">0.80</span>
+          </div>
+          <input type="range" class="control-slider cyan-thumb" id="repulsionSlider" min="0.3" max="1.1" step="0.05" value="0.80" oninput="updatePhysicsParams()">
+          <span class="control-help" data-translate="repulsionHelp">Adjusts elasticity and bounce friction</span>
+        </div>
+        
+        <!-- Reset Button -->
+        <button class="btn-action" onclick="resetSandbox()">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span data-translate="btnReset">Reset Sandbox</span>
+        </button>
+      </section>
+
+      <!-- Feedback Module -->
+      <section class="panel">
+        <h3 class="panel-title">
+          <i class="fa-solid fa-comment-dots"></i>
+          <span data-translate="feedbackTitle">User Feedback & Rating</span>
+        </h3>
+        
+        <form id="feedbackForm" onsubmit="handleFeedbackSubmit(event)">
+          
+          <!-- Rating Star Selection -->
+          <div class="form-group">
+            <label class="form-label" data-translate="ratingLabel">Overall Rating</label>
+            <div class="star-rating" id="starRating">
+              <i class="fa-regular fa-star star-icon" data-value="1" onclick="setRating(1)"></i>
+              <i class="fa-regular fa-star star-icon" data-value="2" onclick="setRating(2)"></i>
+              <i class="fa-regular fa-star star-icon" data-value="3" onclick="setRating(3)"></i>
+              <i class="fa-regular fa-star star-icon" data-value="4" onclick="setRating(4)"></i>
+              <i class="fa-regular fa-star star-icon" data-value="5" onclick="setRating(5)"></i>
+            </div>
+          </div>
+          
+          <!-- Dropdown Category -->
+          <div class="form-group" style="margin-top: 10px;">
+            <label class="form-label" data-translate="feedbackCategory">Feedback Category</label>
+            <select class="form-select" id="feedbackCategory" required>
+              <option value="Bug" data-translate="catBug">Bug Report</option>
+              <option value="Suggestion" data-translate="catSuggestion">Feature Suggestion</option>
+              <option value="Praise" data-translate="catPraise">Praise / Appreciation</option>
+            </select>
+          </div>
+          
+          <!-- Detailed text input -->
+          <div class="form-group" style="margin-top: 10px;">
+            <label class="form-label" data-translate="feedbackTitle">Comments</label>
+            <textarea class="form-textarea" id="feedbackComments" required placeholder="Write your detailed feedback here..." data-translate-placeholder="commentsPlaceholder"></textarea>
+          </div>
+          
+          <button class="btn-action" style="margin-top: 15px; width: 100%;" type="submit">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span data-translate="submitFeedback">Submit Feedback</span>
+          </button>
+        </form>
+      </section>
+
+    </div>
+
+    <!-- Canvas Simulation Panel (Center) -->
+    <div class="canvas-panel" style="display: flex; flex-direction: column; gap: 20px;">
+      <section class="panel" style="flex: 1; padding: 15px;">
+        <div class="canvas-container">
+          <canvas id="physicsCanvas"></canvas>
+          
+          <!-- Canvas Overlay details -->
+          <div class="canvas-hud">
+            <div class="canvas-hud-item">
+              <span class="hud-dot pulse"></span>
+              <span>ENGINE: ACTIVE</span>
+            </div>
+            <div class="canvas-hud-item">
+              <i class="fa-solid fa-cubes" style="color: var(--accent-cyan); font-size: 10px;"></i>
+              <span>OBJECTS: <span id="hudObjectCount">20</span></span>
+            </div>
+            <div class="canvas-hud-item">
+              <i class="fa-solid fa-gauge-high" style="color: var(--primary); font-size: 10px;"></i>
+              <span>GRAVITY: <span id="hudGravity">0.10G</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Helpdesk Panel (Right) -->
+    <div class="chat-panel">
+      <section class="panel" style="flex: 1;">
+        <h3 class="panel-title">
+          <i class="fa-solid fa-headset"></i>
+          <span data-translate="chatTitle">Automated Support Assistant</span>
+        </h3>
+        
+        <!-- Chat message bubbles -->
+        <div class="chat-messages" id="chatMessages">
+          <div class="message bot" id="chatIntroBubble" data-translate="chatIntro">
+            Hello! I am your local support assistant. Choose a quick topic below or type a query.
+          </div>
+        </div>
+        
+        <!-- Quick Help Topics Selection -->
+        <div class="quick-links">
+          <span class="quick-link-title" data-translate="quickHelpTitle">Quick Topics</span>
+          <div class="quick-links-grid">
+            <button class="quick-btn" onclick="sendQuickQuery('use')" data-translate="topic1">How to use simulator</button>
+            <button class="quick-btn" onclick="sendQuickQuery('controls')" data-translate="topic2">Physics controls</button>
+            <button class="quick-btn" onclick="sendQuickQuery('glitch')" data-translate="topic3">Report a glitch</button>
+            <button class="quick-btn" onclick="sendQuickQuery('reset')" data-translate="topic4">Reset sandbox</button>
+          </div>
+        </div>
+        
+        <!-- User Chat input Area -->
+        <form class="chat-input-area" onsubmit="handleChatSubmit(event)">
+          <input type="text" class="chat-input" id="chatInput" placeholder="Type your query here..." data-translate-placeholder="chatPlaceholder" autocomplete="off" required>
+          <button class="chat-submit" type="submit">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </form>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Success Notification Modal -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-card">
+      <div class="modal-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h4 class="modal-title" data-translate="successTitle">Submission Successful</h4>
+      <p class="modal-desc" data-translate="successMsg">Thank you! Your feedback has been saved locally.</p>
+      <button class="btn-action" style="width: 120px; margin: 0 auto;" onclick="closeSuccessModal()" data-translate="btnClose">Close</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>SilkTrace Antigravity Sandbox Simulation Hub &copy; 2026. Made with Vanilla CSS, Canvas API, and static translation dictionary. No external network request dependencies.</p>
+  </footer>
+
+  <script>
+    // Embedded Dual Language Data Dictionary
+    const translations = {
+      en: {
+        title: "Antigravity Research Hub",
+        tagline: "2D Physics Simulator & Local Support Desk",
+        gravityLabel: "Gravity Level",
+        gravityHelp: "Positive pulls down; negative pushes up (Antigravity)",
+        repulsionLabel: "Repulsion Intensity",
+        repulsionHelp: "Adjusts elasticity and bounce friction",
+        btnReset: "Reset Sandbox",
+        chatTitle: "Automated Support Assistant",
+        chatPlaceholder: "Type your query here...",
+        chatIntro: "Hello! I am your local support assistant. Choose a quick topic below or type a query.",
+        quickHelpTitle: "Quick Topics",
+        topic1: "How to use simulator",
+        topic2: "Physics controls",
+        topic3: "Report a glitch",
+        topic4: "Reset sandbox",
+        replyUse: "To test antigravity, drag the gravity slider below zero. Objects will begin falling upward! Click on the canvas to generate a repulsive force pulse.",
+        replyControls: "The gravity slider modifies the vertical acceleration. The repulsion slider changes the elasticity factor: higher values result in higher bounce speeds.",
+        replyGlitch: "To report a glitch, please fill out the Feedback Form on the left. Set the category to 'Bug' and submit your detailed comments.",
+        replyReset: "Click the 'Reset Sandbox' button to respawn the spheres and boxes with random sizes, colors, and velocities.",
+        replyFallback: "I'm still learning! Try using our quick links above or search for terms like 'gravity', 'use', 'bug', or 'reset'.",
+        feedbackTitle: "User Feedback & Rating",
+        feedbackCategory: "Feedback Category",
+        catBug: "Bug Report",
+        catSuggestion: "Feature Suggestion",
+        catPraise: "Praise / Appreciation",
+        commentsPlaceholder: "Write your detailed feedback here...",
+        submitFeedback: "Submit Feedback",
+        ratingLabel: "Overall Rating",
+        successTitle: "Submission Successful",
+        successMsg: "Thank you! Your feedback has been saved locally.",
+        btnClose: "Close"
+      },
+      kn: {
+        title: "ಪ್ರತಿಗುರುತ್ವಾಕರ್ಷಣ ಸಂಶೋಧನಾ ಕೇಂದ್ರ",
+        tagline: "2D ಭೌತಶಾಸ್ತ್ರ ಸಿಮ್ಯುಲೇಟರ್ ಮತ್ತು ಸ್ಥಳೀಯ ಸಹಾಯ ಕೇಂದ್ರ",
+        gravityLabel: "ಗುರುತ್ವಾಕರ್ಷಣೆಯ ಮಟ್ಟ",
+        gravityHelp: "ಧನಾತ್ಮಕವು ಕೆಳಕ್ಕೆ ಎಳೆಯುತ್ತದೆ; ಋಣಾತ್ಮಕವು ಮೇಲಕ್ಕೆ ತಳ್ಳುತ್ತದೆ (ಪ್ರತಿಗುರುತ್ವಾಕರ್ಷಣ)",
+        repulsionLabel: "ವಿಕರ್ಷಣೆಯ ತೀವ್ರತೆ",
+        repulsionHelp: "ಬೌನ್ಸ್ ಸ್ಥಿತಿಸ್ಥಾಪಕತ್ವ ಮತ್ತು ಘರ್ಷಣೆಯನ್ನು ಹೊಂದಿಸುತ್ತದೆ",
+        btnReset: "ಮರಳುಪೆಟ್ಟಿಗೆ ಮರುಹೊಂದಿಸಿ",
+        chatTitle: "ಸ್ವಯಂಚಾಲಿತ ಬೆಂಬಲ ಸಹಾಯಕ",
+        chatPlaceholder: "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ...",
+        chatIntro: "ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಸ್ಥಳೀಯ ಬೆಂಬಲ ಸಹಾಯಕ. ಕೆಳಗೆ ಒಂದು ಶೀಘ್ರ ವಿಷಯವನ್ನು ಆರಿಸಿ ಅಥವಾ ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ.",
+        quickHelpTitle: "ಶೀಘ್ರ ವಿಷಯಗಳು",
+        topic1: "ಬಳಸುವುದು ಹೇಗೆ",
+        topic2: "ಭೌತಶಾಸ್ತ್ರ ನಿಯಂತ್ರಣಗಳು",
+        topic3: "ದೋಷ ವರದಿ ಮಾಡಿ",
+        topic4: "ಮರುಹೊಂದಿಸುವುದು ಹೇಗೆ",
+        replyUse: "ಪ್ರತಿಗುರುತ್ವಾಕರ್ಷಣೆಯನ್ನು ಪರೀಕ್ಷಿಸಲು, ಗುರುತ್ವಾಕರ್ಷಣೆಯ ಸ್ಲೈಡರ್ ಅನ್ನು ಶೂನ್ಯಕ್ಕಿಂತ ಕೆಳಗೆ ಎಳೆಯಿರಿ. ವಸ್ತುಗಳು ಮೇಲಕ್ಕೆ ಚಲಿಸಲು ಪ್ರಾರಂಭಿಸುತ್ತವೆ! ವಿಕರ್ಷಣ ಬಲವನ್ನು ಸೃಷ್ಟಿಸಲು ಕ್ಯಾನ್ವಾಸ್ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ.",
+        replyControls: "ಗುರುತ್ವಾಕರ್ಷಣೆಯ ಸ್ಲೈಡರ್ ಲಂಬ ವೇಗೋತ್ಕರ್ಷವನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ. ವಿಕರ್ಷಣೆಯ ಸ್ಲೈಡರ್ ಬೌನ್ಸ್ ಸ್ಥಿತಿಸ್ಥಾಪಕತ್ವವನ್ನು ಹೊಂದಿಸುತ್ತದೆ.",
+        replyGlitch: "ದೋಷವನ್ನು ವರದಿ ಮಾಡಲು, ದಯವಿಟ್ಟು ಎಡಭಾಗದಲ್ಲಿರುವ ಪ್ರತಿಕ್ರಿಯೆ ಫಾರ್ಮ್ ಅನ್ನು ಭರ್ತಿ ಮಾಡಿ ಮತ್ತು 'ದೋಷ ವರದಿ' (Bug) ವರ್ಗವನ್ನು ಆರಿಸಿ.",
+        replyReset: "ಯಾದೃಚ್ಛಿಕ ಗಾತ್ರಗಳು, ಬಣ್ಣಗಳು ಮತ್ತು ವೇಗಗಳೊಂದಿಗೆ ವಸ್ತುಗಳನ್ನು ಮರುಸೃಷ್ಟಿಸಲು 'ಮರಳುಪೆಟ್ಟಿಗೆ ಮರುಹೊಂದಿಸಿ' ಬಟನ್ ಕ್ಲಿಕ್ ಮಾಡಿ.",
+        replyFallback: "ನಾನು ಇನ್ನೂ ಕಲಿಯುತ್ತಿದ್ದೇನೆ! ದಯವಿಟ್ಟು ಮೇಲಿನ ಶೀಘ್ರ ಲಿಂಕ್‌ಗಳನ್ನು ಬಳಸಿ ಅಥವಾ 'ಗುರುತ್ವಾಕರ್ಷಣ', 'ಬಳಕೆ', 'ದೋಷ' ಅಥವಾ 'ಮರುಹೊಂದಿಸು' ಪದಗಳನ್ನು ಹುಡುಕಿ.",
+        feedbackTitle: "ಬಳಕೆದಾರರ ಪ್ರತಿಕ್ರಿಯೆ ಮತ್ತು ರೇಟಿಂಗ್",
+        feedbackCategory: "ಪ್ರತಿಕ್ರಿಯೆ ವರ್ಗ",
+        catBug: "ದೋಷ ವರದಿ (Bug)",
+        catSuggestion: "ವೈಶಿಷ್ಟ್ಯದ ಸಲಹೆ",
+        catPraise: "ಪ್ರಶಂಸೆ / ಮೆಚ್ಚುಗೆ",
+        commentsPlaceholder: "ನಿಮ್ಮ ವಿವರವಾದ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ...",
+        submitFeedback: "ಪ್ರತಿಕ್ರಿಯೆ ಸಲ್ಲಿಸಿ",
+        ratingLabel: "ಒಟ್ಟಾರೆ ರೇಟಿಂಗ್",
+        successTitle: "ಸಲ್ಲಿಕೆ ಯಶಸ್ವಿಯಾಗಿದೆ",
+        successMsg: "ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಲಾಗಿದೆ.",
+        btnClose: "ಮುಚ್ಚಿ"
+      }
+    };
+
+    // Current State Variables
+    let currentLang = 'en';
+    let selectedRating = 0;
+    
+    // Canvas & Physics Variables
+    let canvas, ctx;
+    let entities = [];
+    let shockwaves = [];
+    let animationFrameId;
+    
+    // Adjustable Physics Parameters
+    let physicsConfig = {
+      gravityY: 0.10,
+      repulsion: 0.80
+    };
+
+    window.onload = function() {
+      // 1. Initial translation rendering
+      applyTranslations();
+      
+      // 2. Initialize Canvas & Physics Sandbox
+      initPhysicsSandbox();
+      
+      // 3. Setup Feedback rating interactions
+      setupRatingHover();
+    };
+
+    // Language Toggle logic
+    function toggleLanguage() {
+      const switcher = document.getElementById('langSwitcher');
+      const optEn = document.getElementById('langOptEn');
+      const optKn = document.getElementById('langOptKn');
+      
+      if (currentLang === 'en') {
+        currentLang = 'kn';
+        switcher.classList.add('kn-active');
+        optEn.classList.remove('active');
+        optKn.classList.add('active');
+      } else {
+        currentLang = 'en';
+        switcher.classList.remove('kn-active');
+        optEn.classList.add('active');
+        optKn.classList.remove('active');
+      }
+      
+      // Update DOM Text instantly
+      applyTranslations();
+    }
+
+    function applyTranslations() {
+      const langData = translations[currentLang];
+      
+      // Select all elements with data-translate attribute
+      const translatableElements = document.querySelectorAll('[data-translate]');
+      translatableElements.forEach(el => {
+        const key = el.getAttribute('data-translate');
+        if (langData[key]) {
+          // If the element contains child nodes (like <i>), keep them!
+          const icon = el.querySelector('i');
+          if (icon) {
+            el.innerHTML = icon.outerHTML + " " + langData[key];
+          } else {
+            el.textContent = langData[key];
+          }
+        }
+      });
+      
+      // Select elements with placeholder attributes
+      const placeholders = document.querySelectorAll('[data-translate-placeholder]');
+      placeholders.forEach(el => {
+        const key = el.getAttribute('data-translate-placeholder');
+        if (langData[key]) {
+          el.setAttribute('placeholder', langData[key]);
+        }
+      });
+      
+      // Specific dynamic translations for elements without data-translate
+      document.getElementById('gravityValDisplay').textContent = (physicsConfig.gravityY * 10).toFixed(2) + "G";
+      document.getElementById('repulsionValDisplay').textContent = physicsConfig.repulsion.toFixed(2);
+      
+      // Update hud items
+      document.getElementById('hudGravity').textContent = (physicsConfig.gravityY * 10).toFixed(2) + "G";
+    }
+
+    // --- Module A: 2D Physics Sandbox Engine ---
+    function initPhysicsSandbox() {
+      canvas = document.getElementById('physicsCanvas');
+      ctx = canvas.getContext('2d');
+      
+      // Size canvas to fit its CSS parent bounds
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      
+      // Initial entities generation
+      resetSandbox();
+      
+      // Bind canvas mouse/touch interactions for radial push pulse
+      canvas.addEventListener('click', triggerRadialPulse);
+      
+      // Start render update loop
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      updatePhysicsLoop();
+    }
+
+    function resizeCanvas() {
+      const container = canvas.parentElement;
+      canvas.width = container.clientWidth;
+      canvas.height = container.clientHeight;
+    }
+
+    function resetSandbox() {
+      entities = [];
+      const objectCount = 18;
+      document.getElementById('hudObjectCount').textContent = objectCount;
+      
+      const neonColors = [
+        '#06b6d4', // Cyan
+        '#a78bfa', // Lavender
+        '#ec4899', // Pink
+        '#22c55e', // Emerald
+        '#eab308'  // Gold
+      ];
+      
+      for (let i = 0; i < objectCount; i++) {
+        const isSphere = Math.random() > 0.4;
+        const size = 15 + Math.random() * 15;
+        const x = size + Math.random() * (canvas.width - size * 2);
+        const y = size + Math.random() * (canvas.height - size * 2);
+        const vx = (Math.random() - 0.5) * 6;
+        const vy = (Math.random() - 0.5) * 6;
+        const color = neonColors[Math.floor(Math.random() * neonColors.length)];
+        
+        entities.push({
+          id: i,
+          type: isSphere ? 'sphere' : 'box',
+          x: x,
+          y: y,
+          vx: vx,
+          vy: vy,
+          size: size, // Represents radius for spheres, and half-width/height for boxes
+          color: color,
+          mass: size * 0.1
+        });
+      }
+      shockwaves = [];
+    }
+
+    function triggerRadialPulse(e) {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      
+      // Spawn shockwave ring
+      shockwaves.push({
+        x: mx,
+        y: my,
+        r: 0,
+        maxR: 120,
+        alpha: 1.0
+      });
+      
+      // Apply repulsive force vector relative to click point
+      const threshold = 180;
+      const forceScale = 16.0;
+      
+      entities.forEach(ent => {
+        const dx = ent.x - mx;
+        const dy = ent.y - my;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        
+        if (dist < threshold && dist > 1) {
+          const nx = dx / dist;
+          const ny = dy / dist;
+          const forceFactor = (1.0 - (dist / threshold)) * forceScale;
+          
+          ent.vx += nx * forceFactor;
+          ent.vy += ny * forceFactor;
+        }
+      });
+    }
+
+    function updatePhysicsParams() {
+      const gravityYVal = parseFloat(document.getElementById('gravitySlider').value);
+      const repulsionVal = parseFloat(document.getElementById('repulsionSlider').value);
+      
+      physicsConfig.gravityY = gravityYVal;
+      physicsConfig.repulsion = repulsionVal;
+      
+      // Update DOM values
+      document.getElementById('gravityValDisplay').textContent = (gravityYVal * 10).toFixed(2) + "G";
+      document.getElementById('repulsionValDisplay').textContent = repulsionVal.toFixed(2);
+      document.getElementById('hudGravity').textContent = (gravityYVal * 10).toFixed(2) + "G";
+    }
+
+    function updatePhysicsLoop() {
+      // 1. Physics state calculations
+      entities.forEach(ent => {
+        // Apply vertical Gravity Vector
+        ent.vy += physicsConfig.gravityY * 0.2;
+        
+        // Dampen velocities slightly to prevent friction build-up
+        ent.vx *= 0.995;
+        ent.vy *= 0.995;
+        
+        // Update positions
+        ent.x += ent.vx;
+        ent.y += ent.vy;
+        
+        // Boundary check and bounce calculations
+        const elast = physicsConfig.repulsion;
+        
+        if (ent.type === 'sphere') {
+          // Left Wall
+          if (ent.x - ent.size < 0) {
+            ent.x = ent.size;
+            ent.vx = -ent.vx * elast;
+          }
+          // Right Wall
+          if (ent.x + ent.size > canvas.width) {
+            ent.x = canvas.width - ent.size;
+            ent.vx = -ent.vx * elast;
+          }
+          // Top Wall
+          if (ent.y - ent.size < 0) {
+            ent.y = ent.size;
+            ent.vy = -ent.vy * elast;
+          }
+          // Bottom Wall
+          if (ent.y + ent.size > canvas.height) {
+            ent.y = canvas.height - ent.size;
+            ent.vy = -ent.vy * elast;
+          }
+        } else {
+          // Box dimensions are half size
+          const hw = ent.size;
+          const hh = ent.size;
+          
+          if (ent.x - hw < 0) {
+            ent.x = hw;
+            ent.vx = -ent.vx * elast;
+          }
+          if (ent.x + hw > canvas.width) {
+            ent.x = canvas.width - hw;
+            ent.vx = -ent.vx * elast;
+          }
+          if (ent.y - hh < 0) {
+            ent.y = hh;
+            ent.vy = -ent.vy * elast;
+          }
+          if (ent.y + hh > canvas.height) {
+            ent.y = canvas.height - hh;
+            ent.vy = -ent.vy * elast;
+          }
+        }
+      });
+      
+      // Simple particle-to-particle collision resolution (spheres only)
+      for (let i = 0; i < entities.length; i++) {
+        for (let j = i + 1; j < entities.length; j++) {
+          const a = entities[i];
+          const b = entities[j];
+          if (a.type === 'sphere' && b.type === 'sphere') {
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const minDist = a.size + b.size;
+            
+            if (dist < minDist && dist > 1) {
+              const overlap = minDist - dist;
+              const nx = dx / dist;
+              const ny = dy / dist;
+              
+              // Push particles apart relative to mass
+              a.x -= nx * overlap * 0.5;
+              a.y -= ny * overlap * 0.5;
+              b.x += nx * overlap * 0.5;
+              b.y += ny * overlap * 0.5;
+              
+              // Apply elastic collision physics vector update
+              const kx = a.vx - b.vx;
+              const ky = a.vy - b.vy;
+              const p = 2 * (nx * kx + ny * ky) / (a.mass + b.mass);
+              
+              a.vx -= p * b.mass * nx;
+              a.vy -= p * b.mass * ny;
+              b.vx += p * a.mass * nx;
+              b.vy += p * a.mass * ny;
+            }
+          }
+        }
+      }
+
+      // 2. Render Loop Drawing
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // Draw background grid system
+      drawGrid();
+      
+      // Render entities
+      entities.forEach(ent => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = ent.color;
+        ctx.fillStyle = ent.color;
+        
+        if (ent.type === 'sphere') {
+          ctx.arc(ent.x, ent.y, ent.size, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.rect(ent.x - ent.size, ent.y - ent.size, ent.size * 2, ent.size * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+      
+      // Update and draw click shockwave pulses
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const sw = shockwaves[i];
+        sw.r += 3.5;
+        sw.alpha = 1.0 - (sw.r / sw.maxR);
+        
+        if (sw.r >= sw.maxR) {
+          shockwaves.splice(i, 1);
+        } else {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(6, 182, 212, ${sw.alpha})`;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = 'var(--accent-cyan)';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+      
+      animationFrameId = requestAnimationFrame(updatePhysicsLoop);
+    }
+
+    function drawGrid() {
+      const step = 40;
+      ctx.strokeStyle = 'rgba(139, 92, 246, 0.05)';
+      ctx.lineWidth = 1;
+      
+      for (let x = 0; x < canvas.width; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < canvas.height; y += step) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+    }
+
+    // --- Module B: Automated Customer Service Helpdesk ---
+    function sendQuickQuery(topicKey) {
+      const queryLabels = {
+        en: {
+          use: "How to use the simulator?",
+          controls: "Physics controls and settings",
+          glitch: "Reporting a technical glitch",
+          reset: "How to reset the sandbox?"
+        },
+        kn: {
+          use: "ಮರಳುಪೆಟ್ಟಿಗೆ ಬಳಸುವುದು ಹೇಗೆ?",
+          controls: "ಭೌತಶಾಸ್ತ್ರ ನಿಯಂತ್ರಣಗಳ ಸೆಟ್ಟಿಂಗ್ಸ್",
+          glitch: "ತಾಂತ್ರಿಕ ದೋಷ ವರದಿ ಮಾಡುವುದು",
+          reset: "ವಸ್ತುಗಳನ್ನು ಮರುಹೊಂದಿಸುವುದು ಹೇಗೆ?"
+        }
+      };
+      
+      const userText = queryLabels[currentLang][topicKey];
+      appendChatMessage(userText, 'user');
+      triggerBotResponse(topicKey);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const userQuery = input.value.trim();
+      if (!userQuery) return;
+      
+      appendChatMessage(userQuery, 'user');
+      input.value = "";
+      
+      // Match keywords in query to determine response
+      const matchedKey = parseQueryKeywords(userQuery);
+      triggerBotResponse(matchedKey);
+    }
+
+    function parseQueryKeywords(text) {
+      const cleaned = text.toLowerCase();
+      
+      // Keyword arrays mapping
+      const keyWords = {
+        use: ['how', 'use', 'simulator', 'work', 'sandbox', 'ಹೇಗೆ', 'ಬಳಸ', 'ಮರಳು', 'ಪೆಟ್ಟಿಗೆ', 'ವಿಧಾನ'],
+        controls: ['gravity', 'slider', 'repulsion', 'settings', 'adjust', 'ಬದಲಾಯಿಸು', 'ಗುರುತ್ವಾಕರ್ಷಣ', 'ವಿಕರ್ಷಣ', 'ನಿಯಂತ್ರಣ'],
+        glitch: ['glitch', 'bug', 'error', 'broken', 'crash', 'ದೋಷ', 'ವರದಿ', 'ತಾಂತ್ರಿಕ', 'ಕೆಲಸ ಮಾಡ್ತಿಲ್ಲ'],
+        reset: ['reset', 'clear', 'restart', 'respawn', 'ಮರುಹೊಂದಿಸು', 'ಪ್ರಾರಂಭಿಸು', 'ಶುರುಮಾಡು']
+      };
+      
+      for (const [topic, words] of Object.entries(keyWords)) {
+        if (words.some(word => cleaned.includes(word))) {
+          return topic;
+        }
+      }
+      return 'fallback';
+    }
+
+    function triggerBotResponse(topicKey) {
+      // Append temporary typing indicator bubble
+      const msgContainer = document.getElementById('chatMessages');
+      const typingBubble = document.createElement('div');
+      typingBubble.className = 'message bot typing-indicator';
+      typingBubble.id = 'chatTypingIndicator';
+      typingBubble.innerHTML = `
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+      `;
+      msgContainer.appendChild(typingBubble);
+      msgContainer.scrollTop = msgContainer.scrollHeight;
+      
+      // Delayed response output
+      setTimeout(() => {
+        const indicator = document.getElementById('chatTypingIndicator');
+        if (indicator) indicator.remove();
+        
+        const langData = translations[currentLang];
+        let botText = "";
+        
+        if (topicKey === 'use') botText = langData.replyUse;
+        else if (topicKey === 'controls') botText = langData.replyControls;
+        else if (topicKey === 'glitch') botText = langData.replyGlitch;
+        else if (topicKey === 'reset') botText = langData.replyReset;
+        else botText = langData.replyFallback;
+        
+        appendChatMessage(botText, 'bot');
+      }, 750);
+    }
+
+    function appendChatMessage(text, sender) {
+      const msgContainer = document.getElementById('chatMessages');
+      const bubble = document.createElement('div');
+      bubble.className = `message ${sender}`;
+      bubble.textContent = text;
+      
+      msgContainer.appendChild(bubble);
+      msgContainer.scrollTop = msgContainer.scrollHeight;
+    }
+
+    // --- Module C: User Feedback Rating Form ---
+    function setupRatingHover() {
+      const stars = document.querySelectorAll('.star-icon');
+      
+      stars.forEach(star => {
+        star.addEventListener('mouseenter', function() {
+          const val = parseInt(this.getAttribute('data-value'));
+          highlightStars(val);
+        });
+        
+        star.addEventListener('mouseleave', function() {
+          highlightStars(selectedRating);
+        });
+      });
+    }
+
+    function highlightStars(count) {
+      const stars = document.querySelectorAll('.star-icon');
+      stars.forEach(star => {
+        const val = parseInt(star.getAttribute('data-value'));
+        if (val <= count) {
+          star.classList.remove('fa-regular');
+          star.classList.add('fa-solid', 'active');
+        } else {
+          star.classList.remove('fa-solid', 'active');
+          star.classList.add('fa-regular');
+        }
+      });
+    }
+
+    function setRating(val) {
+      selectedRating = val;
+      highlightStars(val);
+    }
+
+    function handleFeedbackSubmit(e) {
+      e.preventDefault();
+      
+      const category = document.getElementById('feedbackCategory').value;
+      const comments = document.getElementById('feedbackComments').value;
+      
+      const payload = {
+        rating: selectedRating,
+        category: category,
+        comments: comments,
+        timestamp: new Date().toISOString()
+      };
+      
+      // Intercept and print output console log
+      console.log("%c[Local Feedback Saved]", "color: #06b6d4; font-weight: bold;", payload);
+      
+      // Open beautiful success Modal
+      document.getElementById('successModal').classList.add('active');
+    }
+
+    function closeSuccessModal() {
+      document.getElementById('successModal').classList.remove('active');
+      
+      // Reset form variables
+      document.getElementById('feedbackForm').reset();
+      selectedRating = 0;
+      highlightStars(0);
+    }
+  </script>
+</body>
+</html>
