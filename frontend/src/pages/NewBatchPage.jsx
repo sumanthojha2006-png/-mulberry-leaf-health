@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import { useAntiGravity } from '../context/AntiGravityContext';
 import { ArrowLeft, Save, QrCode } from 'lucide-react';
 
+const generateOfflineId = () => 'offline_' + Math.random().toString(36).substring(2, 9);
+
 const NewBatchPage = ({ setCurrentView }) => {
   const { t } = useTranslation();
   const { isAntiGravityActive } = useAntiGravity();
@@ -77,7 +79,7 @@ const NewBatchPage = ({ setCurrentView }) => {
       // Offline fallback: save to localStorage queue
       const pending = JSON.parse(localStorage.getItem('pendingBatches')) || [];
       const offlineBatch = {
-        _id: 'offline_' + Math.random().toString(36).substring(2, 9),
+        _id: generateOfflineId(),
         ...batchData,
         timestamp: new Date().toISOString()
       };
@@ -98,7 +100,7 @@ const NewBatchPage = ({ setCurrentView }) => {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8 relative bg-noise z-10">
-      
+
       {/* Back button */}
       <div className="mb-6">
         <button
@@ -203,11 +205,10 @@ const NewBatchPage = ({ setCurrentView }) => {
 
             {/* Alert Message */}
             {message && (
-              <div className={`p-3 rounded-xl border font-bold text-center ${
-                isSuccess 
-                  ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200/30' 
+              <div className={`p-3 rounded-xl border font-bold text-center ${isSuccess
+                  ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200/30'
                   : 'text-rose-600 bg-rose-50 dark:bg-rose-950/30 border-rose-200/30'
-              }`}>
+                }`}>
                 {message}
               </div>
             )}
@@ -215,7 +216,7 @@ const NewBatchPage = ({ setCurrentView }) => {
             {/* Submit Button */}
             <button
               type="submit"
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-bold shadow-lg shadow-emerald-500/10 hover:shadow-emerald-500/20 transition-all flex items-center justify-center gap-1.5"
+              className="w-full py-3.5 rounded-xl bg-linear-to-r from-emerald-600 to-teal-500 text-white font-bold shadow-lg shadow-emerald-500/10 hover:shadow-emerald-500/20 transition-all flex items-center justify-center gap-1.5"
             >
               <Save className="h-5 w-5" />
               {t('newBatch.submit')}
@@ -236,12 +237,12 @@ const NewBatchPage = ({ setCurrentView }) => {
                 <QrCode className="h-5 w-5 text-emerald-600" />
                 QR Code Generated
               </h3>
-              
+
               {/* QR Image */}
               <div className="bg-white p-4 rounded-2xl w-fit mx-auto border border-slate-100">
-                <img 
-                  src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${registeredBatch._id}`} 
-                  alt="Batch QR Code" 
+                <img
+                  src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${registeredBatch._id}`}
+                  alt="Batch QR Code"
                   className="w-40 h-40"
                 />
               </div>

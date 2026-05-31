@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAntiGravity } from '../context/AntiGravityContext';
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
-import { 
-  ShoppingBag, Check, X, ShieldCheck, 
-  Star, Landmark, CreditCard, Award, QrCode
+import {
+  ShoppingBag, Check, X, ShieldCheck,
+  Star, Landmark, CreditCard, Award, QrCode, RefreshCw
 } from 'lucide-react';
 
 const BuyerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
@@ -42,12 +42,7 @@ const BuyerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
     transition: { duration: 6, repeat: Infinity, ease: 'easeInOut' }
   } : {};
 
-  useEffect(() => {
-    loadBatches();
-    loadPrices();
-  }, []);
-
-  const loadBatches = async () => {
+  async function loadBatches() {
     try {
       const res = await fetch('/api/batches');
       const data = await res.json();
@@ -59,9 +54,9 @@ const BuyerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
     } finally {
       setLoading(false);
     }
-  };
+  }
 
-  const loadPrices = () => {
+  function loadPrices() {
     fetch('/api/prices')
       .then(res => res.json())
       .then(data => {
@@ -70,7 +65,15 @@ const BuyerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
         }
       })
       .catch(() => console.warn('Silk prices fallback to simulated constants.'));
-  };
+  }
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      loadBatches();
+      loadPrices();
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handlePayClick = (batch) => {
     setSelectedPayBatch(batch);
@@ -99,10 +102,10 @@ const BuyerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
       const res = await fetch('/api/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          batchId: reviewBatch._id, 
-          rating, 
-          comment 
+        body: JSON.stringify({
+          batchId: reviewBatch._id,
+          rating,
+          comment
         })
       });
       if (res.ok) {
@@ -130,7 +133,7 @@ const BuyerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 relative bg-noise z-10 space-y-8">
-      
+
       {/* Title */}
       <div className="text-left">
         <h1 className="font-title text-3xl font-extrabold text-slate-800 dark:text-zinc-50 flex items-center gap-2">
@@ -143,7 +146,7 @@ const BuyerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
 
       {/* Pricing Trends Board */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
+
         {/* Pricing Board list */}
         <div className="lg:col-span-1 glass-panel p-6 rounded-3xl flex flex-col justify-between">
           <div>
@@ -231,13 +234,12 @@ const BuyerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
                         <h4 className="font-title text-lg font-black text-slate-800 dark:text-zinc-100">{batch.farmerName}</h4>
                         <span className="text-[10px] text-slate-400 font-extrabold uppercase">{batch.location} • {batch.harvestDate}</span>
                       </div>
-                      <span className={`px-2.5 py-0.5 rounded text-xs font-bold ${
-                        batch.leafQuality === 'Healthy'
+                      <span className={`px-2.5 py-0.5 rounded text-xs font-bold ${batch.leafQuality === 'Healthy'
                           ? 'text-emerald-700 bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-400'
                           : batch.leafQuality === 'Medium'
-                          ? 'text-amber-700 bg-amber-100 dark:bg-amber-950/60 dark:text-amber-400'
-                          : 'text-rose-700 bg-rose-100 dark:bg-rose-950/60 dark:text-rose-400'
-                      }`}>
+                            ? 'text-amber-700 bg-amber-100 dark:bg-amber-950/60 dark:text-amber-400'
+                            : 'text-rose-700 bg-rose-100 dark:bg-rose-950/60 dark:text-rose-400'
+                        }`}>
                         {t(`quality.${batch.leafQuality || 'Healthy'}`)}
                       </span>
                     </div>
@@ -278,7 +280,7 @@ const BuyerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
                     </button>
                     <button
                       onClick={() => handlePayClick(batch)}
-                      className="py-2.5 bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-bold rounded-xl text-xs shadow-md shadow-emerald-500/10 hover:shadow-emerald-500/20 text-center transition-all transform hover:-translate-y-0.5"
+                      className="py-2.5 bg-linear-to-r from-emerald-600 to-teal-500 text-white font-bold rounded-xl text-xs shadow-md shadow-emerald-500/10 hover:shadow-emerald-500/20 text-center transition-all transform hover:-translate-y-0.5"
                     >
                       {t('buyer.payUPI')}
                     </button>
@@ -311,14 +313,14 @@ const BuyerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
         {selectedPayBatch && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onClick={() => setSelectedPayBatch(null)} />
-            
+
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               className="glass-panel w-full max-w-md p-6 rounded-3xl z-10 relative overflow-hidden text-sm space-y-6"
             >
-              <button 
+              <button
                 onClick={() => setSelectedPayBatch(null)}
                 className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-zinc-800"
               >
@@ -349,9 +351,9 @@ const BuyerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
 
                   {/* UPI QR Code */}
                   <div className="bg-white p-3 rounded-2xl w-fit mx-auto border border-slate-100 shadow-sm text-center space-y-1">
-                    <img 
-                      src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=${selectedPayBatch.farmerUPI || 'farmer@upi'}&pn=${selectedPayBatch.farmerName}&am=${Math.round(selectedPayBatch.quantity * 600)}&cu=INR`} 
-                      alt="UPI QR Code" 
+                    <img
+                      src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=${selectedPayBatch.farmerUPI || 'farmer@upi'}&pn=${selectedPayBatch.farmerName}&am=${Math.round(selectedPayBatch.quantity * 600)}&cu=INR`}
+                      alt="UPI QR Code"
                       className="w-36 h-36"
                     />
                     <span className="text-[10px] text-slate-400 font-bold uppercase flex items-center justify-center gap-0.5">
@@ -416,7 +418,7 @@ const BuyerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
               exit={{ scale: 0.9, opacity: 0 }}
               className="glass-panel w-full max-w-md p-6 rounded-3xl z-10 relative overflow-hidden text-sm space-y-4"
             >
-              <button 
+              <button
                 onClick={() => setReviewBatch(null)}
                 className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-zinc-800"
               >
@@ -437,9 +439,8 @@ const BuyerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
                         type="button"
                         key={val}
                         onClick={() => setRating(val)}
-                        className={`p-1.5 rounded-xl border border-slate-200/50 hover:bg-amber-500/10 hover:border-amber-500 transition-all ${
-                          rating >= val ? 'text-amber-500 border-amber-500 bg-amber-500/5' : ''
-                        }`}
+                        className={`p-1.5 rounded-xl border border-slate-200/50 hover:bg-amber-500/10 hover:border-amber-500 transition-all ${rating >= val ? 'text-amber-500 border-amber-500 bg-amber-500/5' : ''
+                          }`}
                       >
                         <Star className={`h-6 w-6 ${rating >= val ? 'fill-amber-500' : ''}`} />
                       </button>
@@ -483,4 +484,3 @@ const BuyerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
 };
 
 export default BuyerDashboard;
-export const RefreshCw = (props) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" /><path d="M16 16h5v5" /></svg>;

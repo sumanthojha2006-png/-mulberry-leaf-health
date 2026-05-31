@@ -7,6 +7,46 @@ import {
   CheckCircle, Clock, AlertTriangle, MessageCircle, BarChart3, ShieldCheck
 } from 'lucide-react';
 
+// Default initial mock entries
+const defaultFeedbacks = [
+  {
+    id: 'fb-1',
+    name: 'Ramesh Gowda',
+    email: 'ramesh.gowda@gmail.com',
+    type: 'typeFeature',
+    rating: 5,
+    comment: 'Adding more local languages like Kannada makes it very helpful to work in Sidlaghatta. Awesome scanner accuracy!',
+    date: '2026-05-28',
+    status: 'statusResolved',
+    screenshot: null,
+    adminReply: 'Thank you for the kind words! We have launched full Kannada localization support across the dashboard.'
+  },
+  {
+    id: 'fb-2',
+    name: 'Buyer Suresh',
+    email: 'suresh.buyer@outlook.com',
+    type: 'typeBug',
+    rating: 3,
+    comment: 'The humidity telemetry line chart takes a few seconds to update after changing presets.',
+    date: '2026-05-27',
+    status: 'statusReview',
+    screenshot: null,
+    adminReply: 'We are optimizing the WebSockets fallback and cache sync pipeline to speed up the chart updates.'
+  },
+  {
+    id: 'fb-3',
+    name: 'Anitha K.',
+    email: 'anitha.kolar@gmail.com',
+    type: 'typeData',
+    rating: 4,
+    comment: 'Sidlaghatta market prices shown are slightly delayed by 1 hour compared to local market boards.',
+    date: '2026-05-26',
+    status: 'statusPending',
+    screenshot: null,
+    adminReply: ''
+  }
+];
+
 const FeedbackSystemPage = () => {
   const { t } = useTranslation();
   const { isAntiGravityActive } = useAntiGravity();
@@ -28,67 +68,30 @@ const FeedbackSystemPage = () => {
   const [toastMessage, setToastMessage] = useState('');
 
   // Status and feedback data list
-  const [feedbacks, setFeedbacks] = useState([]);
+  const [feedbacks, setFeedbacks] = useState(() => {
+    const saved = localStorage.getItem('feedback_list');
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {
+        console.error("Failed to parse feedback_list:", e);
+      }
+    }
+    localStorage.setItem('feedback_list', JSON.stringify(defaultFeedbacks));
+    return defaultFeedbacks;
+  });
 
   // Active hover rating state
   const [hoverRating, setHoverRating] = useState(0);
+
+  // Admin replies state mapping feedback item id to input text
+  const [replies, setReplies] = useState({});
 
   // Floating physics animation
   const floatAnim = (delay = 0) => isAntiGravityActive ? {
     y: [-4, 4, -4],
     transition: { duration: 6, delay, repeat: Infinity, ease: 'easeInOut' }
   } : {};
-
-  // Default initial mock entries
-  const defaultFeedbacks = [
-    {
-      id: 'fb-1',
-      name: 'Ramesh Gowda',
-      email: 'ramesh.gowda@gmail.com',
-      type: 'typeFeature',
-      rating: 5,
-      comment: 'Adding more local languages like Kannada makes it very helpful to work in Sidlaghatta. Awesome scanner accuracy!',
-      date: '2026-05-28',
-      status: 'statusResolved',
-      screenshot: null,
-      adminReply: 'Thank you for the kind words! We have launched full Kannada localization support across the dashboard.'
-    },
-    {
-      id: 'fb-2',
-      name: 'Buyer Suresh',
-      email: 'suresh.buyer@outlook.com',
-      type: 'typeBug',
-      rating: 3,
-      comment: 'The humidity telemetry line chart takes a few seconds to update after changing presets.',
-      date: '2026-05-27',
-      status: 'statusReview',
-      screenshot: null,
-      adminReply: 'We are optimizing the WebSockets fallback and cache sync pipeline to speed up the chart updates.'
-    },
-    {
-      id: 'fb-3',
-      name: 'Anitha K.',
-      email: 'anitha.kolar@gmail.com',
-      type: 'typeData',
-      rating: 4,
-      comment: 'Sidlaghatta market prices shown are slightly delayed by 1 hour compared to local market boards.',
-      date: '2026-05-26',
-      status: 'statusPending',
-      screenshot: null,
-      adminReply: ''
-    }
-  ];
-
-  // Load feedbacks on mount
-  useEffect(() => {
-    const saved = localStorage.getItem('feedback_list');
-    if (saved) {
-      setFeedbacks(JSON.parse(saved));
-    } else {
-      setFeedbacks(defaultFeedbacks);
-      localStorage.setItem('feedback_list', JSON.stringify(defaultFeedbacks));
-    }
-  }, []);
 
   // Sync to local storage
   const saveFeedbacksToLocalStorage = (list) => {
@@ -582,8 +585,9 @@ const FeedbackSystemPage = () => {
                           <div className="flex gap-2">
                             <input
                               type="text"
-                              defaultValue={item.adminReply}
+                              value={replies[item.id] !== undefined ? replies[item.id] : item.adminReply || ''}
                               placeholder="Write reply notes..."
+                              onChange={(e) => setReplies({ ...replies, [item.id]: e.target.value })}
                               onKeyDown={(e) => {
                                 if (e.key === 'Enter') {
                                   handleUpdateReply(item.id, e.target.value);
@@ -593,9 +597,9 @@ const FeedbackSystemPage = () => {
                               className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-950/40 text-slate-800 dark:text-zinc-100 outline-none"
                             />
                             <button
-                              onClick={(e) => {
-                                const input = e.target.previousSibling;
-                                handleUpdateReply(item.id, input.value);
+                              onClick={() => {
+                                const replyText = replies[item.id] !== undefined ? replies[item.id] : item.adminReply || '';
+                                handleUpdateReply(item.id, replyText);
                               }}
                               className="px-3 py-1.5 bg-purple-600 text-white font-bold rounded-lg text-xs hover:bg-purple-700 transition"
                             >

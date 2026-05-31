@@ -22,13 +22,19 @@ const SmartMonitorPage = () => {
     transition: { duration: 6, delay, repeat: Infinity, ease: 'easeInOut' }
   } : {};
 
-  useEffect(() => {
-    fetchStatus();
-    const interval = setInterval(fetchStatus, 3000);
-    return () => clearInterval(interval);
-  }, []);
+  function simulateLocalState() {
+    const offsetGreen = (Math.random() - 0.5) * 1.5;
+    const offsetMoisture = (Math.random() - 0.5) * 1.0;
 
-  const fetchStatus = async () => {
+    setStatus({
+      leafTelemetry: {
+        colorGreenness: parseFloat((90.0 + offsetGreen).toFixed(1)),
+        moisture: parseFloat((74.0 + offsetMoisture).toFixed(1))
+      }
+    });
+  }
+
+  async function fetchStatus() {
     try {
       const res = await fetch('/api/monitoring/status');
       const data = await res.json();
@@ -43,19 +49,18 @@ const SmartMonitorPage = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }
 
-  const simulateLocalState = () => {
-    const offsetGreen = (Math.random() - 0.5) * 1.5;
-    const offsetMoisture = (Math.random() - 0.5) * 1.0;
-
-    setStatus({
-      leafTelemetry: {
-        colorGreenness: parseFloat((90.0 + offsetGreen).toFixed(1)),
-        moisture: parseFloat((74.0 + offsetMoisture).toFixed(1))
-      }
-    });
-  };
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchStatus();
+    }, 0);
+    const interval = setInterval(fetchStatus, 3000);
+    return () => {
+      clearTimeout(timer);
+      clearInterval(interval);
+    };
+  }, []);
 
   const metricsData = [
     {

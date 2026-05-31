@@ -18,11 +18,21 @@ const PriceBoardPage = () => {
     transition: { duration: 6, delay, repeat: Infinity, ease: 'easeInOut' }
   } : {};
 
-  useEffect(() => {
-    fetchPrices();
-  }, []);
+  function simulatePrices() {
+    const mockPrices = [
+      { source: "summary", label: "Average Price", price: "₹620" },
+      { source: "summary", label: "Maximum Price", price: "₹780" },
+      { source: "summary", label: "Minimum Price", price: "₹450" },
+      { source: "daily", date: "29 May 2026", kgPrice: "₹630", quintalPrice: "₹63,000" },
+      { source: "daily", date: "28 May 2026", kgPrice: "₹620", quintalPrice: "₹62,000" },
+      { source: "daily", date: "27 May 2026", kgPrice: "₹640", quintalPrice: "₹64,000" },
+      { source: "daily", date: "26 May 2026", kgPrice: "₹615", quintalPrice: "₹61,500" },
+      { source: "daily", date: "25 May 2026", kgPrice: "₹600", quintalPrice: "₹60,000" }
+    ];
+    setPrices(mockPrices);
+  }
 
-  const fetchPrices = async () => {
+  async function fetchPrices() {
     setLoading(true);
     try {
       const res = await fetch('/api/prices');
@@ -39,21 +49,14 @@ const PriceBoardPage = () => {
       setLoading(false);
       setLastUpdated(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
     }
-  };
+  }
 
-  const simulatePrices = () => {
-    const mockPrices = [
-      { source: "summary", label: "Average Price", price: "₹620" },
-      { source: "summary", label: "Maximum Price", price: "₹780" },
-      { source: "summary", label: "Minimum Price", price: "₹450" },
-      { source: "daily", date: "29 May 2026", kgPrice: "₹630", quintalPrice: "₹63,000" },
-      { source: "daily", date: "28 May 2026", kgPrice: "₹620", quintalPrice: "₹62,000" },
-      { source: "daily", date: "27 May 2026", kgPrice: "₹640", quintalPrice: "₹64,000" },
-      { source: "daily", date: "26 May 2026", kgPrice: "₹615", quintalPrice: "₹61,500" },
-      { source: "daily", date: "25 May 2026", kgPrice: "₹600", quintalPrice: "₹60,000" }
-    ];
-    setPrices(mockPrices);
-  };
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchPrices();
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   const summaryData = prices.filter(p => p.source === 'summary');
   const dailyData = prices.filter(p => p.source === 'daily');

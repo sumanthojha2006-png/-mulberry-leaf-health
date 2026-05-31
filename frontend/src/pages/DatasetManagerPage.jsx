@@ -49,7 +49,7 @@ const DatasetManagerPage = () => {
     }
   }, [consoleLogs]);
 
-  const fetchConfig = () => {
+  function fetchConfig() {
     fetch('/api/pipeline/config')
       .then(res => res.json())
       .then(data => {
@@ -57,9 +57,9 @@ const DatasetManagerPage = () => {
         setHasKeyStored(data.hasKey || false);
       })
       .catch(() => setHasKeyStored(false));
-  };
+  }
 
-  const fetchStats = () => {
+  function fetchStats() {
     fetch('/api/pipeline/stats')
       .then(res => res.json())
       .then(data => {
@@ -72,7 +72,7 @@ const DatasetManagerPage = () => {
         }
       })
       .catch(err => console.warn('Pipeline stats failed to load:', err));
-  };
+  }
 
   const handleSaveConfig = async (e) => {
     e.preventDefault();

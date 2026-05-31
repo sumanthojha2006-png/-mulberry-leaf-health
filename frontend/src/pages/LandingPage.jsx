@@ -11,15 +11,15 @@ const LandingPage = ({ onSelectRole }) => {
   // Floating physics based on Anti-Gravity Mode
   const driftAnimation = isAntiGravityActive
     ? {
-        y: [-12, 12, -12],
-        x: [-3, 3, -3],
-        rotate: [-0.5, 0.5, -0.5],
-        transition: { duration: 6, repeat: Infinity, ease: "easeInOut" }
-      }
+      y: [-12, 12, -12],
+      x: [-3, 3, -3],
+      rotate: [-0.5, 0.5, -0.5],
+      transition: { duration: 6, repeat: Infinity, ease: "easeInOut" }
+    }
     : {
-        y: [-4, 4, -4],
-        transition: { duration: 8, repeat: Infinity, ease: "easeInOut" }
-      };
+      y: [-4, 4, -4],
+      transition: { duration: 8, repeat: Infinity, ease: "easeInOut" }
+    };
 
   return (
     <div className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-noise z-10 transition-colors duration-300">
@@ -27,24 +27,24 @@ const LandingPage = ({ onSelectRole }) => {
       <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-emerald-400/20 dark:bg-emerald-600/10 rounded-full filter blur-3xl animate-pulse" />
       <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-teal-400/20 dark:bg-teal-600/10 rounded-full filter blur-3xl animate-pulse" style={{ animationDelay: '2s' }} />
 
-      <motion.div 
+      <motion.div
         animate={driftAnimation}
         className="max-w-2xl w-full text-center space-y-8 glass-panel rounded-3xl p-8 sm:p-12 relative overflow-hidden"
       >
         {/* Glow boarder top */}
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-400" />
-        
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-linear-to-r from-emerald-500 via-teal-500 to-emerald-400" />
+
         {/* Icon & Title */}
         <div className="flex flex-col items-center space-y-3">
-          <motion.div 
+          <motion.div
             whileHover={{ scale: 1.1, rotate: 360 }}
             transition={{ duration: 0.8 }}
             className="p-4 bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 rounded-2xl cursor-pointer shadow-lg shadow-emerald-500/10"
           >
             <Leaf className="h-10 w-10" />
           </motion.div>
-          
-          <h1 className="font-title text-4xl sm:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 dark:from-emerald-400 dark:to-teal-300">
+
+          <h1 className="font-title text-4xl sm:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-linear-to-r from-emerald-600 via-teal-600 to-emerald-500 dark:from-emerald-400 dark:to-teal-300">
             {t('global.title')}
           </h1>
           <p className="max-w-md mx-auto text-sm sm:text-base font-bold text-emerald-600/90 dark:text-emerald-400/90 tracking-wide font-title uppercase">
@@ -62,11 +62,11 @@ const LandingPage = ({ onSelectRole }) => {
           <motion.div
             whileHover={{ y: isAntiGravityActive ? -18 : -6, scale: 1.02 }}
             onClick={() => onSelectRole('farmer')}
-            className="group flex flex-col justify-between text-left p-6 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/50 dark:from-zinc-900/60 dark:to-zinc-900/20 border border-slate-200/60 dark:border-zinc-800/80 cursor-pointer shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden"
+            className="group flex flex-col justify-between text-left p-6 rounded-2xl bg-linear-to-b from-slate-50 to-slate-100/50 dark:from-zinc-900/60 dark:to-zinc-900/20 border border-slate-200/60 dark:border-zinc-800/80 cursor-pointer shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden"
           >
             {/* Glow border hover */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500/10 to-teal-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            
+            <div className="absolute inset-0 bg-linear-to-tr from-emerald-500/10 to-teal-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
             <div>
               <div className="p-3 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 rounded-xl w-fit mb-4">
                 <UserCircle className="h-6 w-6" />
@@ -89,9 +89,9 @@ const LandingPage = ({ onSelectRole }) => {
           <motion.div
             whileHover={{ y: isAntiGravityActive ? -18 : -6, scale: 1.02 }}
             onClick={() => onSelectRole('buyer')}
-            className="group flex flex-col justify-between text-left p-6 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/50 dark:from-zinc-900/60 dark:to-zinc-900/20 border border-slate-200/60 dark:border-zinc-800/80 cursor-pointer shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden"
+            className="group flex flex-col justify-between text-left p-6 rounded-2xl bg-linear-to-b from-slate-50 to-slate-100/50 dark:from-zinc-900/60 dark:to-zinc-900/20 border border-slate-200/60 dark:border-zinc-800/80 cursor-pointer shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden"
           >
-            <div className="absolute inset-0 bg-gradient-to-tr from-amber-500/10 to-orange-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-linear-to-tr from-amber-500/10 to-orange-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
             <div>
               <div className="p-3 bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 rounded-xl w-fit mb-4">

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { useAntiGravity } from '../context/AntiGravityContext';
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
-import { ArrowLeft, Thermometer, Droplets, Sun, CheckCircle2, Star, Calendar, MapPin, User, FileText } from 'lucide-react';
+import { ArrowLeft, Thermometer, Droplets, Sun, CheckCircle2, Star, Calendar, MapPin, User, FileText, Layers } from 'lucide-react';
 
 const BatchDetailsPage = ({ batchId, setCurrentView }) => {
   const { t } = useTranslation();
@@ -22,11 +22,31 @@ const BatchDetailsPage = ({ batchId, setCurrentView }) => {
     transition: { duration: 6, repeat: Infinity, ease: 'easeInOut' }
   } : {};
 
-  useEffect(() => {
-    fetchBatchData();
-  }, [batchId]);
+  function generateSimulatedIotData(tempStr, humidStr) {
+    const baseTemp = parseFloat(tempStr || '28');
+    const baseHumid = parseFloat(humidStr || '70');
 
-  const fetchBatchData = async () => {
+    const data = [];
+    for (let h = 0; h < 24; h += 2) {
+      const time = `${h.toString().padStart(2, '0')}:00`;
+      // diurnal temperature oscillation (cooler at night/morning, warmer at noon)
+      const tempVar = -Math.cos((h - 4) * (Math.PI / 12)) * 3;
+      // humidity is inversely related to temperature
+      const humidVar = Math.cos((h - 4) * (Math.PI / 12)) * 8;
+      // light levels peaking at 12:00
+      const lightVal = h >= 6 && h <= 18 ? Math.round(Math.sin((h - 6) * (Math.PI / 12)) * 350) : 0;
+
+      data.push({
+        time,
+        temp: parseFloat((baseTemp + tempVar).toFixed(1)),
+        humidity: parseFloat((baseHumid + humidVar).toFixed(1)),
+        light: lightVal
+      });
+    }
+    setIotData(data);
+  }
+
+  async function fetchBatchData() {
     setLoading(true);
     try {
       // 1. Fetch batch info
@@ -47,7 +67,7 @@ const BatchDetailsPage = ({ batchId, setCurrentView }) => {
       const cached = JSON.parse(localStorage.getItem('cocoonBatchesCached')) || [];
       const pending = JSON.parse(localStorage.getItem('pendingBatches')) || [];
       const combined = [...pending, ...cached];
-      
+
       const matched = combined.find(b => b._id === batchId || String(combined.indexOf(b)) === batchId);
       if (matched) {
         setBatch(matched);
@@ -56,31 +76,14 @@ const BatchDetailsPage = ({ batchId, setCurrentView }) => {
     } finally {
       setLoading(false);
     }
-  };
+  }
 
-  const generateSimulatedIotData = (tempStr, humidStr) => {
-    const baseTemp = parseFloat(tempStr || '28');
-    const baseHumid = parseFloat(humidStr || '70');
-    
-    const data = [];
-    for (let h = 0; h < 24; h += 2) {
-      const time = `${h.toString().padStart(2, '0')}:00`;
-      // diurnal temperature oscillation (cooler at night/morning, warmer at noon)
-      const tempVar = -Math.cos((h - 4) * (Math.PI / 12)) * 3;
-      // humidity is inversely related to temperature
-      const humidVar = Math.cos((h - 4) * (Math.PI / 12)) * 8;
-      // light levels peaking at 12:00
-      const lightVal = h >= 6 && h <= 18 ? Math.round(Math.sin((h - 6) * (Math.PI / 12)) * 350) : 0;
-
-      data.push({
-        time,
-        temp: parseFloat((baseTemp + tempVar).toFixed(1)),
-        humidity: parseFloat((baseHumid + humidVar).toFixed(1)),
-        light: lightVal
-      });
-    }
-    setIotData(data);
-  };
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchBatchData();
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [batchId]);
 
   const getAverageRating = () => {
     if (feedbacks.length === 0) return 0;
@@ -142,10 +145,10 @@ const BatchDetailsPage = ({ batchId, setCurrentView }) => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
+
         {/* Specifications and QR section */}
         <div className="lg:col-span-1 space-y-6">
-          
+
           {/* QR Code Panel */}
           <motion.div
             animate={floatAnim}
@@ -156,9 +159,9 @@ const BatchDetailsPage = ({ batchId, setCurrentView }) => {
             </h3>
 
             <div className="bg-white p-3.5 rounded-2xl w-fit mx-auto border border-slate-100 shadow-sm">
-              <img 
-                src={`https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=${batch._id}`} 
-                alt="Traceability QR" 
+              <img
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=${batch._id}`}
+                alt="Traceability QR"
                 className="w-40 h-40"
               />
             </div>
@@ -177,7 +180,7 @@ const BatchDetailsPage = ({ batchId, setCurrentView }) => {
 
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <User className="h-4 w-4 text-slate-400 flex-shrink-0" />
+                <User className="h-4 w-4 text-slate-400 shrink-0" />
                 <div>
                   <p className="text-xs text-slate-400 font-bold uppercase">{t('dashboard.thFarmer')}</p>
                   <p className="font-bold text-slate-800 dark:text-zinc-100">{batch.farmerName}</p>
@@ -185,7 +188,7 @@ const BatchDetailsPage = ({ batchId, setCurrentView }) => {
               </div>
 
               <div className="flex items-center gap-3">
-                <Calendar className="h-4 w-4 text-slate-400 flex-shrink-0" />
+                <Calendar className="h-4 w-4 text-slate-400 shrink-0" />
                 <div>
                   <p className="text-xs text-slate-400 font-bold uppercase">{t('dashboard.thDate')}</p>
                   <p className="font-bold text-slate-800 dark:text-zinc-100">{batch.harvestDate}</p>
@@ -193,7 +196,7 @@ const BatchDetailsPage = ({ batchId, setCurrentView }) => {
               </div>
 
               <div className="flex items-center gap-3">
-                <MapPin className="h-4 w-4 text-slate-400 flex-shrink-0" />
+                <MapPin className="h-4 w-4 text-slate-400 shrink-0" />
                 <div>
                   <p className="text-xs text-slate-400 font-bold uppercase">{t('dashboard.thLocation')}</p>
                   <p className="font-bold text-slate-800 dark:text-zinc-100">{batch.location}</p>
@@ -201,7 +204,7 @@ const BatchDetailsPage = ({ batchId, setCurrentView }) => {
               </div>
 
               <div className="flex items-center gap-3">
-                <Layers className="h-4 w-4 text-slate-400 flex-shrink-0" />
+                <Layers className="h-4 w-4 text-slate-400 shrink-0" />
                 <div>
                   <p className="text-xs text-slate-400 font-bold uppercase">{t('dashboard.thQuantity')}</p>
                   <p className="font-bold text-emerald-600 dark:text-emerald-400">{batch.quantity} kg</p>
@@ -209,16 +212,15 @@ const BatchDetailsPage = ({ batchId, setCurrentView }) => {
               </div>
 
               <div className="flex items-center gap-3">
-                <Star className="h-4 w-4 text-slate-400 flex-shrink-0" />
+                <Star className="h-4 w-4 text-slate-400 shrink-0" />
                 <div>
                   <p className="text-xs text-slate-400 font-bold uppercase">{t('dashboard.thQuality')}</p>
-                  <span className={`inline-block px-2.5 py-0.5 rounded text-xs font-bold ${
-                    batch.leafQuality === 'Healthy'
+                  <span className={`inline-block px-2.5 py-0.5 rounded text-xs font-bold ${batch.leafQuality === 'Healthy'
                       ? 'text-emerald-700 bg-emerald-100/60 dark:bg-emerald-950/60 dark:text-emerald-400'
                       : batch.leafQuality === 'Medium'
-                      ? 'text-amber-700 bg-amber-100/60 dark:bg-amber-950/60 dark:text-amber-400'
-                      : 'text-rose-700 bg-rose-100/60 dark:bg-rose-950/60 dark:text-rose-400'
-                  }`}>
+                        ? 'text-amber-700 bg-amber-100/60 dark:bg-amber-950/60 dark:text-amber-400'
+                        : 'text-rose-700 bg-rose-100/60 dark:bg-rose-950/60 dark:text-rose-400'
+                    }`}>
                     {t(`quality.${batch.leafQuality || 'Healthy'}`)}
                   </span>
                 </div>
@@ -236,7 +238,7 @@ const BatchDetailsPage = ({ batchId, setCurrentView }) => {
 
         {/* Dynamic Growth Stages & Recharts Charts */}
         <div className="lg:col-span-2 space-y-6">
-          
+
           {/* Phase progress visual */}
           <div className="glass-panel p-6 rounded-3xl">
             <h3 className="font-title text-lg font-extrabold text-slate-800 dark:text-zinc-100 mb-6 border-b border-slate-200/50 dark:border-zinc-800/60 pb-2">
@@ -300,23 +302,23 @@ const BatchDetailsPage = ({ batchId, setCurrentView }) => {
                 <AreaChart data={iotData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                   <defs>
                     <linearGradient id="colorTemp" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#f43f5e" stopOpacity={0.2}/>
-                      <stop offset="95%" stopColor="#f43f5e" stopOpacity={0}/>
+                      <stop offset="5%" stopColor="#f43f5e" stopOpacity={0.2} />
+                      <stop offset="95%" stopColor="#f43f5e" stopOpacity={0} />
                     </linearGradient>
                     <linearGradient id="colorHumid" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#10b981" stopOpacity={0.2}/>
-                      <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
+                      <stop offset="5%" stopColor="#10b981" stopOpacity={0.2} />
+                      <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(100,116,139,0.1)"/>
-                  <XAxis dataKey="time" stroke="#94a3b8" fontSize={11} tickLine={false}/>
-                  <YAxis stroke="#94a3b8" fontSize={11} tickLine={false}/>
-                  <Tooltip 
-                    contentStyle={{ 
-                      background: 'rgba(255,255,255,0.95)', 
-                      borderRadius: '16px', 
-                      border: 'none', 
-                      boxShadow: '0 10px 25px rgba(0,0,0,0.1)' 
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(100,116,139,0.1)" />
+                  <XAxis dataKey="time" stroke="#94a3b8" fontSize={11} tickLine={false} />
+                  <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} />
+                  <Tooltip
+                    contentStyle={{
+                      background: 'rgba(255,255,255,0.95)',
+                      borderRadius: '16px',
+                      border: 'none',
+                      boxShadow: '0 10px 25px rgba(0,0,0,0.1)'
                     }}
                   />
                   <Area type="monotone" dataKey="temp" stroke="#f43f5e" strokeWidth={2} fillOpacity={1} fill="url(#colorTemp)" name="Temp (°C)" />
@@ -344,16 +346,16 @@ const BatchDetailsPage = ({ batchId, setCurrentView }) => {
 
             <div className="space-y-4">
               {feedbacks.map((f, idx) => (
-                <div 
+                <div
                   key={f._id || idx}
                   className="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-950/20 border border-slate-200/30 dark:border-zinc-800/40 text-sm space-y-1.5"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-0.5 text-amber-500">
                       {[...Array(5)].map((_, i) => (
-                        <Star 
-                          key={i} 
-                          className={`h-4 w-4 ${i < f.rating ? 'fill-amber-500' : 'text-slate-300 dark:text-zinc-700'}`} 
+                        <Star
+                          key={i}
+                          className={`h-4 w-4 ${i < f.rating ? 'fill-amber-500' : 'text-slate-300 dark:text-zinc-700'}`}
                         />
                       ))}
                     </div>

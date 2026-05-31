@@ -26,7 +26,7 @@ app.use(express.urlencoded({ limit: "50mb", extended: true }));
 app.use(cors());
 
 // Serve static HTML and JS files from the project root directory
-app.use(express.static(__dirname));
+app.use(express.static(__dirname, { index: false }));
 app.use("/assets", express.static(path.join(__dirname, "frontend", "dist", "assets")));
 
 app.get("/feedback", (req, res) => {
@@ -695,7 +695,18 @@ io.on("connection", (socket) => {
   });
 });
 
-const PORT = 5000;
+// Serve React App for all other routes (React Router catch-all)
+app.get(/(.*)/, (req, res) => {
+  const reactIndexPath = path.join(__dirname, "frontend", "dist", "index.html");
+  if (fs.existsSync(reactIndexPath)) {
+    res.sendFile(reactIndexPath);
+  } else {
+    // Fallback to legacy index.html
+    res.sendFile(path.join(__dirname, "index.html"));
+  }
+});
+
+const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => {
   console.log(`Unified Sericulture Server running on http://localhost:${PORT}`);
 });

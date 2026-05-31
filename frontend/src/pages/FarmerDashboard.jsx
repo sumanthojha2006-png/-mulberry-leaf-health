@@ -65,7 +65,7 @@ const FarmerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
     };
   }, []);
 
-  const loadDashboardData = () => {
+  function loadDashboardData() {
     fetch('/api/batches')
       .then(res => res.json())
       .then(data => {
@@ -81,7 +81,7 @@ const FarmerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
         setBatches(combined);
         calculateMetrics(combined);
       });
-  };
+  }
 
   const calculateMetrics = (batchList) => {
     const qty = batchList.reduce((sum, b) => sum + parseFloat(b.quantity || 0), 0);
@@ -90,7 +90,7 @@ const FarmerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
     setActiveFarmers(farmers.size);
   };
 
-  const loadWeatherData = (loc) => {
+  function loadWeatherData(loc) {
     fetch(`/api/weather?location=${loc}`)
       .then(res => res.json())
       .then(data => {
@@ -106,7 +106,7 @@ const FarmerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
         };
         setWeatherData(cache);
       });
-  };
+  }
 
   const handleLocationChange = (e) => {
     const loc = e.target.value;
@@ -162,7 +162,7 @@ const FarmerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
     }
   };
 
-  const syncPendingBatches = async () => {
+  async function syncPendingBatches() {
     const pending = JSON.parse(localStorage.getItem('pendingBatches')) || [];
     if (pending.length === 0) return;
 
@@ -185,7 +185,7 @@ const FarmerDashboard = ({ setCurrentView, setSelectedBatchId }) => {
     setSyncStatus(t('dashboard.syncSuccess'));
     setTimeout(() => setSyncStatus(''), 3000);
     loadDashboardData();
-  };
+  }
 
   // Anti gravity anim values
   const floatAnim = (delay = 0) => isAntiGravityActive ? {
